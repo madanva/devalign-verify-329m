@@ -11,8 +11,6 @@ os.environ.setdefault("MPLCONFIGDIR", str(Path(tempfile.gettempdir()) / "devalig
 os.environ.setdefault("XDG_CACHE_HOME", str(Path(tempfile.gettempdir()) / "devalign-cache"))
 os.environ.setdefault("MPLBACKEND", "Agg")
 
-import matplotlib
-
 import matplotlib.pyplot as plt
 import numpy as np
 from matplotlib.patches import FancyArrowPatch, FancyBboxPatch
