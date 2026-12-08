@@ -1,0 +1,7 @@
+Implemented the minimal production fix in [permutations.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_02-9yjhbw5y/sympy/combinatorics/permutations.py):
+
+- Made `_af_new` a classmethod.
+- Used the dynamically constructed subclass in `Basic.__new__`.
+- Routed constructor paths through `cls._af_new`.
+
+Syntax validation passed. Runtime testing was blocked because `mpmath` is unavailable. Only the production source file was modified.

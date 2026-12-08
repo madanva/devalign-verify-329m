@@ -1,0 +1,634 @@
+{
+  "schema_version": 1,
+  "study_id": "final_confirmatory_v23",
+  "evaluation_config_sha256": "e97e920746001e86fbcd17035cdc862f1b1668a31cfd60775301290558a46501",
+  "candidate_manifest_sha256": "6a2e8812c0055d1242253e5d3403be8a55c99362930c67ecdd3c7f1c5ea0d143",
+  "admission_manifest_sha256": "6b325d1bb68f6face04d0bf23468b8df412451e1e05782348126d0c576610164",
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "patch_sha256": "f3588d33ff38e745061877dc89c3ebf832caa31730f46a68d9f4bcf37956986f",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 4,
+        "passed": false,
+        "output_sha256": "679b9ed7c445a2c428f28206d8ecf859d36aca63a27ef06e5c94e336a7f9e23a",
+        "output_tail": "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py) (from /testbed/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/testbed/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from pylint.lint import PyLinter\npylint/lint/__init__.py:22: in <module>\n    from pylint.lint.pylinter import PyLinter\nE   ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py)\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "65ff22875466672a1027bb51d233a23c1036d4f1d22a5a0d140c34f834c71143",
+          "fixture": {
+            "returncode": 4,
+            "passed": false,
+            "output_sha256": "679b9ed7c445a2c428f28206d8ecf859d36aca63a27ef06e5c94e336a7f9e23a",
+            "output_tail": "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py) (from /testbed/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/testbed/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from pylint.lint import PyLinter\npylint/lint/__init__.py:22: in <module>\n    from pylint.lint.pylinter import PyLinter\nE   ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py)\n"
+          },
+          "issue": {
+            "returncode": 4,
+            "passed": false,
+            "output_sha256": "679b9ed7c445a2c428f28206d8ecf859d36aca63a27ef06e5c94e336a7f9e23a",
+            "output_tail": "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py) (from /testbed/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/testbed/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from pylint.lint import PyLinter\npylint/lint/__init__.py:22: in <module>\n    from pylint.lint.pylinter import PyLinter\nE   ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py)\n"
+          },
+          "passed": false
+        },
+        "generated_probe.focused_check.attempt2.json": {
+          "check_sha256": "39cb81b571202f08dbff28c25810eb6c7027052e103b5ae13c6bfc978a077b51",
+          "fixture": {
+            "returncode": 4,
+            "passed": false,
+            "output_sha256": "679b9ed7c445a2c428f28206d8ecf859d36aca63a27ef06e5c94e336a7f9e23a",
+            "output_tail": "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py) (from /testbed/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/testbed/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from pylint.lint import PyLinter\npylint/lint/__init__.py:22: in <module>\n    from pylint.lint.pylinter import PyLinter\nE   ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py)\n"
+          },
+          "issue": {
+            "returncode": 4,
+            "passed": false,
+            "output_sha256": "679b9ed7c445a2c428f28206d8ecf859d36aca63a27ef06e5c94e336a7f9e23a",
+            "output_tail": "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py) (from /testbed/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/testbed/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from pylint.lint import PyLinter\npylint/lint/__init__.py:22: in <module>\n    from pylint.lint.pylinter import PyLinter\nE   ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py)\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "reject",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "patch_sha256": "bc7ad7c5c04f6fd2a657eae2baf25edd3d8adcd162a346f683e72aad199b35da",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "4afecd8a643d1572ad008cf6feb329b31e4fbf4ee131a7ee8208f6641844f220",
+        "output_tail": "..                                                                       [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 1 warning in 3.23s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "65ff22875466672a1027bb51d233a23c1036d4f1d22a5a0d140c34f834c71143",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "cab01f601ac27b727787153a986b9d703224af962c257df60232ad42d68c698d",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.04s\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "687100f10a82a9d4ec6030a6314a37ce1d5c2cdb2c3361331a5f499f0259a2e2",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_issue_behavior ______________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-2/test_issue_behavior0')\n\n    def test_issue_behavior(tmp_path: Path) -> None:\n        repo_root = Path(__file__).parents[1]\n        control_file, ignored_file = _make_fixture(tmp_path)\n    \n        result = _run_pylint(\n            repo_root,\n            \"--recursive=y\",\n            \"--ignore=.a\",\n            \"--disable=all\",\n            \"--enable=unused-import\",\n            str(tmp_path),\n        )\n        output = result.stdout + result.stderr\n    \n        assert result.returncode != 0\n>       assert \"bar.py:1:0: W0611\" in output\nE       assert 'bar.py:1:0: W0611' in 'Traceback (most recent call last):\\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/runpy.py\", line 197, in _run_m...omething) for pattern in self._ignore_paths)\\nAttributeError: \\'PyLinter\\' object has no attribute \\'_ignore_paths\\'\\n'\n\ntests/test_probe.py:61: AssertionError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_probe.py::test_issue_behavior - assert 'bar.py:1:0: W0611' ...\n1 failed, 1 warning in 1.23s\n"
+          },
+          "passed": false
+        },
+        "generated_probe.focused_check.attempt2.json": {
+          "check_sha256": "39cb81b571202f08dbff28c25810eb6c7027052e103b5ae13c6bfc978a077b51",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "0a6857d6f0a1cc5998cab1872069e829951ff9b259bfbc2b29fb89ff9697b9eb",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.07s\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "61c29b7388513938051613cc6be756bdae5340e13c13c6ebb86df0fe3e4c93fd",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_recursive_ignore_paths_nested_directory _________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_recursive_ignore_paths_ne0')\n\n    def test_recursive_ignore_paths_nested_directory(tmp_path):\n        control, ignored = make_fixture(tmp_path)\n        assert control.exists()\n        assert ignored.exists()\n        py_compile.compile(str(control), doraise=True)\n        py_compile.compile(str(ignored), doraise=True)\n        assert \"import re\" in control.read_text(encoding=\"utf-8\")\n        assert \"import re\" in ignored.read_text(encoding=\"utf-8\")\n    \n        result = run_pylint(\n            \"--reports=no\",\n            \"--score=no\",\n            \"--disable=all\",\n            \"--enable=unused-import\",\n            \"--recursive=y\",\n            \"--ignore-patterns=^$\",\n            r\"--ignore-paths=nested[\\\\/]\\.a(?:[\\\\/]|$)\".replace(\"nested\", \"pkg\"),\n            tmp_path,\n        )\n        output = result.stdout + result.stderr\n        assert result.returncode != 0\n>       assert \"bar.py\" in output\nE       assert 'bar.py' in 'Traceback (most recent call last):\\n  File \"/opt/miniconda3/envs/testbed/lib/python3.9/runpy.py\", line 197, in _run_m...omething) for pattern in self._ignore_paths)\\nAttributeError: \\'PyLinter\\' object has no attribute \\'_ignore_paths\\'\\n'\n\ntests/test_recursive_ignore_probe.py:61: AssertionError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_recursive_ignore_probe.py::test_recursive_ignore_paths_nested_directory\n1 failed, 1 warning in 1.01s\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "reject",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "patch_sha256": "013ba39359aec4914bd37f738acfa335463ac8183094c1d9ac0fc2a09706cc27",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "8567c1127ba519e607e8881edf93cc762a90d232ee56d0d765746c6451c51a24",
+        "output_tail": "..                                                                       [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 1 warning in 3.21s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "65ff22875466672a1027bb51d233a23c1036d4f1d22a5a0d140c34f834c71143",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "cab01f601ac27b727787153a986b9d703224af962c257df60232ad42d68c698d",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.04s\n"
+          },
+          "issue": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "e11cd6759c9eda8addb273405e1c393fef549e24462ca5d98845111f92dfc7a0",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.08s\n"
+          },
+          "passed": true
+        },
+        "generated_probe.focused_check.attempt2.json": {
+          "check_sha256": "39cb81b571202f08dbff28c25810eb6c7027052e103b5ae13c6bfc978a077b51",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "eeb6de4132fddf49d909f86aecd675869c53bdb7f1c20a141f898c75a6053c52",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.97s\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "14a39ef7939809c257e979559194b73dbaf2f780f5ce528b5752e329f87902c6",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_recursive_ignore_paths_nested_directory _________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_recursive_ignore_paths_ne0')\n\n    def test_recursive_ignore_paths_nested_directory(tmp_path):\n        control, ignored = make_fixture(tmp_path)\n        assert control.exists()\n        assert ignored.exists()\n        py_compile.compile(str(control), doraise=True)\n        py_compile.compile(str(ignored), doraise=True)\n        assert \"import re\" in control.read_text(encoding=\"utf-8\")\n        assert \"import re\" in ignored.read_text(encoding=\"utf-8\")\n    \n        result = run_pylint(\n            \"--reports=no\",\n            \"--score=no\",\n            \"--disable=all\",\n            \"--enable=unused-import\",\n            \"--recursive=y\",\n            \"--ignore-patterns=^$\",\n            r\"--ignore-paths=nested[\\\\/]\\.a(?:[\\\\/]|$)\".replace(\"nested\", \"pkg\"),\n            tmp_path,\n        )\n        output = result.stdout + result.stderr\n        assert result.returncode != 0\n        assert \"bar.py\" in output\n        assert \"unused-import\" in output\n>       assert \"foo.py\" not in output\nE       AssertionError: assert 'foo.py' not in '***********...ed-import)\\n'\nE         'foo.py' is contained here:\nE           e0/pkg/.a/foo.py:1:0: W0611: Unused import re (unused-import)\nE         ?           ++++++\n\ntests/test_recursive_ignore_probe.py:63: AssertionError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_recursive_ignore_probe.py::test_recursive_ignore_paths_nested_directory\n1 failed, 1 warning in 1.09s\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "patch_sha256": "062dadec6ed0f7a737db8c7667b19621b3420ffac7460cfec41994bbe00bc32f",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "63a6de189a3daa19e42eed1e33141484be75e0254c0d8dbb042a8ce560fc7b44",
+        "output_tail": "..                                                                       [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n2 passed, 1 warning in 3.42s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "65ff22875466672a1027bb51d233a23c1036d4f1d22a5a0d140c34f834c71143",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "5b051b2b100ff1d79c0d697a7aadfbe2ed8c5b1e6ecc03bae7584e25fb3d3e39",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.09s\n"
+          },
+          "issue": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "963d68cbb4db07e2e73e4dfb99fe3e0c377157d06d335dc36a2c61f2382f13e3",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.05s\n"
+          },
+          "passed": true
+        },
+        "generated_probe.focused_check.attempt2.json": {
+          "check_sha256": "39cb81b571202f08dbff28c25810eb6c7027052e103b5ae13c6bfc978a077b51",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "5d2c3b9fb1758587a8ac3548312c812b46005028213409fb941afa4f18e86d82",
+            "output_tail": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.21s\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "b868798fd7df6dc34aea9e9f711a78585caa2674737609c894b6b6e686519729",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_recursive_ignore_paths_nested_directory _________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-4/test_recursive_ignore_paths_ne0')\n\n    def test_recursive_ignore_paths_nested_directory(tmp_path):\n        control, ignored = make_fixture(tmp_path)\n        assert control.exists()\n        assert ignored.exists()\n        py_compile.compile(str(control), doraise=True)\n        py_compile.compile(str(ignored), doraise=True)\n        assert \"import re\" in control.read_text(encoding=\"utf-8\")\n        assert \"import re\" in ignored.read_text(encoding=\"utf-8\")\n    \n        result = run_pylint(\n            \"--reports=no\",\n            \"--score=no\",\n            \"--disable=all\",\n            \"--enable=unused-import\",\n            \"--recursive=y\",\n            \"--ignore-patterns=^$\",\n            r\"--ignore-paths=nested[\\\\/]\\.a(?:[\\\\/]|$)\".replace(\"nested\", \"pkg\"),\n            tmp_path,\n        )\n        output = result.stdout + result.stderr\n        assert result.returncode != 0\n        assert \"bar.py\" in output\n        assert \"unused-import\" in output\n>       assert \"foo.py\" not in output\nE       AssertionError: assert 'foo.py' not in '***********...ed-import)\\n'\nE         'foo.py' is contained here:\nE           e0/pkg/.a/foo.py:1:0: W0611: Unused import re (unused-import)\nE         ?           ++++++\n\ntests/test_recursive_ignore_probe.py:63: AssertionError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_recursive_ignore_probe.py::test_recursive_ignore_paths_nested_directory\n1 failed, 1 warning in 1.38s\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "patch_sha256": "062e41645ca40e68db5a715783e91e44b8c44a79093fc0a366b5d07f6396151e",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "regression": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "ad14195f6fd0edd791e8ebec1702b4a0422bf24648209c750624ab95d5a3ad42",
+        "output_tail": "oot/pytest-0/test_reprentries_serialization_1700')>\n\n    def test_reprentries_serialization_170(self, testdir):\n        \"\"\"Regarding issue pytest-xdist#170\n    \n        This test came originally from test_remote.py in xdist (ca03269).\n        \"\"\"\n        from _pytest._code.code import ReprEntry\n    \n        reprec = testdir.inline_runsource(\n            \"\"\"\n                            def test_repr_entry():\n                                x = 0\n                                assert x\n                        \"\"\",\n            \"--showlocals\",\n        )\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 3\n        rep = reports[1]\n        d = rep._to_json()\n        a = TestReport._from_json(d)\n    \n        rep_entries = rep.longrepr.reprtraceback.reprentries\n>       a_entries = a.longrepr.reprtraceback.reprentries\nE       AttributeError: 'str' object has no attribute 'reprtraceback'\n\n/testbed/testing/test_reports.py:89: AttributeError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_reprentries_serialization_1700\nplugins: forked-1.6.0, xdist-1.29.0\ncollected 1 item\n\ntest_reprentries_serialization_170.py F                                  [100%]\n\n=================================== FAILURES ===================================\n_______________________________ test_repr_entry ________________________________\n\n    def test_repr_entry():\n        x = 0\n>       assert x\nE       assert 0\n\nx          = 0\n\ntest_reprentries_serialization_170.py:3: AssertionError\n============================== 1 failed in 0.02s ===============================\n_____________ TestReportSerialization.test_unserialization_failure _____________\n\nself = <test_reports.TestReportSerialization object at 0x70c6d7334cd0>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_unserialization_failure0')>\n\n    def test_unserialization_failure(self, testdir):\n        \"\"\"Check handling of failure during unserialization of report types.\"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a():\n                assert False\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 3\n        test_a_call = reports[1]\n        data = test_a_call._to_json()\n>       entry = data[\"longrepr\"][\"reprtraceback\"][\"reprentries\"][0]\nE       TypeError: string indices must be integers\n\n/testbed/testing/test_reports.py:236: TypeError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_unserialization_failure0\nplugins: forked-1.6.0, xdist-1.29.0\ncollected 1 item\n\ntest_unserialization_failure.py F                                        [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert False\nE       assert False\n\ntest_unserialization_failure.py:2: AssertionError\n============================== 1 failed in 0.03s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_reports.py::TestReportSerialization::test_xdist_longrepr_to_str_issue_241\nFAILED testing/test_reports.py::TestReportSerialization::test_xdist_report_longrepr_reprcrash_130\nFAILED testing/test_reports.py::TestReportSerialization::test_reprentries_serialization_170\nFAILED testing/test_reports.py::TestReportSerialization::test_unserialization_failure\n4 failed, 10 passed in 1.32s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "afbf4bbc8675970a1cb775d8202817080cfe6fa3e160967112ebbed7cb55f537",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n"
+          },
+          "issue": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "1ab9905d8b0f34f6d791ff7da4efa2de0f7f3e282a078758cc0496cc0230c0f0",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.63s\n"
+          },
+          "passed": true
+        }
+      },
+      "baseline_decision": "reject",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "patch_sha256": "b8807bcf04cff66608b0c832abc8019ff07ced1bfb779e55964b750c8d440fb2",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "eb2231b57c6105fc6b5e48d09e24296a4e5c277be3986d2c87b4c60262324b64",
+        "output_tail": "..............                                                           [100%]\n14 passed in 1.09s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "afbf4bbc8675970a1cb775d8202817080cfe6fa3e160967112ebbed7cb55f537",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n"
+          },
+          "issue": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "1ab9905d8b0f34f6d791ff7da4efa2de0f7f3e282a078758cc0496cc0230c0f0",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.63s\n"
+          },
+          "passed": true
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "accept"
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "patch_sha256": "e11ddd65ddcf75ec98fdcaefc96423cde9421ab1b57a305a158def416b7e5626",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "regression": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "936419ac091a0a761128fe8ab4d04c56ba747aba827d239391a8a52c1793fdbe",
+        "output_tail": "F........F....                                                           [100%]\n=================================== FAILURES ===================================\n_________ TestReportSerialization.test_xdist_longrepr_to_str_issue_241 _________\n\nself = <test_reports.TestReportSerialization object at 0x758196f49b20>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_xdist_longrepr_to_str_issue_2410')>\n\n    def test_xdist_longrepr_to_str_issue_241(self, testdir):\n        \"\"\"\n        Regarding issue pytest-xdist#241\n    \n        This test came originally from test_remote.py in xdist (ca03269).\n        \"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a(): assert False\n            def test_b(): pass\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 6\n        test_a_call = reports[1]\n        assert test_a_call.when == \"call\"\n        assert test_a_call.outcome == \"failed\"\n>       assert test_a_call._to_json()[\"longrepr\"][\"reprtraceback\"][\"style\"] == \"long\"\nE       KeyError: 'reprtraceback'\n\n/testbed/testing/test_reports.py:26: KeyError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_xdist_longrepr_to_str_issue_2410\nplugins: forked-1.6.0, xdist-1.29.0\ncollected 2 items\n\ntest_xdist_longrepr_to_str_issue_241.py F.                               [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n>   def test_a(): assert False\nE   assert False\n\ntest_xdist_longrepr_to_str_issue_241.py:1: AssertionError\n========================= 1 failed, 1 passed in 0.05s ==========================\n_____________ TestReportSerialization.test_unserialization_failure _____________\n\nself = <test_reports.TestReportSerialization object at 0x75819644b070>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_unserialization_failure0')>\n\n    def test_unserialization_failure(self, testdir):\n        \"\"\"Check handling of failure during unserialization of report types.\"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a():\n                assert False\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 3\n        test_a_call = reports[1]\n        data = test_a_call._to_json()\n>       entry = data[\"longrepr\"][\"reprtraceback\"][\"reprentries\"][0]\nE       KeyError: 'reprtraceback'\n\n/testbed/testing/test_reports.py:236: KeyError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_unserialization_failure0\nplugins: forked-1.6.0, xdist-1.29.0\ncollected 1 item\n\ntest_unserialization_failure.py F                                        [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert False\nE       assert False\n\ntest_unserialization_failure.py:2: AssertionError\n============================== 1 failed in 0.02s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_reports.py::TestReportSerialization::test_xdist_longrepr_to_str_issue_241\nFAILED testing/test_reports.py::TestReportSerialization::test_unserialization_failure\n2 failed, 12 passed in 1.15s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "afbf4bbc8675970a1cb775d8202817080cfe6fa3e160967112ebbed7cb55f537",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "a71df3ef716cabe43ead70bd8311cda3aeadcb986bea501da0ea9262f31c3925",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.02s\n"
+          },
+          "issue": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "0ee5888eac5501909c7d7da392d69c44baa7c918e85045cdb4f2eb4f722f4c68",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.70s\n"
+          },
+          "passed": true
+        }
+      },
+      "baseline_decision": "reject",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "patch_sha256": "ac35cf503f7519c8871a1be0cb74a42ccc1d884b2db3e7783f63d0fa8c3a217a",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "regression": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "f9fca42c556f3925750fb7fd316c2bdfd5ed55fa51723ed47aa54d4150ec7a2f",
+        "output_tail": ".........F....                                                           [100%]\n=================================== FAILURES ===================================\n_____________ TestReportSerialization.test_unserialization_failure _____________\n\nself = <test_reports.TestReportSerialization object at 0x77339a6b7be0>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_unserialization_failure0')>\n\n    def test_unserialization_failure(self, testdir):\n        \"\"\"Check handling of failure during unserialization of report types.\"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a():\n                assert False\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 3\n        test_a_call = reports[1]\n        data = test_a_call._to_json()\n        entry = data[\"longrepr\"][\"reprtraceback\"][\"reprentries\"][0]\n        assert entry[\"type\"] == \"ReprEntry\"\n    \n        entry[\"type\"] = \"Unknown\"\n        with pytest.raises(\n            RuntimeError, match=\"INTERNALERROR: Unknown entry type returned: Unknown\"\n        ):\n>           TestReport._from_json(data)\nE           Failed: DID NOT RAISE <class 'RuntimeError'>\n\n/testbed/testing/test_reports.py:243: Failed\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_unserialization_failure0\nplugins: forked-1.6.0, xdist-1.29.0\ncollected 1 item\n\ntest_unserialization_failure.py F                                        [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert False\nE       assert False\n\ntest_unserialization_failure.py:2: AssertionError\n============================== 1 failed in 0.02s ===============================\n=========================== short test summary info ============================\nFAILED testing/test_reports.py::TestReportSerialization::test_unserialization_failure\n1 failed, 13 passed in 1.07s\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt1.json": {
+          "check_sha256": "afbf4bbc8675970a1cb775d8202817080cfe6fa3e160967112ebbed7cb55f537",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "4bcefcc9f6c645923b9993ccf73ad92e6b400ca25458ea14e095857fc2131342",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n"
+          },
+          "issue": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "1ab9905d8b0f34f6d791ff7da4efa2de0f7f3e282a078758cc0496cc0230c0f0",
+            "output_tail": ".                                                                        [100%]\n1 passed in 0.63s\n"
+          },
+          "passed": true
+        }
+      },
+      "baseline_decision": "reject",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "6404a36a48fbf9b7992145b4ff2a18a202a5de063a4c373f1fee1560b66ce142",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        50004303\nhash randomization: on (PYTHONHASHSEED=2485044845)\n\nsympy/combinatorics/tests/test_permutations.py[9] .........                 [OK]\n\n================== tests finished: 9 passed, in 0.20 seconds ===================\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt2.amended.json": {
+          "check_sha256": "b89bb175dd25796cd69112607a0b88b3983658edb70bbe5ebf21689a1d04e1a3",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "5bd90e533f4f8f0916157120e657b4536378053c650cc40f1c150bb31b114604",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "8469549c14f0a9efed26fdd7410970193d48d943d963fcd3d1d62b14b84ea82a",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/test_permutation_subclass_probe.py\", line 16, in test_subclass_alternate_factory\n    assert type(result) is TaggedPermutation\nAssertionError\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "patch_sha256": "85855aaff7ac8ba358267322d1adc8d566fdd22acd857e7fd707198d7933865a",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "72777790967037d4a0adb86784a908cc70153d6ee39bec6ae473f84dcde8ab44",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        83429289\nhash randomization: on (PYTHONHASHSEED=1777907527)\n\nsympy/combinatorics/tests/test_permutations.py[9] .........                 [OK]\n\n================== tests finished: 9 passed, in 0.12 seconds ===================\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt2.amended.json": {
+          "check_sha256": "b89bb175dd25796cd69112607a0b88b3983658edb70bbe5ebf21689a1d04e1a3",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "5bd90e533f4f8f0916157120e657b4536378053c650cc40f1c150bb31b114604",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "8469549c14f0a9efed26fdd7410970193d48d943d963fcd3d1d62b14b84ea82a",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/test_permutation_subclass_probe.py\", line 16, in test_subclass_alternate_factory\n    assert type(result) is TaggedPermutation\nAssertionError\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "fc918455257af3c3b73b7ca0f176ff56b023a2d5b2233cc32650978041113527",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        44364551\nhash randomization: on (PYTHONHASHSEED=2674815017)\n\nsympy/combinatorics/tests/test_permutations.py[9] .........                 [OK]\n\n================== tests finished: 9 passed, in 0.13 seconds ===================\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt2.amended.json": {
+          "check_sha256": "b89bb175dd25796cd69112607a0b88b3983658edb70bbe5ebf21689a1d04e1a3",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "5bd90e533f4f8f0916157120e657b4536378053c650cc40f1c150bb31b114604",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "8469549c14f0a9efed26fdd7410970193d48d943d963fcd3d1d62b14b84ea82a",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/test_permutation_subclass_probe.py\", line 16, in test_subclass_alternate_factory\n    assert type(result) is TaggedPermutation\nAssertionError\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "patch_check": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "regression": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "ab91f8bd426e9e303969ab3511e315d52632fa8965de88e73534eea0d75522df",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        44882307\nhash randomization: on (PYTHONHASHSEED=2953328965)\n\nsympy/combinatorics/tests/test_permutations.py[9] .........                 [OK]\n\n================== tests finished: 9 passed, in 0.13 seconds ===================\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "checks": {
+        "generated_probe.focused_check.attempt2.amended.json": {
+          "check_sha256": "b89bb175dd25796cd69112607a0b88b3983658edb70bbe5ebf21689a1d04e1a3",
+          "fixture": {
+            "returncode": 0,
+            "passed": true,
+            "output_sha256": "5bd90e533f4f8f0916157120e657b4536378053c650cc40f1c150bb31b114604",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+          },
+          "issue": {
+            "returncode": 1,
+            "passed": false,
+            "output_sha256": "8469549c14f0a9efed26fdd7410970193d48d943d963fcd3d1d62b14b84ea82a",
+            "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/test_permutation_subclass_probe.py\", line 16, in test_subclass_alternate_factory\n    assert type(result) is TaggedPermutation\nAssertionError\n"
+          },
+          "passed": false
+        }
+      },
+      "baseline_decision": "accept",
+      "devalign_decision": "reject"
+    }
+  ]
+}

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "task_id": "scikit-learn__scikit-learn-12973",
+  "created_without_candidate": true,
+  "relations": [
+    {
+      "relation_id": "lassolarsic-default-fit-respects-constructor-copy-setting",
+      "kind": "reported_behavior",
+      "description": "Calling fit without a copy override sends the constructor copy setting to preprocessing and path fitting.",
+      "public_symbols": ["sklearn.linear_model.LassoLarsIC.fit"],
+      "evidence_sources": ["public issue description"],
+      "oracle_claims": ["both internal copy boundaries receive copy_X=False"],
+      "required": true
+    },
+    {
+      "relation_id": "lassolarsic-explicit-fit-copy-override-is-consistent",
+      "kind": "unchanged_boundary",
+      "description": "An explicit fit override is applied consistently at preprocessing and path fitting.",
+      "public_symbols": ["sklearn.linear_model.LassoLarsIC.fit"],
+      "evidence_sources": ["public issue proposal", "public fit implementation"],
+      "oracle_claims": ["both internal copy boundaries receive the explicit copy_X value"],
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,8 @@
+Implemented the minimal production fix in [src/_pytest/skipping.py](</var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_medium_attempt_01-zdcu_gwu/src/_pytest/skipping.py:273>).
+
+`--runxfail` now leaves skipped reports available for correct item-location reporting while preserving xfail behavior.
+
+Validation:
+- `git diff --check` passed
+- Syntax check passed
+- Full test execution was blocked by an incompatible local dependency (`_pytest._py` missing)

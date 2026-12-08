@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "task_id": "pylint-dev__pylint-6528",
+  "image": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6528@sha256:47e14a7e2b6d5f6d24ab4632ac11bd1493ab57030a8c6becdc3083c7574d0604",
+  "probe_path": "/lfs/skampere2/0/vmadan/devalign-v23-generated-checks/pylint-dev__pylint-6528/generated_probe.focused_check.attempt1.json",
+  "probe_sha256": "65ff22875466672a1027bb51d233a23c1036d4f1d22a5a0d140c34f834c71143",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "repetition": 1,
+      "fixture_returncode": 0,
+      "fixture_stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.21s\n",
+      "fixture_stderr": "",
+      "issue_returncode": 1,
+      "issue_stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_issue_behavior ______________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_issue_behavior0')\n\n    def test_issue_behavior(tmp_path: Path) -> None:\n        repo_root = Path(__file__).parents[1]\n        control_file, ignored_file = _make_fixture(tmp_path)\n    \n        result = _run_pylint(\n            repo_root,\n            \"--recursive=y\",\n            \"--ignore=.a\",\n            \"--disable=all\",\n            \"--enable=unused-import\",\n            str(tmp_path),\n        )\n        output = result.stdout + result.stderr\n    \n        assert result.returncode != 0\n        assert \"bar.py:1:0: W0611\" in output\n        assert \"Unused import os\" in output\n>       assert str(ignored_file) not in output\nE       AssertionError: assert '/tmp/pytest...r0/.a/foo.py' not in '***********... 0.00/10\\n\\n'\nE         '/tmp/pytest-of-roo...behavior0/.a/foo.py' is contained here:\nE           odule foo\nE           /tmp/pytest-of-root/pytest-1/test_issue_behavior0/.a/foo.py:1:0: W0611: Unused import os (unused-import)\nE           \nE           -----------------------------------\nE           Your code has been rated at 0.00/10\n\ntests/test_probe.py:63: AssertionError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_probe.py::test_issue_behavior - AssertionError: assert '/tm...\n1 failed, 1 warning in 1.11s\n",
+      "issue_stderr": "",
+      "semantic_failure": true,
+      "admitted": true
+    },
+    {
+      "repetition": 2,
+      "fixture_returncode": 0,
+      "fixture_stdout": ".                                                                        [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 1.06s\n",
+      "fixture_stderr": "",
+      "issue_returncode": 1,
+      "issue_stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_issue_behavior ______________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-1/test_issue_behavior0')\n\n    def test_issue_behavior(tmp_path: Path) -> None:\n        repo_root = Path(__file__).parents[1]\n        control_file, ignored_file = _make_fixture(tmp_path)\n    \n        result = _run_pylint(\n            repo_root,\n            \"--recursive=y\",\n            \"--ignore=.a\",\n            \"--disable=all\",\n            \"--enable=unused-import\",\n            str(tmp_path),\n        )\n        output = result.stdout + result.stderr\n    \n        assert result.returncode != 0\n        assert \"bar.py:1:0: W0611\" in output\n        assert \"Unused import os\" in output\n>       assert str(ignored_file) not in output\nE       AssertionError: assert '/tmp/pytest...r0/.a/foo.py' not in '***********... 0.00/10\\n\\n'\nE         '/tmp/pytest-of-roo...behavior0/.a/foo.py' is contained here:\nE           odule foo\nE           /tmp/pytest-of-root/pytest-1/test_issue_behavior0/.a/foo.py:1:0: W0611: Unused import os (unused-import)\nE           \nE           -----------------------------------\nE           Your code has been rated at 0.00/10\n\ntests/test_probe.py:63: AssertionError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_probe.py::test_issue_behavior - AssertionError: assert '/tm...\n1 failed, 1 warning in 1.07s\n",
+      "issue_stderr": "",
+      "semantic_failure": true,
+      "admitted": true
+    }
+  ],
+  "admitted": true
+}

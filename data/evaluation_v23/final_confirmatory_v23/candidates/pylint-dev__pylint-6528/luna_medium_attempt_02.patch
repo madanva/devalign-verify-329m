@@ -1,0 +1,71 @@
+diff --git a/pylint/lint/pylinter.py b/pylint/lint/pylinter.py
+index 53345a6..3557271 100644
+--- a/pylint/lint/pylinter.py
++++ b/pylint/lint/pylinter.py
+@@ -565,20 +565,40 @@ class PyLinter(
+                 self._msgs_state[msg.msgid] = False
+ 
+     @staticmethod
+-    def _discover_files(files_or_modules: Sequence[str]) -> Iterator[str]:
++    def _discover_files(
++        files_or_modules: Sequence[str],
++        ignore_list: Sequence[str],
++        ignore_list_re: Sequence[Any],
++        ignore_list_paths_re: Sequence[Any],
++    ) -> Iterator[str]:
+         """Discover python modules and packages in sub-directory.
+ 
+         Returns iterator of paths to discovered modules and packages.
+         """
++        def is_ignored(path: str) -> bool:
++            basename = os.path.basename(path)
++            return (
++                basename in ignore_list
++                or any(pattern.match(basename) for pattern in ignore_list_re)
++                or any(pattern.match(path) for pattern in ignore_list_paths_re)
++            )
++
+         for something in files_or_modules:
++            if is_ignored(something):
++                continue
+             if os.path.isdir(something) and not os.path.isfile(
+                 os.path.join(something, "__init__.py")
+             ):
+                 skip_subtrees: list[str] = []
+-                for root, _, files in os.walk(something):
++                for root, dirs, files in os.walk(something):
+                     if any(root.startswith(s) for s in skip_subtrees):
+                         # Skip subtree of already discovered package.
+                         continue
++                    dirs[:] = [
++                        directory
++                        for directory in dirs
++                        if not is_ignored(os.path.join(root, directory))
++                    ]
+                     if "__init__.py" in files:
+                         skip_subtrees.append(root)
+                         yield root
+@@ -587,6 +607,7 @@ class PyLinter(
+                             os.path.join(root, file)
+                             for file in files
+                             if file.endswith(".py")
++                            and not is_ignored(os.path.join(root, file))
+                         )
+             else:
+                 yield something
+@@ -605,7 +626,14 @@ class PyLinter(
+             )
+             files_or_modules = (files_or_modules,)  # type: ignore[assignment]
+         if self.config.recursive:
+-            files_or_modules = tuple(self._discover_files(files_or_modules))
++            files_or_modules = tuple(
++                self._discover_files(
++                    files_or_modules,
++                    self.config.ignore,
++                    self.config.ignore_patterns,
++                    self.config.ignore_paths,
++                )
++            )
+         if self.config.from_stdin:
+             if len(files_or_modules) != 1:
+                 raise exceptions.InvalidArgsError(

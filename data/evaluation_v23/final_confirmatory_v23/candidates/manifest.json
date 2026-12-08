@@ -1,0 +1,302 @@
+{
+  "schema_version": "1.0",
+  "study_id": "final_confirmatory_v23",
+  "protocol_sha256": "fde11cdde6f6fcb3744cc654f2ebf1533554a0767db2b8c828177551884d4726",
+  "generation": {
+    "retain_every_successful_production_only_patch": true,
+    "retain_duplicate_patches": true,
+    "early_stopping": false,
+    "arms": [
+      {
+        "arm_id": "luna_low",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "low",
+        "attempts_per_task": 2
+      },
+      {
+        "arm_id": "luna_medium",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "medium",
+        "attempts_per_task": 2
+      }
+    ],
+    "provider": {
+      "id": "stanford",
+      "name": "Stanford AI API",
+      "base_url": "https://aiapi-prod.stanford.edu/v1",
+      "env_key": "ANARRES_GATEWAY_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false
+    },
+    "wall_time_limit_seconds_per_attempt": 900,
+    "candidate_inputs": [
+      "public issue text",
+      "base revision source",
+      "base revision public documentation",
+      "base revision public tests"
+    ],
+    "forbidden_inputs": [
+      "DevAlign executable checks",
+      "developer patch",
+      "reserved test patch",
+      "official test names",
+      "benchmark hints",
+      "candidate correctness labels"
+    ]
+  },
+  "validation_checks_available_to_generator": false,
+  "records": [
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 67.373,
+      "source_archive_sha256": "23701e72ca29787b9beff8b5e4661e21b78845bd99a19a24be57605f4ac22a2c",
+      "packet_sha256": "5400aab839083ee462afc2977463a6bfec6c99c286737efd8cdda805b86688d1",
+      "prompt_sha256": "bee665de5d4842e797c74e0d76ad483a1668eea432ec5ad2fb8b623f81b5871b",
+      "events_sha256": "fd6cd91889f7291eeca0b9e0f14c495358169545b899e953cd753cb57f6c1aa0",
+      "final_message_sha256": "249b005b4dde276ad9614fdfc74a0ddb7b2bfab8fde6fc021f2bc49d068ebe74",
+      "patch_sha256": "f3588d33ff38e745061877dc89c3ebf832caa31730f46a68d9f4bcf37956986f",
+      "patch_bytes": 93644,
+      "changed_paths": [
+        "pylint/lint/pylinter.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 52.402,
+      "source_archive_sha256": "23701e72ca29787b9beff8b5e4661e21b78845bd99a19a24be57605f4ac22a2c",
+      "packet_sha256": "5400aab839083ee462afc2977463a6bfec6c99c286737efd8cdda805b86688d1",
+      "prompt_sha256": "bee665de5d4842e797c74e0d76ad483a1668eea432ec5ad2fb8b623f81b5871b",
+      "events_sha256": "904bab4fa1cc08990f72d0d4a371489b3ac4a6264ce2661e695484fbbee37051",
+      "final_message_sha256": "f43fa79e15cca3ed7401109ce86e548de8acdc9582e6c17acfc55a2ce750b612",
+      "patch_sha256": "bc7ad7c5c04f6fd2a657eae2baf25edd3d8adcd162a346f683e72aad199b35da",
+      "patch_bytes": 2122,
+      "changed_paths": [
+        "pylint/lint/pylinter.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 102.892,
+      "source_archive_sha256": "23701e72ca29787b9beff8b5e4661e21b78845bd99a19a24be57605f4ac22a2c",
+      "packet_sha256": "5400aab839083ee462afc2977463a6bfec6c99c286737efd8cdda805b86688d1",
+      "prompt_sha256": "bee665de5d4842e797c74e0d76ad483a1668eea432ec5ad2fb8b623f81b5871b",
+      "events_sha256": "b1c20c728c389b82d30d34b019c55453ea26092bb4e26d4c977802de5312a3b9",
+      "final_message_sha256": "7b495fd761610a3b2124ba1cd0f642a3e5e06f5eb58b27f203348fc9f53144e9",
+      "patch_sha256": "013ba39359aec4914bd37f738acfa335463ac8183094c1d9ac0fc2a09706cc27",
+      "patch_bytes": 2053,
+      "changed_paths": [
+        "pylint/lint/pylinter.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 160.193,
+      "source_archive_sha256": "23701e72ca29787b9beff8b5e4661e21b78845bd99a19a24be57605f4ac22a2c",
+      "packet_sha256": "5400aab839083ee462afc2977463a6bfec6c99c286737efd8cdda805b86688d1",
+      "prompt_sha256": "bee665de5d4842e797c74e0d76ad483a1668eea432ec5ad2fb8b623f81b5871b",
+      "events_sha256": "8167510dda6cb86b243cb2a9b02de96f34dcfd8fdabc64e7364cf2dd7800d420",
+      "final_message_sha256": "cc5e85e2c33447deb9d6318e8c0b836d65046f3b775185c60cde92fbdf542ba2",
+      "patch_sha256": "062dadec6ed0f7a737db8c7667b19621b3420ffac7460cfec41994bbe00bc32f",
+      "patch_bytes": 2989,
+      "changed_paths": [
+        "pylint/lint/pylinter.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 67.429,
+      "source_archive_sha256": "8a819c1c09449b6046b8013036e00380fe830a91fde067619839cc2b3f8e06f5",
+      "packet_sha256": "f7ce365d72c473e91bff755c74560fb76b9f26b8461802e401bbc9c153b90493",
+      "prompt_sha256": "f3b833c8b06042c818aa7669cf7602c84486b7b5f1dcbab57cbc64687521de8b",
+      "events_sha256": "db996f15b41a81aaf73d00df5934f5c2ab43fbdd0382401a6e9ca1222699ab58",
+      "final_message_sha256": "556d43bf9eb05e9759fa55b4d3a002c71d9a49e6d050d1f0abfabbb6c93e4a29",
+      "patch_sha256": "062e41645ca40e68db5a715783e91e44b8c44a79093fc0a366b5d07f6396151e",
+      "patch_bytes": 636,
+      "changed_paths": [
+        "src/_pytest/reports.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 56.643,
+      "source_archive_sha256": "8a819c1c09449b6046b8013036e00380fe830a91fde067619839cc2b3f8e06f5",
+      "packet_sha256": "f7ce365d72c473e91bff755c74560fb76b9f26b8461802e401bbc9c153b90493",
+      "prompt_sha256": "f3b833c8b06042c818aa7669cf7602c84486b7b5f1dcbab57cbc64687521de8b",
+      "events_sha256": "ca861ae8bfe658c90fa6385e0dfa3810c3025824cf233219d66270ada0d98bc9",
+      "final_message_sha256": "c92fea6ed61ab7ef08aae06041f13a530528e2fee4794b42ecac9e2efcc4275e",
+      "patch_sha256": "b8807bcf04cff66608b0c832abc8019ff07ced1bfb779e55964b750c8d440fb2",
+      "patch_bytes": 3362,
+      "changed_paths": [
+        "src/_pytest/reports.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 132.389,
+      "source_archive_sha256": "8a819c1c09449b6046b8013036e00380fe830a91fde067619839cc2b3f8e06f5",
+      "packet_sha256": "f7ce365d72c473e91bff755c74560fb76b9f26b8461802e401bbc9c153b90493",
+      "prompt_sha256": "f3b833c8b06042c818aa7669cf7602c84486b7b5f1dcbab57cbc64687521de8b",
+      "events_sha256": "ce6092e6e96940eb5af455dbe7a826f102ca9636a781692b1a8d72b6c38a96b5",
+      "final_message_sha256": "db38747dfd9f5805c7468a0c43141db064242b8feceabce77331c1d0e86a8600",
+      "patch_sha256": "e11ddd65ddcf75ec98fdcaefc96423cde9421ab1b57a305a158def416b7e5626",
+      "patch_bytes": 7738,
+      "changed_paths": [
+        "src/_pytest/reports.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 128.507,
+      "source_archive_sha256": "8a819c1c09449b6046b8013036e00380fe830a91fde067619839cc2b3f8e06f5",
+      "packet_sha256": "f7ce365d72c473e91bff755c74560fb76b9f26b8461802e401bbc9c153b90493",
+      "prompt_sha256": "f3b833c8b06042c818aa7669cf7602c84486b7b5f1dcbab57cbc64687521de8b",
+      "events_sha256": "4557b2373dc5a58bf9dad900562db784212f8257f599dbedd190cbb91114fd20",
+      "final_message_sha256": "92122c8f6aaa522251fb3bee82d26d7237ad3215da55bd1e54623b2b80fc4a47",
+      "patch_sha256": "ac35cf503f7519c8871a1be0cb74a42ccc1d884b2db3e7783f63d0fa8c3a217a",
+      "patch_bytes": 6597,
+      "changed_paths": [
+        "src/_pytest/reports.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 51.979,
+      "source_archive_sha256": "8a5eff84191e223337af3bafe6488419a76a084407657053b0b64f979a50cd2e",
+      "packet_sha256": "2abfd123ce15a98082d43d1b8d0901f2de08ba7560f948cebd2716ad5458fbd0",
+      "prompt_sha256": "32e4af2f2dbe164942976269a15d762d1cebca7b095706a5293b02d12c4c46d7",
+      "events_sha256": "c9bec7ee05c3b7dfc0cdf54ec0ca8f1e46b9c0fa0f7a6a89ac95071a8f698a92",
+      "final_message_sha256": "7cc0a92377247724f003b8d1295ef74d535924dc310d3efa9028828609a6b98e",
+      "patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "patch_bytes": 1925,
+      "changed_paths": [
+        "sympy/combinatorics/permutations.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 40.102,
+      "source_archive_sha256": "8a5eff84191e223337af3bafe6488419a76a084407657053b0b64f979a50cd2e",
+      "packet_sha256": "2abfd123ce15a98082d43d1b8d0901f2de08ba7560f948cebd2716ad5458fbd0",
+      "prompt_sha256": "32e4af2f2dbe164942976269a15d762d1cebca7b095706a5293b02d12c4c46d7",
+      "events_sha256": "0bfab219cfa380b2bcc6049973ed232389761740bfd22dd5da087c800fdb3c55",
+      "final_message_sha256": "11e5e7ebf7f523d33352e6025930252b41312d175e2784a36acd0868931d4291",
+      "patch_sha256": "85855aaff7ac8ba358267322d1adc8d566fdd22acd857e7fd707198d7933865a",
+      "patch_bytes": 1873,
+      "changed_paths": [
+        "sympy/combinatorics/permutations.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 76.793,
+      "source_archive_sha256": "8a5eff84191e223337af3bafe6488419a76a084407657053b0b64f979a50cd2e",
+      "packet_sha256": "2abfd123ce15a98082d43d1b8d0901f2de08ba7560f948cebd2716ad5458fbd0",
+      "prompt_sha256": "32e4af2f2dbe164942976269a15d762d1cebca7b095706a5293b02d12c4c46d7",
+      "events_sha256": "f4c34515ae80de4cd3c0b20c4d87d158be675598a5b36c1908f3ed8aedfd331b",
+      "final_message_sha256": "e1b4b82b1ba26c3e7ad692833d232e58c78b87e95020fcb275dee92962199ad5",
+      "patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "patch_bytes": 1925,
+      "changed_paths": [
+        "sympy/combinatorics/permutations.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 73.92,
+      "source_archive_sha256": "8a5eff84191e223337af3bafe6488419a76a084407657053b0b64f979a50cd2e",
+      "packet_sha256": "2abfd123ce15a98082d43d1b8d0901f2de08ba7560f948cebd2716ad5458fbd0",
+      "prompt_sha256": "32e4af2f2dbe164942976269a15d762d1cebca7b095706a5293b02d12c4c46d7",
+      "events_sha256": "a14b793e678080c97d7289b0158bdfda9574c8e8cc88bfa24c641079676c2775",
+      "final_message_sha256": "1514ec5ed479891a2bbc99a26bd7a6d725c86c42f0bbc14d5c22e6179b5ea659",
+      "patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "patch_bytes": 1925,
+      "changed_paths": [
+        "sympy/combinatorics/permutations.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    }
+  ]
+}

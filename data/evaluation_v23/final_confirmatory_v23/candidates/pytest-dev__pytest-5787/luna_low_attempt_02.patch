@@ -1,0 +1,69 @@
+diff --git a/src/_pytest/reports.py b/src/_pytest/reports.py
+index 4682d5b..3de4d73 100644
+--- a/src/_pytest/reports.py
++++ b/src/_pytest/reports.py
+@@ -3,6 +3,7 @@ from typing import Optional
+ 
+ import py
+ 
++from _pytest._code.code import ExceptionChainRepr
+ from _pytest._code.code import ExceptionInfo
+ from _pytest._code.code import ReprEntry
+ from _pytest._code.code import ReprEntryNative
+@@ -177,12 +178,25 @@ class BaseReport:
+                 new_entries.append(entry_data)
+ 
+             reprtraceback["reprentries"] = new_entries
+-
+-            return {
++            result = {
+                 "reprcrash": reprcrash,
+                 "reprtraceback": reprtraceback,
+                 "sections": rep.longrepr.sections,
+             }
++            if hasattr(rep.longrepr, "chain"):
++                result["chain"] = []
++                for traceback, crash, descr in rep.longrepr.chain:
++                    traceback = traceback.__dict__.copy()
++                    entries = []
++                    for entry in traceback["reprentries"]:
++                        data = {"type": type(entry).__name__, "data": entry.__dict__.copy()}
++                        for key, value in data["data"].items():
++                            if hasattr(value, "__dict__"):
++                                data["data"][key] = value.__dict__.copy()
++                        entries.append(data)
++                    traceback["reprentries"] = entries
++                    result["chain"].append((traceback, crash.__dict__.copy(), descr))
++            return result
+ 
+         d = self.__dict__.copy()
+         if hasattr(self.longrepr, "toterminal"):
+@@ -219,6 +233,7 @@ class BaseReport:
+ 
+                 reprtraceback = reportdict["longrepr"]["reprtraceback"]
+                 reprcrash = reportdict["longrepr"]["reprcrash"]
++                chain = reportdict["longrepr"].get("chain")
+ 
+                 unserialized_entries = []
+                 reprentry = None
+@@ -254,6 +269,20 @@ class BaseReport:
+                     reprtraceback=ReprTraceback(**reprtraceback),
+                     reprcrash=ReprFileLocation(**reprcrash),
+                 )
++                if chain:
++                    chain_entries = []
++                    for tb, crash, descr in chain:
++                        entries = []
++                        for entry_data in tb["reprentries"]:
++                            data = entry_data["data"]
++                            if entry_data["type"] == "ReprEntryNative":
++                                entry = ReprEntryNative(data["lines"])
++                            else:
++                                entry = ReprEntry(lines=data["lines"], reprfuncargs=ReprFuncArgs(**data["reprfuncargs"]) if data["reprfuncargs"] else None, reprlocals=ReprLocals(data["reprlocals"]["lines"]) if data["reprlocals"] else None, filelocrepr=ReprFileLocation(**data["reprfileloc"]) if data["reprfileloc"] else None, style=data["style"])
++                            entries.append(entry)
++                        tb["reprentries"] = entries
++                        chain_entries.append((ReprTraceback(**tb), ReprFileLocation(**crash), descr))
++                    exception_info = ExceptionChainRepr(chain_entries)
+ 
+                 for section in reportdict["longrepr"]["sections"]:
+                     exception_info.addsection(*section)

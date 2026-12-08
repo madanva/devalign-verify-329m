@@ -1,0 +1,28 @@
+diff --git a/sphinx/domains/python.py b/sphinx/domains/python.py
+index 79d7e4f..51b6913 100644
+--- a/sphinx/domains/python.py
++++ b/sphinx/domains/python.py
+@@ -1224,6 +1224,10 @@ class PythonDomain(Domain):
+             if mod.docname == docname:
+                 del self.modules[modname]
+ 
++    def process_field_xref(self, pnode: pending_xref) -> None:
++        pnode['py:module'] = self.env.ref_context.get('py:module')
++        pnode['py:class'] = self.env.ref_context.get('py:class')
++
+     def merge_domaindata(self, docnames: List[str], otherdata: Dict) -> None:
+         # XXX check duplicates?
+         for fullname, obj in otherdata['objects'].items():
+diff --git a/sphinx/util/docfields.py b/sphinx/util/docfields.py
+index 404bb12..83a0ba4 100644
+--- a/sphinx/util/docfields.py
++++ b/sphinx/util/docfields.py
+@@ -294,7 +294,7 @@ class DocFieldTransformer:
+                         typed_field.typerolename,
+                         self.directive.domain,
+                         target,
+-                        contnode=content[0],
++                        contnode=content[0], env=env,
+                     )
+                     if _is_single_paragraph(field_body):
+                         paragraph = cast(nodes.paragraph, field_body[0])

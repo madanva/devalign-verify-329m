@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "personalized_controller_vertical_slice_v1",
+  "seed": 329,
+  "task": "tasks/window_bounds",
+  "candidates": ["candidate_correct", "candidate_plausible"],
+  "grid": {
+    "lambda_cost": [0.1, 0.25, 0.5, 1.0, 2.0, 3.0],
+    "eta_evidence": [0.0, 0.1, 0.5, 1.0, 2.0]
+  },
+  "inverse_temperature": 2.0,
+  "query_budget": 4,
+  "certificates": {
+    "cheap": {"residual_risk": 0.35, "normalized_cost": 0.2, "discriminating_evidence": 0.5},
+    "balanced": {"residual_risk": 0.15, "normalized_cost": 0.5, "discriminating_evidence": 1.0},
+    "evidence": {"residual_risk": 0.05, "normalized_cost": 0.9, "discriminating_evidence": 1.5},
+    "cost_only": {"residual_risk": 0.35, "normalized_cost": 0.8, "discriminating_evidence": 0.5},
+    "signal_only": {"residual_risk": 0.35, "normalized_cost": 0.2, "discriminating_evidence": 1.5},
+    "risky": {"residual_risk": 0.65, "normalized_cost": 0.1, "discriminating_evidence": 0.0}
+  },
+  "elicitation_queries": [
+    ["cheap", "evidence"],
+    ["cheap", "cost_only"],
+    ["cheap", "signal_only"],
+    ["balanced", "evidence"],
+    ["risky", "balanced"],
+    ["signal_only", "evidence"]
+  ],
+  "heldout_queries": [
+    ["risky", "evidence"],
+    ["cost_only", "balanced"],
+    ["cheap", "balanced"]
+  ],
+  "simulated_users": {
+    "cost_sensitive": {"lambda_cost": 3.0, "eta_evidence": 0.1},
+    "evidence_seeking": {"lambda_cost": 0.25, "eta_evidence": 2.0}
+  },
+  "risk_model": {
+    "initial_risk": 0.65,
+    "pass_multipliers": {
+      "reported_test": 0.7,
+      "targeted_test": 0.2,
+      "scoped_regression": 0.8
+    },
+    "evidence_gains": {
+      "reported_test": 0.2,
+      "targeted_test": 1.0,
+      "scoped_regression": 0.1
+    }
+  },
+  "compiler": {
+    "hard_cost_cap": 4.5,
+    "cost_scale": 1.0,
+    "accept_risk_ceiling": 0.15,
+    "mandatory_probe_ids": ["reported"]
+  },
+  "cost_accounting": {
+    "compute_usd_per_hour": 0.25,
+    "input_usd_per_million_tokens": 0.0,
+    "output_usd_per_million_tokens": 0.0,
+    "basis": "Declared sensitivity assumption for local CPU execution. The fixed controller makes no model API calls."
+  }
+}

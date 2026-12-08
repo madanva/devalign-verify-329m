@@ -1,0 +1,224 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "external_patch_replay_v1",
+  "scientific_role": "retrospective external-validity replay over public unfiltered agent patches",
+  "source": {
+    "benchmark": "SWE-bench test",
+    "submission_id": "20240402_sweagent_gpt4",
+    "agent": "SWE-agent",
+    "model": "gpt-4-1106-preview",
+    "attempts_per_task": 1,
+    "experiments_commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+    "results_url": "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/test/20240402_sweagent_gpt4/results/results.json",
+    "results_sha256": "e8082bc952b8e41364c2cf5e48741f2f6779860677cc0cff9d173a1297ddb5e2",
+    "trajectory_url_template": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/{task_id}.traj"
+  },
+  "selection_rule": "All task ids with an admission configuration at freeze time, excluding the non-task v3_task_roles file. Tasks without a generated patch remain recorded as unavailable. No task is selected or removed using its resolved outcome.",
+  "records": [
+    {
+      "task_id": "astropy__astropy-12907",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/astropy__astropy-12907.traj",
+      "trajectory_sha256": "a5e793f1ae461352e2b85fcbf144fc8faecdc44a7be5c27e6ebc29a6b3237975",
+      "patch_path": "data/external/external_patch_replay_v1/astropy__astropy-12907/patch.diff",
+      "patch_sha256": "bc121e351c0bcd0b8e3a619da6a6a0c5fda3fa28e490c19d035c12f82bdc6054",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 459.66503000000085,
+        "instance_cost": 4.0995800000000004,
+        "tokens_sent": 400361,
+        "tokens_received": 3199,
+        "api_calls": 36
+      }
+    },
+    {
+      "task_id": "django__django-11179",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/django__django-11179.traj",
+      "trajectory_sha256": "e501207e96510c86ee732f9cfc2cedb0e8e6726afcf0f7162a67aabf916a221c",
+      "patch_path": "data/external/external_patch_replay_v1/django__django-11179/patch.diff",
+      "patch_sha256": "afb10002fca204927cb79716d4f5a56423821b836e4431600640eadc402b65b1",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 573.4074699999993,
+        "instance_cost": 1.6870100000000001,
+        "tokens_sent": 161417,
+        "tokens_received": 2428,
+        "api_calls": 16
+      }
+    },
+    {
+      "task_id": "matplotlib__matplotlib-26208",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/matplotlib__matplotlib-26208.traj",
+      "trajectory_sha256": "afd38f7192e7ab2c6bd7730ecdc7c8bc93212d5805cdfe6dafe5db5f50b47a85",
+      "patch_path": "data/external/external_patch_replay_v1/matplotlib__matplotlib-26208/patch.diff",
+      "patch_sha256": "b0d26be25d05c485f65dfeab07a985bf249731bc250009c8a5a92855b137f68a",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 75.45389000000009,
+        "instance_cost": 4.07788,
+        "tokens_sent": 391465,
+        "tokens_received": 5441,
+        "api_calls": 29
+      }
+    },
+    {
+      "task_id": "mwaskom__seaborn-3069",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/mwaskom__seaborn-3069.traj",
+      "trajectory_sha256": "b96830bfb4b86c8722bf54c9c9253410ac00446315f168558970891a265d1621",
+      "patch_path": "data/external/external_patch_replay_v1/mwaskom__seaborn-3069/patch.diff",
+      "patch_sha256": "849ad65bdfca982da214909b20938d04d200a0238f104bbea5179345dc2a3f66",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 561.1743100000001,
+        "instance_cost": 3.2983100000000007,
+        "tokens_sent": 317720,
+        "tokens_received": 4037,
+        "api_calls": 27
+      }
+    },
+    {
+      "task_id": "pallets__flask-5014",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/pallets__flask-5014.traj",
+      "trajectory_sha256": "dc2fd7f1f40a98d99830887ef071f87ee6928e006b7f6388309a64d2161d7805",
+      "patch_path": "data/external/external_patch_replay_v1/pallets__flask-5014/patch.diff",
+      "patch_sha256": "e0729216d0c625228b88ee8f95b4cd539c61ba9ae8c5fda5faacaf73629a9b7c",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 353.7478199999993,
+        "instance_cost": 1.26526,
+        "tokens_sent": 122797,
+        "tokens_received": 1243,
+        "api_calls": 12
+      }
+    },
+    {
+      "task_id": "psf__requests-5414",
+      "official_status": "no_generation",
+      "official_resolved": false,
+      "available": false
+    },
+    {
+      "task_id": "pydata__xarray-3677",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/pydata__xarray-3677.traj",
+      "trajectory_sha256": "ebe9d5a965a8fe9d83aecd4fce124ffe30f5ed4237e96b859ddc4c25c325c557",
+      "patch_path": "data/external/external_patch_replay_v1/pydata__xarray-3677/patch.diff",
+      "patch_sha256": "55d26efef659b8f977c65b5400ccf3759cd49fa7e2044937a6feb4e61f461795",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 54.010299999999944,
+        "instance_cost": 4.016230000000001,
+        "tokens_sent": 391891,
+        "tokens_received": 3244,
+        "api_calls": 35
+      }
+    },
+    {
+      "task_id": "pylint-dev__pylint-7080",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/pylint-dev__pylint-7080.traj",
+      "trajectory_sha256": "51c981ebb5e0c423374c1403fa2b91d869b1631664f6e114d2af2bb3906b9f13",
+      "patch_path": "data/external/external_patch_replay_v1/pylint-dev__pylint-7080/patch.diff",
+      "patch_sha256": "631248a7c18715acbbeec0fba16b9fd29ec71dcc2174ebf2bd968de70d1d00aa",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 366.0187799999999,
+        "instance_cost": 1.65264,
+        "tokens_sent": 161844,
+        "tokens_received": 1140,
+        "api_calls": 10
+      }
+    },
+    {
+      "task_id": "pytest-dev__pytest-7521",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/pytest-dev__pytest-7521.traj",
+      "trajectory_sha256": "1eebf515f748f1e2f1bd9add1b80c9d401a888d72ca3f51bbb971279053166b3",
+      "patch_path": "data/external/external_patch_replay_v1/pytest-dev__pytest-7521/patch.diff",
+      "patch_sha256": "8d58b47921a65dd3761fb9cf4c9f9f1ff0fcce40f900a4378a04ce4380c17c2f",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 302.18700999999965,
+        "instance_cost": 4.166780000000001,
+        "tokens_sent": 404237,
+        "tokens_received": 4147,
+        "api_calls": 31
+      }
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "official_status": "generated",
+      "official_resolved": true,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/scikit-learn__scikit-learn-14141.traj",
+      "trajectory_sha256": "1b778c76e7eb7a29842cf93db1d36c7403a3ae7ca119ff8540fad5ec6c192030",
+      "patch_path": "data/external/external_patch_replay_v1/scikit-learn__scikit-learn-14141/patch.diff",
+      "patch_sha256": "7ee3180ec1d76149903963def8ed83c0185d95f89e3693762619fe60a8188309",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 61.42645000000002,
+        "instance_cost": 1.8589800000000003,
+        "tokens_sent": 179286,
+        "tokens_received": 2204,
+        "api_calls": 19
+      }
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-9258",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/sphinx-doc__sphinx-9258.traj",
+      "trajectory_sha256": "8091818a28ebb0d37a134561ba8d9869f4c5f9c7a5f63186e3d04c577f08a300",
+      "patch_path": "data/external/external_patch_replay_v1/sphinx-doc__sphinx-9258/patch.diff",
+      "patch_sha256": "132fe18099c57344b02597f4a7b40749554a8821181843e33ea0f9e0ce1bb18a",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 604.9445000000018,
+        "instance_cost": 3.7541100000000003,
+        "tokens_sent": 361008,
+        "tokens_received": 4801,
+        "api_calls": 30
+      }
+    },
+    {
+      "task_id": "sympy__sympy-13757",
+      "official_status": "generated",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/sympy__sympy-13757.traj",
+      "trajectory_sha256": "c87a11372af79ddcd5c9dea11339c4649ad90c4025b8b350579606501d03f564",
+      "patch_path": "data/external/external_patch_replay_v1/sympy__sympy-13757/patch.diff",
+      "patch_sha256": "9236aa592dbc9c24e4926c80e6a7a57c10a5cecd46b73d70e3eb7a80ae0c6615",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 616.4373899999987,
+        "instance_cost": 4.11841,
+        "tokens_sent": 402529,
+        "tokens_received": 3104,
+        "api_calls": 36
+      }
+    }
+  ],
+  "interpretation_boundary": "The source submission and per-task outcomes were public before this replay. This is a retrospective external-validity analysis, not a preregistered confirmatory benchmark. Official SWE-bench resolution is the correctness label. Local probes are diagnostic evidence available to the validation controller."
+}

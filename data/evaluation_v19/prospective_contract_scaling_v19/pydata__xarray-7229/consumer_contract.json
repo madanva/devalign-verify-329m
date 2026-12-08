@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "task_id": "pydata__xarray-7229",
+  "created_without_candidate": true,
+  "target_symbol": "xarray.where",
+  "consumer_source_roots": [],
+  "required_output_dimensions": ["value", "data_attributes", "coordinate_attributes"],
+  "required_consumer_scopes": [],
+  "required_policy_distinctions": [
+    "preserve_dataarray_coordinate_attributes",
+    "preserve_each_dataset_variable_and_coordinate_attributes"
+  ],
+  "evidence_sources": [
+    "the public issue reports that where with keep_attrs overwrites coordinate attributes",
+    "the public where implementation supplies one top-level attribute mapping to apply_ufunc"
+  ]
+}

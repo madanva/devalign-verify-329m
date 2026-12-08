@@ -1,0 +1,232 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "config_sha256": "079391c96c6374bcb81b29c3e9e2ccf6eb50f54a411c534f6ca3422f2c83548a",
+  "preflight_sha256": "6f5414ad6d48d628471d6cd6364602bc228bee310b9548a01d684cc52aaad4a3",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "plan_sha256": "093497179e866bf86afb32b00b22c7a01c7f1f84b0ac71b9440b683dc5c44798",
+      "consumer_contract_sha256": "7d8810256dc571830e46c6d88b840c1be2c84d5bff5c138ed2b33d7a7ec55163",
+      "consumer_contract_decision": {
+        "action": "ready",
+        "missing_output_dimensions": [],
+        "missing_consumer_scopes": [],
+        "missing_policy_distinctions": [],
+        "missing_ownership_producers": [],
+        "lossy_oracle_findings": []
+      },
+      "relations": [
+        {
+          "relation_id": "lassolarsic-default-fit-respects-constructor-copy-setting",
+          "check_file": "copy_parameter_precedence.json",
+          "check_sha256": "e544989e9073188b154a142509431fa1e474926395e964d54b6527e779a3ce0e",
+          "command": "python -m pytest -q sklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py::test_default_fit_respects_constructor_copy_setting",
+          "expected_failure_tokens": [
+            "test_default_fit_respects_constructor_copy_setting",
+            "AssertionError"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 2.405,
+              "output_sha256": "47bbd1c162450babc87f2316268bacb36450228959bce8bb7490aca1b10daf7f",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________ test_default_fit_respects_constructor_copy_setting ______________\n\n    def test_default_fit_respects_constructor_copy_setting():\n        observed = _observe_copy_arguments(LassoLarsIC(copy_X=False))\n>       assert observed == {'preprocess': [False], 'path': [False]}\nE       AssertionError: assert {'path': [Tru...ess': [False]} == {'path': [Fal...ess': [False]}\nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'path': [True]} != {'path': [False]}\nE         Full diff:\nE         - {'path': [False], 'preprocess': [False]}\nE         ?           ^^^^\nE         + {'path': [True], 'preprocess': [False]}...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\nsklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py:35: AssertionError\n1 failed in 1.16s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            },
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 2.738,
+              "output_sha256": "c948df8272aa0f9ea5c94536e1538aeeeca9536688f7ff3c91f4e50f4673ffce",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n______________ test_default_fit_respects_constructor_copy_setting ______________\n\n    def test_default_fit_respects_constructor_copy_setting():\n        observed = _observe_copy_arguments(LassoLarsIC(copy_X=False))\n>       assert observed == {'preprocess': [False], 'path': [False]}\nE       AssertionError: assert {'path': [Tru...ess': [False]} == {'path': [Fal...ess': [False]}\nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'path': [True]} != {'path': [False]}\nE         Full diff:\nE         - {'path': [False], 'preprocess': [False]}\nE         ?           ^^^^\nE         + {'path': [True], 'preprocess': [False]}...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\nsklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py:35: AssertionError\n1 failed in 1.45s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            }
+          ],
+          "base_admitted": true
+        },
+        {
+          "relation_id": "lassolarsic-explicit-fit-copy-override-is-consistent",
+          "check_file": "copy_parameter_precedence.json",
+          "check_sha256": "e544989e9073188b154a142509431fa1e474926395e964d54b6527e779a3ce0e",
+          "command": "python -m pytest -q sklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py::test_explicit_fit_copy_override_is_consistent",
+          "expected_failure_tokens": [
+            "test_explicit_fit_copy_override_is_consistent",
+            "AssertionError"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 2.572,
+              "output_sha256": "825bdf39fd54c6aa08d0d0a62b418a349d024a2c1db03e7f50fa02d505b76413",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_explicit_fit_copy_override_is_consistent _________________\n\n    def test_explicit_fit_copy_override_is_consistent():\n        observed = _observe_copy_arguments(LassoLarsIC(copy_X=True), fit_copy=False)\n>       assert observed == {'preprocess': [False], 'path': [False]}\nE       AssertionError: assert {'path': [Fal...cess': [True]} == {'path': [Fal...ess': [False]}\nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'preprocess': [True]} != {'preprocess': [False]}\nE         Full diff:\nE         - {'path': [False], 'preprocess': [False]}\nE         ?                                  ^^^^\nE         + {'path': [False], 'preprocess': [True]}...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\nsklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py:40: AssertionError\n1 failed in 1.27s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            },
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 2.573,
+              "output_sha256": "990c766e5d1d96f62c44cf0379161fa5f13e95e14e017f28622d6fb798a788d4",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_explicit_fit_copy_override_is_consistent _________________\n\n    def test_explicit_fit_copy_override_is_consistent():\n        observed = _observe_copy_arguments(LassoLarsIC(copy_X=True), fit_copy=False)\n>       assert observed == {'preprocess': [False], 'path': [False]}\nE       AssertionError: assert {'path': [Fal...cess': [True]} == {'path': [Fal...ess': [False]}\nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'preprocess': [True]} != {'preprocess': [False]}\nE         Full diff:\nE         - {'path': [False], 'preprocess': [False]}\nE         ?                                  ^^^^\nE         + {'path': [False], 'preprocess': [True]}...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\nsklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py:40: AssertionError\n1 failed in 1.36s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            }
+          ],
+          "base_admitted": true
+        }
+      ],
+      "all_required_relations_admitted": true
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "plan_sha256": "1362f593b0488297a97838efe93b10117fa37203cafcbd117e6f27565c0a6721",
+      "consumer_contract_sha256": "cd723ca100f479f921de43567a79c1b929c3c39e7a5c7c7ef0b7eaef7adf879b",
+      "consumer_contract_decision": {
+        "action": "ready",
+        "missing_output_dimensions": [],
+        "missing_consumer_scopes": [],
+        "missing_policy_distinctions": [],
+        "missing_ownership_producers": [],
+        "lossy_oracle_findings": []
+      },
+      "relations": [
+        {
+          "relation_id": "where-preserves-dataarray-coordinate-attributes",
+          "check_file": "where_metadata_owners.json",
+          "check_sha256": "280a37f249b5d21ca57a1d7643a85b6eb0d62200dbc6b3c013a65a6f81ca2871",
+          "command": "python -m pytest -q xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataarray_coordinate_attributes",
+          "expected_failure_tokens": [
+            "test_where_preserves_dataarray_coordinate_attributes",
+            "AssertionError"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 7.95,
+              "output_sha256": "a0ae05c597281758011b3ebefd6d9be867403ca9651042f1b709302558a1861a",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_where_preserves_dataarray_coordinate_attributes _____________\n\n    def test_where_preserves_dataarray_coordinate_attributes():\n        source = _dataarray()\n        result = xr.where(np.array([True, False]), source, source, keep_attrs=True)\n        assert result.attrs == {'owner': 'data'}\n>       assert result.time.attrs == {'owner': 'coordinate'}\nE       AssertionError: assert {'owner': 'data'} == {'owner': 'coordinate'}\nE         Differing items:\nE         {'owner': 'data'} != {'owner': 'coordinate'}\nE         Use -v to get more diff\n\n/testbed/xarray/tests/test_devalign_where_metadata_owners.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataarray_coordinate_attributes\n1 failed in 1.64s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            },
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 8.334,
+              "output_sha256": "dcfc977c3e24ccf8db4218d857a060539cac8552cbd42c65e70c16cbb5669346",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_where_preserves_dataarray_coordinate_attributes _____________\n\n    def test_where_preserves_dataarray_coordinate_attributes():\n        source = _dataarray()\n        result = xr.where(np.array([True, False]), source, source, keep_attrs=True)\n        assert result.attrs == {'owner': 'data'}\n>       assert result.time.attrs == {'owner': 'coordinate'}\nE       AssertionError: assert {'owner': 'data'} == {'owner': 'coordinate'}\nE         Differing items:\nE         {'owner': 'data'} != {'owner': 'coordinate'}\nE         Use -v to get more diff\n\n/testbed/xarray/tests/test_devalign_where_metadata_owners.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataarray_coordinate_attributes\n1 failed in 1.72s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            }
+          ],
+          "base_admitted": true
+        },
+        {
+          "relation_id": "where-preserves-dataset-metadata-owners",
+          "check_file": "where_metadata_owners.json",
+          "check_sha256": "280a37f249b5d21ca57a1d7643a85b6eb0d62200dbc6b3c013a65a6f81ca2871",
+          "command": "python -m pytest -q xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataset_metadata_owners",
+          "expected_failure_tokens": [
+            "test_where_preserves_dataset_metadata_owners",
+            "AssertionError"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 8.437,
+              "output_sha256": "99e84186474800f8b71c0470ac2948898188363bdcb40577046661aef6f191e9",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_where_preserves_dataset_metadata_owners _________________\n\n    def test_where_preserves_dataset_metadata_owners():\n        source = xr.Dataset(\n            data_vars={\n                'a': ('time', [1, 2], {'owner': 'variable-a'}),\n                'b': ('time', [3, 4], {'owner': 'variable-b'}),\n            },\n            coords={'time': ('time', [0, 1], {'owner': 'coordinate'})},\n            attrs={'owner': 'dataset'},\n        )\n        result = xr.where(True, source, source, keep_attrs=True)\n        assert result.attrs == {'owner': 'dataset'}\n>       assert result['a'].attrs == {'owner': 'variable-a'}\nE       AssertionError: assert {'owner': 'dataset'} == {'owner': 'variable-a'}\nE         Differing items:\nE         {'owner': 'dataset'} != {'owner': 'variable-a'}\nE         Use -v to get more diff\n\n/testbed/xarray/tests/test_devalign_where_metadata_owners.py:33: AssertionError\n=========================== short test summary info ============================\nFAILED xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataset_metadata_owners\n1 failed in 1.77s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            },
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 7.487,
+              "output_sha256": "6d3bc7ce867d1f5f43bff9afa6de649f4c9c528b01328e00949a4165581d2ddf",
+              "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_where_preserves_dataset_metadata_owners _________________\n\n    def test_where_preserves_dataset_metadata_owners():\n        source = xr.Dataset(\n            data_vars={\n                'a': ('time', [1, 2], {'owner': 'variable-a'}),\n                'b': ('time', [3, 4], {'owner': 'variable-b'}),\n            },\n            coords={'time': ('time', [0, 1], {'owner': 'coordinate'})},\n            attrs={'owner': 'dataset'},\n        )\n        result = xr.where(True, source, source, keep_attrs=True)\n        assert result.attrs == {'owner': 'dataset'}\n>       assert result['a'].attrs == {'owner': 'variable-a'}\nE       AssertionError: assert {'owner': 'dataset'} == {'owner': 'variable-a'}\nE         Differing items:\nE         {'owner': 'dataset'} != {'owner': 'variable-a'}\nE         Use -v to get more diff\n\n/testbed/xarray/tests/test_devalign_where_metadata_owners.py:33: AssertionError\n=========================== short test summary info ============================\nFAILED xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataset_metadata_owners\n1 failed in 1.56s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+            }
+          ],
+          "base_admitted": true
+        }
+      ],
+      "all_required_relations_admitted": true
+    },
+    {
+      "task_id": "django__django-13810",
+      "plan_sha256": "fa310246f87defa8623ef29b9c7dcc7d1680ce29c03bc0166df8e92882666fa0",
+      "consumer_contract_sha256": "77181b5d8adbfd9b3ef52a8d13b90ba5d03d2521ddb9005d7cd44c9ab1c5e1e8",
+      "consumer_contract_decision": {
+        "action": "ready",
+        "missing_output_dimensions": [],
+        "missing_consumer_scopes": [],
+        "missing_policy_distinctions": [],
+        "missing_ownership_producers": [],
+        "lossy_oracle_findings": []
+      },
+      "relations": [
+        {
+          "relation_id": "unused-sync-middleware-preserves-async-chain",
+          "check_file": "middleware_state_preservation.json",
+          "check_sha256": "8787d81fd37a90bd2405afd79863c75cc69dcc4f9d29278b24876efb16ef7f3c",
+          "command": "python tests/runtests.py handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests.test_unused_sync_middleware_preserves_async_chain --verbosity 0",
+          "expected_failure_tokens": [
+            "FAILED",
+            "False is not true"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 1.817,
+              "output_sha256": "7831a7a05a383d11fa10a476b187bb7157349b1e4309bae7bca9e4f345e7c11d",
+              "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n======================================================================\nFAIL: test_unused_sync_middleware_preserves_async_chain (handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/django/test/utils.py\", line 382, in inner\n    return func(*args, **kwargs)\n  File \"/testbed/tests/handlers/test_devalign_middleware_state.py\", line 34, in test_unused_sync_middleware_preserves_async_chain\n    self.assertTrue(asyncio.iscoroutinefunction(handler._middleware_chain))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+            },
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 2.041,
+              "output_sha256": "172c9b6b43f68c5f6eb7e5d5ba4b9547372efec245f9b08f1bc4c3a8cd2a5473",
+              "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n======================================================================\nFAIL: test_unused_sync_middleware_preserves_async_chain (handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/django/test/utils.py\", line 382, in inner\n    return func(*args, **kwargs)\n  File \"/testbed/tests/handlers/test_devalign_middleware_state.py\", line 34, in test_unused_sync_middleware_preserves_async_chain\n    self.assertTrue(asyncio.iscoroutinefunction(handler._middleware_chain))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.002s\n\nFAILED (failures=1)\n"
+            }
+          ],
+          "base_admitted": true
+        },
+        {
+          "relation_id": "unused-sync-middleware-preserves-next-handler-mode",
+          "check_file": "middleware_state_preservation.json",
+          "check_sha256": "8787d81fd37a90bd2405afd79863c75cc69dcc4f9d29278b24876efb16ef7f3c",
+          "command": "python tests/runtests.py handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests.test_unused_sync_middleware_preserves_next_handler_mode --verbosity 0",
+          "expected_failure_tokens": [
+            "FAILED",
+            "False is not true"
+          ],
+          "runs": [
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 2.097,
+              "output_sha256": "ee7a45058c655dd593bf6668e3b9eefaa6c073c7fafc2f21c7059642f3d23ac0",
+              "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n======================================================================\nFAIL: test_unused_sync_middleware_preserves_next_handler_mode (handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/django/test/utils.py\", line 382, in inner\n    return func(*args, **kwargs)\n  File \"/testbed/tests/handlers/test_devalign_middleware_state.py\", line 44, in test_unused_sync_middleware_preserves_next_handler_mode\n    self.assertTrue(asyncio.iscoroutinefunction(RecordingAsyncMiddleware.received_handler))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+            },
+            {
+              "passed": false,
+              "exit_code": 1,
+              "failure_stage": null,
+              "elapsed_seconds": 1.803,
+              "output_sha256": "ee7a45058c655dd593bf6668e3b9eefaa6c073c7fafc2f21c7059642f3d23ac0",
+              "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n======================================================================\nFAIL: test_unused_sync_middleware_preserves_next_handler_mode (handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests)\n----------------------------------------------------------------------\nTraceback (most recent call last):\n  File \"/testbed/django/test/utils.py\", line 382, in inner\n    return func(*args, **kwargs)\n  File \"/testbed/tests/handlers/test_devalign_middleware_state.py\", line 44, in test_unused_sync_middleware_preserves_next_handler_mode\n    self.assertTrue(asyncio.iscoroutinefunction(RecordingAsyncMiddleware.received_handler))\nAssertionError: False is not true\n\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nFAILED (failures=1)\n"
+            }
+          ],
+          "base_admitted": true
+        }
+      ],
+      "all_required_relations_admitted": true
+    }
+  ]
+}

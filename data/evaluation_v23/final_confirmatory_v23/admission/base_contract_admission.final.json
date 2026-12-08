@@ -1,0 +1,204 @@
+{
+  "schema_version": 1,
+  "study_id": "final_confirmatory_v23",
+  "config_sha256": "fde11cdde6f6fcb3744cc654f2ebf1533554a0767db2b8c828177551884d4726",
+  "preflight_sha256": "8ad4effca351927cf588bb50538173188b34da23cbe13a5fb263e4bc41cf8057",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "acquisition_budget": "two candidate-blind checks per task",
+  "records": [
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempts": [
+        {
+          "attempt": 1,
+          "role": "issue_reproduction",
+          "check": "generated_probe.focused_check.attempt1.json",
+          "admission": "admission.attempt1.amended.json",
+          "selected": true,
+          "environment_amendment": "python -m pip install -q pytest-xdist==1.29.0",
+          "reason": "The public issue requires xdist, which is not installed in the pinned image.",
+          "check_path": "data/evaluation_v23/final_confirmatory_v23/pytest-dev__pytest-5787/checks/generated_probe.focused_check.attempt1.json",
+          "check_sha256": "afbf4bbc8675970a1cb775d8202817080cfe6fa3e160967112ebbed7cb55f537",
+          "admission_path": "data/evaluation_v23/final_confirmatory_v23/admission/raw/pytest-dev__pytest-5787/admission.attempt1.amended.json",
+          "admission_sha256": "ce5f95e3a4eec2b1e2f3f971c906be575fd46e3e1e89a49fb6e12d25355a66cb",
+          "runs": [
+            {
+              "repetition": 1,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            },
+            {
+              "repetition": 2,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "role": "contrastive",
+          "check": "generated_probe.focused_check.attempt2.json",
+          "admission": "admission.attempt2.json",
+          "selected": false,
+          "environment_amendment": null,
+          "reason": "Rejected because its fixture preflight failed on the untouched revision.",
+          "check_path": "data/evaluation_v23/final_confirmatory_v23/pytest-dev__pytest-5787/checks/generated_probe.focused_check.attempt2.json",
+          "check_sha256": "1fe5a99ee5384e8bce7fc681617c109e95c7c03b2821d57fb0d90c89422d0765",
+          "admission_path": "data/evaluation_v23/final_confirmatory_v23/admission/raw/pytest-dev__pytest-5787/admission.attempt2.json",
+          "admission_sha256": "0274b51e2917291b4bf215985661a87a62997a16cd2fa06a89694fac6b919eb1",
+          "runs": [
+            {
+              "repetition": 1,
+              "fixture_returncode": 1,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": false
+            },
+            {
+              "repetition": 2,
+              "fixture_returncode": 1,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": false
+            }
+          ]
+        }
+      ],
+      "selected_check_count": 1
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempts": [
+        {
+          "attempt": 1,
+          "role": "issue_reproduction",
+          "check": "generated_probe.focused_check.attempt1.json",
+          "admission": "admission.attempt1.json",
+          "selected": true,
+          "environment_amendment": null,
+          "reason": "Admitted twice for the reported ignore-path behavior.",
+          "check_path": "data/evaluation_v23/final_confirmatory_v23/pylint-dev__pylint-6528/checks/generated_probe.focused_check.attempt1.json",
+          "check_sha256": "65ff22875466672a1027bb51d233a23c1036d4f1d22a5a0d140c34f834c71143",
+          "admission_path": "data/evaluation_v23/final_confirmatory_v23/admission/raw/pylint-dev__pylint-6528/admission.attempt1.json",
+          "admission_sha256": "4a3c2b76555a400f8138d2148ae2f0e26a306ea4ea0028dee67f286e4dd7b99c",
+          "runs": [
+            {
+              "repetition": 1,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            },
+            {
+              "repetition": 2,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "role": "contrastive",
+          "check": "generated_probe.focused_check.attempt2.json",
+          "admission": "admission.attempt2.json",
+          "selected": true,
+          "environment_amendment": null,
+          "reason": "Admitted twice for the distinct nested-directory behavior.",
+          "check_path": "data/evaluation_v23/final_confirmatory_v23/pylint-dev__pylint-6528/checks/generated_probe.focused_check.attempt2.json",
+          "check_sha256": "39cb81b571202f08dbff28c25810eb6c7027052e103b5ae13c6bfc978a077b51",
+          "admission_path": "data/evaluation_v23/final_confirmatory_v23/admission/raw/pylint-dev__pylint-6528/admission.attempt2.json",
+          "admission_sha256": "59c170dce780daf6165646ee1f30695af876fb53ffaca03de0891534e439b4d0",
+          "runs": [
+            {
+              "repetition": 1,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            },
+            {
+              "repetition": 2,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            }
+          ]
+        }
+      ],
+      "selected_check_count": 2
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempts": [
+        {
+          "attempt": 1,
+          "role": "issue_reproduction",
+          "check": "generated_probe.focused_check.attempt1.json",
+          "admission": "admission.attempt1.amended.json",
+          "selected": false,
+          "environment_amendment": "Translated from pytest to direct Python without changing its assertions.",
+          "reason": "Rejected because the untouched revision already passes direct subclass construction.",
+          "check_path": "data/evaluation_v23/final_confirmatory_v23/sympy__sympy-12489/checks/generated_probe.focused_check.attempt1.json",
+          "check_sha256": "ca632f1293e516ad5da1b58b0fb4b79c7eb3934051ce204e190c43304558b80d",
+          "admission_path": "data/evaluation_v23/final_confirmatory_v23/admission/raw/sympy__sympy-12489/admission.attempt1.amended.json",
+          "admission_sha256": "51317a35f7fe564fd29bd5022fbe1f09b65bd80d6903257ab44bee7b92f6106e",
+          "runs": [
+            {
+              "repetition": 1,
+              "fixture_returncode": 0,
+              "issue_returncode": 0,
+              "semantic_failure": false,
+              "admitted": false
+            },
+            {
+              "repetition": 2,
+              "fixture_returncode": 0,
+              "issue_returncode": 0,
+              "semantic_failure": false,
+              "admitted": false
+            }
+          ]
+        },
+        {
+          "attempt": 2,
+          "role": "contrastive",
+          "check": "generated_probe.focused_check.attempt2.amended.json",
+          "admission": "admission.attempt2.amended.json",
+          "selected": true,
+          "environment_amendment": "Translated from pytest to direct Python without changing its assertions.",
+          "reason": "Admitted twice for the distinct public from_sequence factory path.",
+          "check_path": "data/evaluation_v23/final_confirmatory_v23/sympy__sympy-12489/checks/generated_probe.focused_check.attempt2.amended.json",
+          "check_sha256": "b89bb175dd25796cd69112607a0b88b3983658edb70bbe5ebf21689a1d04e1a3",
+          "admission_path": "data/evaluation_v23/final_confirmatory_v23/admission/raw/sympy__sympy-12489/admission.attempt2.amended.json",
+          "admission_sha256": "4f10c2403fdb6f07f9d323fb66de9f5214b69190ad5d79ba5bf2edeedea3ff34",
+          "runs": [
+            {
+              "repetition": 1,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            },
+            {
+              "repetition": 2,
+              "fixture_returncode": 0,
+              "issue_returncode": 1,
+              "semantic_failure": true,
+              "admitted": true
+            }
+          ]
+        }
+      ],
+      "selected_check_count": 1
+    }
+  ],
+  "selected_check_count": 4
+}

@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "test_path": "xarray/tests/test_devalign_where_metadata_owners.py",
+  "test_source": "import numpy as np\nimport xarray as xr\n\n\ndef _dataarray():\n    return xr.DataArray(\n        [1, 2],\n        dims=['time'],\n        coords={'time': ('time', [0, 1], {'owner': 'coordinate'})},\n        attrs={'owner': 'data'},\n        name='temperature',\n    )\n\n\ndef test_where_preserves_dataarray_coordinate_attributes():\n    source = _dataarray()\n    result = xr.where(np.array([True, False]), source, source, keep_attrs=True)\n    assert result.attrs == {'owner': 'data'}\n    assert result.time.attrs == {'owner': 'coordinate'}\n\n\ndef test_where_preserves_dataset_metadata_owners():\n    source = xr.Dataset(\n        data_vars={\n            'a': ('time', [1, 2], {'owner': 'variable-a'}),\n            'b': ('time', [3, 4], {'owner': 'variable-b'}),\n        },\n        coords={'time': ('time', [0, 1], {'owner': 'coordinate'})},\n        attrs={'owner': 'dataset'},\n    )\n    result = xr.where(True, source, source, keep_attrs=True)\n    assert result.attrs == {'owner': 'dataset'}\n    assert result['a'].attrs == {'owner': 'variable-a'}\n    assert result['b'].attrs == {'owner': 'variable-b'}\n    assert result.time.attrs == {'owner': 'coordinate'}\n",
+  "asserted_output_dimensions": ["value", "data_attributes", "coordinate_attributes"],
+  "covered_consumer_scopes": [],
+  "consumer_entrypoints": {},
+  "distinguished_policy_distinctions": [
+    "preserve_dataarray_coordinate_attributes",
+    "preserve_each_dataset_variable_and_coordinate_attributes"
+  ],
+  "relations": {
+    "where-preserves-dataarray-coordinate-attributes": "python -m pytest -q xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataarray_coordinate_attributes",
+    "where-preserves-dataset-metadata-owners": "python -m pytest -q xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataset_metadata_owners"
+  },
+  "expected_base_failure_tokens": {
+    "where-preserves-dataarray-coordinate-attributes": ["test_where_preserves_dataarray_coordinate_attributes", "AssertionError"],
+    "where-preserves-dataset-metadata-owners": ["test_where_preserves_dataset_metadata_owners", "AssertionError"]
+  }
+}

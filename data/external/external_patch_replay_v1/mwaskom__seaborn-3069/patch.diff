@@ -1,0 +1,35 @@
+diff --git a/reproduce_nominal_behavior.py b/reproduce_nominal_behavior.py
+new file mode 100644
+index 00000000..9c73b909
+--- /dev/null
++++ b/reproduce_nominal_behavior.py
+@@ -0,0 +1,12 @@
++import seaborn as sns
++import matplotlib.pyplot as plt
++
++# Sample data
++category = ['A', 'B', 'C', 'D']
++values = [10, 20, 15, 30]
++
++# Create a categorical plot
++sns.barplot(x=category, y=values)
++
++# Show the plot
++plt.show()
+diff --git a/seaborn/_core/scales.py b/seaborn/_core/scales.py
+index bbd71ec1..ac7e9f32 100644
+--- a/seaborn/_core/scales.py
++++ b/seaborn/_core/scales.py
+@@ -187,10 +187,8 @@ class Nominal(Scale):
+         if axis is None:
+             axis = PseudoAxis(mpl_scale)
+ 
+-            # TODO Currently just used in non-Coordinate contexts, but should
+-            # we use this to (A) set the padding we want for categorial plots
+-            # and (B) allow the values parameter for a Coordinate to set xlim/ylim
+-            axis.set_view_interval(0, len(units_seed) - 1)
++            # Set the view interval with padding for categorical plots
++            axis.set_view_interval(-0.5, len(units_seed) - 0.5)
+ 
+         new._matplotlib_scale = mpl_scale
+ 

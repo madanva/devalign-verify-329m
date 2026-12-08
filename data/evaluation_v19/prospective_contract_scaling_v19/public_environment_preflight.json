@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "config_sha256": "079391c96c6374bcb81b29c3e9e2ccf6eb50f54a411c534f6ca3422f2c83548a",
+  "uses_official_patch_or_tests": false,
+  "records": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "image": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973@sha256:0ded1c3401a3e88cc39a5bc976b572d4f08c570bcbf599bf822814440aa45767",
+      "base_commit": "a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a",
+      "eligible": true,
+      "failure": null,
+      "public_smoke_run": {
+        "passed": true,
+        "exit_code": 0,
+        "failure_stage": null,
+        "elapsed_seconds": 2.402,
+        "output_sha256": "35903991eb166b1566310e709a5f2c68327dcd325ee9b6e7127a888f3e94dcc9",
+        "output_tail": "WARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+      }
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-7229@sha256:ff7d2a1c6f69491a593147a1356df8469f0d67b75d2583b19fe28bf776abb88e",
+      "base_commit": "3aa75c8d00a4a2d4acf10d80f76b937cadb666b7",
+      "eligible": true,
+      "failure": null,
+      "public_smoke_run": {
+        "passed": true,
+        "exit_code": 0,
+        "failure_stage": null,
+        "elapsed_seconds": 2.054,
+        "output_sha256": "35903991eb166b1566310e709a5f2c68327dcd325ee9b6e7127a888f3e94dcc9",
+        "output_tail": "WARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+      }
+    },
+    {
+      "task_id": "django__django-13810",
+      "image": "swebench/sweb.eval.x86_64.django_1776_django-13810@sha256:b3b2851bafad29b19506a85779bf248365381c6f04b228989f57d5c5c54c5ddb",
+      "base_commit": "429d089d0a8fbd400e0c010708df4f0d16218970",
+      "eligible": true,
+      "failure": null,
+      "public_smoke_run": {
+        "passed": true,
+        "exit_code": 0,
+        "failure_stage": null,
+        "elapsed_seconds": 1.372,
+        "output_sha256": "35903991eb166b1566310e709a5f2c68327dcd325ee9b6e7127a888f3e94dcc9",
+        "output_tail": "WARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+      }
+    }
+  ]
+}

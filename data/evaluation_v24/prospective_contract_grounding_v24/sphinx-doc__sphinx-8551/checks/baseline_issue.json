@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "task_id": "sphinx-doc__sphinx-8551",
+  "source": "public issue reproduction",
+  "test_path": "repository/tests/test_v24_issue_sphinx_8551.py",
+  "test_source": "import pytest\n\n\n@pytest.mark.sphinx('html', testroot='domain-py')\ndef test_fixture(app):\n    app.build()\n    assert app.builder.name == 'html'\n\n\ndef test_issue_param_type_uses_current_module(make_app, tmpdir):\n    tmpdir.join('conf.py').write('')\n    tmpdir.join('index.rst').write(\n        '.. py:class:: mod.A\\n'\n        '.. py:class:: mod.submod.A\\n'\n        '\\n'\n        '.. py:currentmodule:: mod.submod\\n'\n        '\\n'\n        '.. py:function:: f()\\n'\n        '   :param A value: parameter\\n'\n    )\n    app = make_app(srcdir=tmpdir)\n    app.build()\n    assert app._warning.getvalue() == ''\n",
+  "fixture_command": "python -m pytest -q repository/tests/test_v24_issue_sphinx_8551.py::test_fixture",
+  "command": "python -m pytest -q repository/tests/test_v24_issue_sphinx_8551.py::test_issue_param_type_uses_current_module",
+  "evidence_ids": ["S-I1", "S-I2", "S-I3", "S-I4"]
+}

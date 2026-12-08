@@ -1,0 +1,5 @@
+Implemented the minimal production fix in [src/_pytest/skipping.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_01-2sad4qsm/src/_pytest/skipping.py:273).
+
+`--runxfail` now bypasses only xfail handling for non-skipped reports, allowing skipped tests to retain their correct item-definition location.
+
+`git diff --check` passes. The existing test suite could not start due an environment dependency mismatch (`_pytest._py` missing).

@@ -1,0 +1,27 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "frozen_before_candidate_generation": true,
+  "archives": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "upstream_archive_sha256": "3dff59bf2c5f0b54521cab82d4637b2bb41ea53d492b6bf5e9f0bc3a9fa27860",
+      "normalized_archive_sha256": "3d1f790947b02264094c7daf1d57fa9ed7a200e8d28e3de9041a46f454f9a3f7",
+      "normalization": "Remove the single GitHub archive wrapper directory. Preserve all public base-revision files."
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "upstream_archive_sha256": "5b7f9d7d90d2b68ed2cecb3007ebe851aec8d5cfa92b4e322eeed8a0152953cb",
+      "normalized_archive_sha256": "230e6005b33572f9d13bd95733cdcfd7b77939ec35a89ad71a76676e484f0207",
+      "normalization": "Remove the single GitHub archive wrapper directory. Preserve all public base-revision files."
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "upstream_archive_sha256": "d9b4ff35f393d14a5e5b479a8a6849748a35c7d1bb763d9333e9c798baa8716c",
+      "normalized_archive_sha256": "3157cd454b8f4a46e9dbc6c694b1eb6803881a1ae17a20322faa50a228857bcc",
+      "normalization": "Remove the single GitHub archive wrapper directory. Preserve all public base-revision files."
+    }
+  ],
+  "candidate_accessed": false,
+  "official_evidence_accessed": false
+}

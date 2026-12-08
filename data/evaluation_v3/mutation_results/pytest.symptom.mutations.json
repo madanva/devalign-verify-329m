@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "stage": "mutation_evaluation",
+  "instance_id": "pytest-dev__pytest-7521",
+  "probe_sha256": "ce7fbcd61d32953c51f6f16be5f12656841a5067ab558459881a21a026ca2781",
+  "base_reproduced": null,
+  "admitted": true,
+  "admission_runs": [
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1154.471,
+      "output_sha256": "de773230ae1c84a98b81b5133a2086dc1deff4b12cd70286a4c591317cba9ae8",
+      "output_tail": "                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x70c8d6194370>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1131.886,
+      "output_sha256": "075aae637fd6904734df927765ba27c056a17b8c9b29c880c8204c626c3714d6",
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    },
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1267.662,
+      "output_sha256": "50856d9038695a3a2f7aa6cd0d6cd242c2ca3cefb8a62c1eeee7b4cb3a471aca",
+      "output_tail": "                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x7ee17be51f40>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1112.291,
+      "output_sha256": "075aae637fd6904734df927765ba27c056a17b8c9b29c880c8204c626c3714d6",
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    }
+  ],
+  "mutation_evaluation_after_admission": [
+    {
+      "candidate": "mutant_01_B2_75d23f21",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1124.54,
+      "output_sha256": "ade53a7a7cd96e1dbc8a5b162e20ba37eac5c7d3331c996a79f4512568b394a7",
+      "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x736a0f730b50>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_02_C1_59bfa0cf",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1113.391,
+      "output_sha256": "f57093292af304d333371c0060db80652f52b8788525165996d1ca53bbb09cf7",
+      "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x7117fd4e9310>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_03_C1_4a130ef9",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1069.918,
+      "output_sha256": "989ba08641425c2d78bf30f018bf8ccb17e2d7d9cf3b42c469abc6a0a64e2f93",
+      "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x781148bfc040>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_04_C1_265b93b6",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1128.943,
+      "output_sha256": "510783b86e0b30b3cea37f3158be31ccffa1d83a42ffee50d81e43b71bdf48b9",
+      "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x711d4a313370>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_05_E2_cb127d99",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1056.863,
+      "output_sha256": "12e5b0028d34733c77603d198c6bb8e00a0f42f9ae209a2597f907921b90d251",
+      "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_capfd_preserves_carriage_return_on_stderr ________________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x7b9b255093d0>\n\n    def test_capfd_preserves_carriage_return_on_stderr(capfd):\n        os.write(2, b\"progress\\r\")\n        out, err = capfd.readouterr()\n    \n        assert out == \"\"\n>       assert err == \"progress\\r\"\nE       AssertionError: assert 'progress\\n' == 'progress\\r'\nE         - progress\nE         ?         ^\nE         + progress\nE         ?         ^\n\nrepository/test_targeted_fd_stderr_carriage_return.py:9: AssertionError\n=========================== short test summary info ============================\nFAILED repository/test_targeted_fd_stderr_carriage_return.py::test_capfd_preserves_carriage_return_on_stderr\n1 failed in 0.02s\n\n"
+    }
+  ],
+  "mutation_kill_rate": 1.0
+}

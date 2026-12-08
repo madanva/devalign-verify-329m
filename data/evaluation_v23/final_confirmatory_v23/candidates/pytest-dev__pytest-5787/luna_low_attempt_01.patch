@@ -1,0 +1,15 @@
+diff --git a/src/_pytest/reports.py b/src/_pytest/reports.py
+index 4682d5b..983c25e 100644
+--- a/src/_pytest/reports.py
++++ b/src/_pytest/reports.py
+@@ -162,6 +162,10 @@ class BaseReport:
+         """
+ 
+         def disassembled_report(rep):
++            # Chained exception representations cannot be reconstructed from the
++            # single traceback/crash fields below; preserve their complete output.
++            if hasattr(rep.longrepr, "chain"):
++                return str(rep.longrepr)
+             reprtraceback = rep.longrepr.reprtraceback.__dict__.copy()
+             reprcrash = rep.longrepr.reprcrash.__dict__.copy()
+ 

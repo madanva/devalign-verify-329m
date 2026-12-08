@@ -1,0 +1,6 @@
+Implemented the production repair:
+
+- Python field xrefs now inherit module/class context.
+- Typed parameter fields now pass the environment when creating xrefs.
+
+Validation: syntax and diff checks pass. Focused tests could not collect because installed Jinja2 lacks the pinned code’s `environmentfilter` API. Worktree contains only the two intended source changes.

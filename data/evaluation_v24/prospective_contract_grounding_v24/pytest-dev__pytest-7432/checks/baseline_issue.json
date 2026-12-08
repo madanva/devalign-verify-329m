@@ -1,0 +1,10 @@
+{
+  "schema_version": "1.0",
+  "task_id": "pytest-dev__pytest-7432",
+  "source": "public issue reproduction",
+  "test_path": "repository/test_v24_issue_pytest_7432.py",
+  "test_source": "def test_fixture_setup(testdir):\n    test_file = testdir.makepyfile(\n        test_setup=\"\"\"\ndef test_setup():\n    pass\n\"\"\"\n    )\n    assert testdir.runpytest(test_file).ret == 0\n\n\ndef test_issue_skip_location_with_runxfail(testdir):\n    testdir.makepyfile(\n        test_foo=\"\"\"\nimport pytest\n@pytest.mark.skip\ndef test_that():\n    assert 0\n\"\"\"\n    )\n    result = testdir.runpytest(\"-rs\", \"--runxfail\")\n    result.stdout.fnmatch_lines([\"*SKIPPED*test_foo.py:3*unconditional skip*\"])\n",
+  "fixture_command": "python -m pytest -q repository/test_v24_issue_pytest_7432.py::test_fixture_setup",
+  "command": "python -m pytest -q repository/test_v24_issue_pytest_7432.py::test_issue_skip_location_with_runxfail",
+  "evidence_ids": ["P-I1", "P-I2", "P-I3"]
+}

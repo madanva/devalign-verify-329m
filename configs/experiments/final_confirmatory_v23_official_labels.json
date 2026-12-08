@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "study_id": "final_confirmatory_v23",
+  "phase": "official_labels_after_sealed_policy_decisions",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+  },
+  "tasks": [
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787@sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241",
+      "gold_patch_sha256": "25fc02f8a3d96f8ad0f2acbc94c70a3eaa178f7af3546227d0d3f6c138f974cf",
+      "test_patch_sha256": "d52fd4f0b20355aa38d3b2f1041c183cc13cfd67f15aeb88ec007ec015a64b6f",
+      "official_command": "python -m pytest -q testing/code/test_code.py testing/code/test_excinfo.py testing/test_reports.py"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "image": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6528@sha256:47e14a7e2b6d5f6d24ab4632ac11bd1493ab57030a8c6becdc3083c7574d0604",
+      "gold_patch_sha256": "ed4b5b19c13c683360c4743ed660335fe029bd870faa3e786eda6271abc55265",
+      "test_patch_sha256": "ad226b44584268da8913bf72e2e537e45fd6b0aa2f94c6d57855727b28dc4290",
+      "setup_command": "python -m pip install -q tomlkit==0.10.1",
+      "official_command": "python -m pytest -q tests/lint/unittest_lint.py tests/test_self.py"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489@sha256:da745b29eda94f68cb55a6648fb5767ea6709c242d7cc1c93caee41256ca02c6",
+      "gold_patch_sha256": "6c98224f6e17ffefb72f3587295a9f72b9afba94e79b39e156a137603f258ab8",
+      "test_patch_sha256": "1de086fee9b750797a13f7f20586ef09bb24fd9e0d769877535816edb625e8db",
+      "official_command": "python bin/test sympy/combinatorics/tests/test_permutations.py"
+    }
+  ]
+}

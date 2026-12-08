@@ -1,0 +1,799 @@
+{
+  "schema_version": 1,
+  "study_id": "final_confirmatory_v23",
+  "phase": "official_labels_after_sealed_policy_decisions",
+  "label_config_sha256": "9d59f6c02d3888a9875cf1ec496c7414d3b081c8a736399496d388efdc38f5c4",
+  "sealed_decisions_sha256": "17cb3742c2628a1268bbfe3fd8e8bdf2176e0bee811217d2abc3d77a3e64b48d",
+  "candidate_manifest_sha256": "6f9f3e87aa4433e39e020e23b7707cc29a7e39ad6e9a55ec38d2e660fc79c5b1",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+  },
+  "component_runs": [
+    {
+      "path": "data/evaluation_v23/final_confirmatory_v23/official_labels.initial.json",
+      "sha256": "f3e57237320648aa6c8dc10f957e27615cdd995549943179d1f1cd666641287f",
+      "tasks_used": [
+        "pytest-dev__pytest-5787",
+        "sympy__sympy-12489"
+      ]
+    },
+    {
+      "path": "data/evaluation_v23/final_confirmatory_v23/official_labels.pylint_amended.json",
+      "sha256": "2ef3fc358142ff6a5814cb0df2735e775a4f235d6dd6b0e981e9ffb43428845e",
+      "tasks_used": [
+        "pylint-dev__pylint-6528"
+      ]
+    }
+  ],
+  "gold_controls": [
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "gold_patch_sha256": "ed4b5b19c13c683360c4743ed660335fe029bd870faa3e786eda6271abc55265",
+      "test_patch_sha256": "ad226b44584268da8913bf72e2e537e45fd6b0aa2f94c6d57855727b28dc4290",
+      "fail_to_pass": [
+        "tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-ignored_subdirectory]",
+        "tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-ignored_*]",
+        "tests/test_self.py::TestRunTC::test_ignore_recursive",
+        "tests/test_self.py::TestRunTC::test_ignore_pattern_recursive"
+      ],
+      "pass_to_pass": [
+        "tests/lint/unittest_lint.py::test_no_args",
+        "tests/lint/unittest_lint.py::test_one_arg[case0]",
+        "tests/lint/unittest_lint.py::test_one_arg[case1]",
+        "tests/lint/unittest_lint.py::test_one_arg[case2]",
+        "tests/lint/unittest_lint.py::test_one_arg[case3]",
+        "tests/lint/unittest_lint.py::test_one_arg[case4]",
+        "tests/lint/unittest_lint.py::test_two_similar_args[case0]",
+        "tests/lint/unittest_lint.py::test_two_similar_args[case1]",
+        "tests/lint/unittest_lint.py::test_two_similar_args[case2]",
+        "tests/lint/unittest_lint.py::test_two_similar_args[case3]",
+        "tests/lint/unittest_lint.py::test_more_args[case0]",
+        "tests/lint/unittest_lint.py::test_more_args[case1]",
+        "tests/lint/unittest_lint.py::test_more_args[case2]",
+        "tests/lint/unittest_lint.py::test_pylint_visit_method_taken_in_account",
+        "tests/lint/unittest_lint.py::test_enable_message",
+        "tests/lint/unittest_lint.py::test_enable_message_category",
+        "tests/lint/unittest_lint.py::test_message_state_scope",
+        "tests/lint/unittest_lint.py::test_enable_message_block",
+        "tests/lint/unittest_lint.py::test_enable_by_symbol",
+        "tests/lint/unittest_lint.py::test_enable_report",
+        "tests/lint/unittest_lint.py::test_report_output_format_aliased",
+        "tests/lint/unittest_lint.py::test_set_unsupported_reporter",
+        "tests/lint/unittest_lint.py::test_set_option_1",
+        "tests/lint/unittest_lint.py::test_set_option_2",
+        "tests/lint/unittest_lint.py::test_enable_checkers",
+        "tests/lint/unittest_lint.py::test_errors_only",
+        "tests/lint/unittest_lint.py::test_disable_similar",
+        "tests/lint/unittest_lint.py::test_disable_alot",
+        "tests/lint/unittest_lint.py::test_addmessage",
+        "tests/lint/unittest_lint.py::test_addmessage_invalid",
+        "tests/lint/unittest_lint.py::test_load_plugin_command_line",
+        "tests/lint/unittest_lint.py::test_load_plugin_config_file",
+        "tests/lint/unittest_lint.py::test_load_plugin_configuration",
+        "tests/lint/unittest_lint.py::test_init_hooks_called_before_load_plugins",
+        "tests/lint/unittest_lint.py::test_analyze_explicit_script",
+        "tests/lint/unittest_lint.py::test_full_documentation",
+        "tests/lint/unittest_lint.py::test_list_msgs_enabled",
+        "tests/lint/unittest_lint.py::test_pylint_home",
+        "tests/lint/unittest_lint.py::test_pylint_home_from_environ",
+        "tests/lint/unittest_lint.py::test_warn_about_old_home",
+        "tests/lint/unittest_lint.py::test_pylintrc",
+        "tests/lint/unittest_lint.py::test_pylintrc_parentdir",
+        "tests/lint/unittest_lint.py::test_pylintrc_parentdir_no_package",
+        "tests/lint/unittest_lint.py::test_custom_should_analyze_file",
+        "tests/lint/unittest_lint.py::test_multiprocessing[1]",
+        "tests/lint/unittest_lint.py::test_multiprocessing[2]",
+        "tests/lint/unittest_lint.py::test_filename_with__init__",
+        "tests/lint/unittest_lint.py::test_by_module_statement_value",
+        "tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-failing.py]",
+        "tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-failing.*]",
+        "tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*directory/ignored.*]",
+        "tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*ignored.*/failing.*]",
+        "tests/lint/unittest_lint.py::test_import_sibling_module_from_namespace",
+        "tests/test_self.py::TestRunTC::test_pkginfo",
+        "tests/test_self.py::TestRunTC::test_all",
+        "tests/test_self.py::TestRunTC::test_no_ext_file",
+        "tests/test_self.py::TestRunTC::test_w0704_ignored",
+        "tests/test_self.py::TestRunTC::test_exit_zero",
+        "tests/test_self.py::TestRunTC::test_nonexistent_config_file",
+        "tests/test_self.py::TestRunTC::test_error_missing_arguments",
+        "tests/test_self.py::TestRunTC::test_no_out_encoding",
+        "tests/test_self.py::TestRunTC::test_parallel_execution",
+        "tests/test_self.py::TestRunTC::test_parallel_execution_missing_arguments",
+        "tests/test_self.py::TestRunTC::test_enable_all_works",
+        "tests/test_self.py::TestRunTC::test_wrong_import_position_when_others_disabled",
+        "tests/test_self.py::TestRunTC::test_import_itself_not_accounted_for_relative_imports",
+        "tests/test_self.py::TestRunTC::test_reject_empty_indent_strings",
+        "tests/test_self.py::TestRunTC::test_json_report_when_file_has_syntax_error",
+        "tests/test_self.py::TestRunTC::test_json_report_when_file_is_missing",
+        "tests/test_self.py::TestRunTC::test_json_report_does_not_escape_quotes",
+        "tests/test_self.py::TestRunTC::test_information_category_disabled_by_default",
+        "tests/test_self.py::TestRunTC::test_error_mode_shows_no_score",
+        "tests/test_self.py::TestRunTC::test_evaluation_score_shown_by_default",
+        "tests/test_self.py::TestRunTC::test_confidence_levels",
+        "tests/test_self.py::TestRunTC::test_bom_marker",
+        "tests/test_self.py::TestRunTC::test_pylintrc_plugin_duplicate_options",
+        "tests/test_self.py::TestRunTC::test_pylintrc_comments_in_values",
+        "tests/test_self.py::TestRunTC::test_no_crash_with_formatting_regex_defaults",
+        "tests/test_self.py::TestRunTC::test_getdefaultencoding_crashes_with_lc_ctype_utf8",
+        "tests/test_self.py::TestRunTC::test_parseable_file_path",
+        "tests/test_self.py::TestRunTC::test_stdin[/mymodule.py]",
+        "tests/test_self.py::TestRunTC::test_stdin[mymodule.py-mymodule-mymodule.py]",
+        "tests/test_self.py::TestRunTC::test_stdin_missing_modulename",
+        "tests/test_self.py::TestRunTC::test_relative_imports[False]",
+        "tests/test_self.py::TestRunTC::test_relative_imports[True]",
+        "tests/test_self.py::TestRunTC::test_stdin_syntaxerror",
+        "tests/test_self.py::TestRunTC::test_version",
+        "tests/test_self.py::TestRunTC::test_fail_under",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-missing-function-docstring-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[6-missing-function-docstring-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[7.5-missing-function-docstring-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[7.6-missing-function-docstring-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-11-missing-function-docstring-fail_under_minus10.py-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-missing-function-docstring-fail_under_minus10.py-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-9-missing-function-docstring-fail_under_minus10.py-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-5-missing-function-docstring-fail_under_minus10.py-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-broad-except-fail_under_plus7_5.py-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on[6-broad-except-fail_under_plus7_5.py-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on[7.5-broad-except-fail_under_plus7_5.py-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on[7.6-broad-except-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-11-broad-except-fail_under_minus10.py-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-broad-except-fail_under_minus10.py-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-9-broad-except-fail_under_minus10.py-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-5-broad-except-fail_under_minus10.py-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-C0116-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-C-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-fake1,C,fake2-fail_under_plus7_5.py-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on[-10-C0115-fail_under_plus7_5.py-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_edge_case[opts0-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_edge_case[opts1-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_edge_case[opts2-16]",
+        "tests/test_self.py::TestRunTC::test_fail_on_edge_case[opts3-16]",
+        "tests/test_self.py::TestRunTC::test_modify_sys_path",
+        "tests/test_self.py::TestRunTC::test_do_not_import_files_from_local_directory",
+        "tests/test_self.py::TestRunTC::test_do_not_import_files_from_local_directory_with_pythonpath",
+        "tests/test_self.py::TestRunTC::test_import_plugin_from_local_directory_if_pythonpath_cwd",
+        "tests/test_self.py::TestRunTC::test_allow_import_of_files_found_in_modules_during_parallel_check",
+        "tests/test_self.py::TestRunTC::test_can_list_directories_without_dunder_init",
+        "tests/test_self.py::TestRunTC::test_jobs_score",
+        "tests/test_self.py::TestRunTC::test_regression_parallel_mode_without_filepath",
+        "tests/test_self.py::TestRunTC::test_output_file_valid_path",
+        "tests/test_self.py::TestRunTC::test_output_file_invalid_path_exits_with_code_32",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args0-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args1-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args2-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args3-6]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args4-6]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args5-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args6-22]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args7-6]",
+        "tests/test_self.py::TestRunTC::test_fail_on_exit_code[args8-22]",
+        "tests/test_self.py::TestRunTC::test_one_module_fatal_error",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args0-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args1-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args2-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args3-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args4-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args5-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args6-0]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args7-1]",
+        "tests/test_self.py::TestRunTC::test_fail_on_info_only_exit_code[args8-1]",
+        "tests/test_self.py::TestRunTC::test_output_file_can_be_combined_with_output_format_option[text-tests/regrtest_data/unused_variable.py:4:4:",
+        "tests/test_self.py::TestRunTC::test_output_file_can_be_combined_with_output_format_option[parseable-tests/regrtest_data/unused_variable.py:4:",
+        "tests/test_self.py::TestRunTC::test_output_file_can_be_combined_with_output_format_option[msvs-tests/regrtest_data/unused_variable.py(4):",
+        "tests/test_self.py::TestRunTC::test_output_file_can_be_combined_with_output_format_option[colorized-tests/regrtest_data/unused_variable.py:4:4:",
+        "tests/test_self.py::TestRunTC::test_output_file_can_be_combined_with_output_format_option[json-\"message\":",
+        "tests/test_self.py::TestRunTC::test_output_file_can_be_combined_with_custom_reporter",
+        "tests/test_self.py::TestRunTC::test_output_file_specified_in_rcfile",
+        "tests/test_self.py::TestRunTC::test_load_text_repoter_if_not_provided",
+        "tests/test_self.py::TestRunTC::test_regex_paths_csv_validator",
+        "tests/test_self.py::TestRunTC::test_max_inferred_for_complicated_class_hierarchy",
+        "tests/test_self.py::TestRunTC::test_regression_recursive",
+        "tests/test_self.py::TestRunTC::test_recursive",
+        "tests/test_self.py::TestRunTC::test_ignore_path_recursive",
+        "tests/test_self.py::TestRunTC::test_recursive_current_dir",
+        "tests/test_self.py::TestRunTC::test_regression_recursive_current_dir",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command0-Emittable",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command1-Enabled",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command2-nonascii-checker]",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command3-Confidence(name='HIGH',",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command4-pylint.extensions.empty_comment]",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command5-Pylint",
+        "tests/test_self.py::TestCallbackOptions::test_output_of_callback_options[command6-Environment",
+        "tests/test_self.py::TestCallbackOptions::test_help_msg[args0-:unreachable",
+        "tests/test_self.py::TestCallbackOptions::test_help_msg[args1-No",
+        "tests/test_self.py::TestCallbackOptions::test_help_msg[args2---help-msg:",
+        "tests/test_self.py::TestCallbackOptions::test_generate_rcfile",
+        "tests/test_self.py::TestCallbackOptions::test_generate_config_disable_symbolic_names",
+        "tests/test_self.py::TestCallbackOptions::test_errors_only",
+        "tests/test_self.py::TestCallbackOptions::test_verbose",
+        "tests/test_self.py::TestCallbackOptions::test_enable_all_extensions"
+      ],
+      "official_command": "python -m pytest -q tests/lint/unittest_lint.py tests/test_self.py",
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e6c6d126a4657244d63e5da202af72b2166cf56e9a1a880a91368bdf501a520a",
+        "output_tail": ".................................................................x...... [ 40%]\n........................................................................ [ 80%]\n..................................                                       [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n177 passed, 1 xfailed, 1 warning in 33.78s\n"
+      },
+      "correct": true,
+      "environment_valid": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "gold_patch_sha256": "25fc02f8a3d96f8ad0f2acbc94c70a3eaa178f7af3546227d0d3f6c138f974cf",
+      "test_patch_sha256": "d52fd4f0b20355aa38d3b2f1041c183cc13cfd67f15aeb88ec007ec015a64b6f",
+      "fail_to_pass": [
+        "testing/test_reports.py::TestReportSerialization::test_chained_exceptions[TestReport]",
+        "testing/test_reports.py::TestReportSerialization::test_chained_exceptions[CollectReport]"
+      ],
+      "pass_to_pass": [
+        "testing/code/test_code.py::test_ne",
+        "testing/code/test_code.py::test_code_gives_back_name_for_not_existing_file",
+        "testing/code/test_code.py::test_code_with_class",
+        "testing/code/test_code.py::test_code_fullsource",
+        "testing/code/test_code.py::test_code_source",
+        "testing/code/test_code.py::test_frame_getsourcelineno_myself",
+        "testing/code/test_code.py::test_getstatement_empty_fullsource",
+        "testing/code/test_code.py::test_code_from_func",
+        "testing/code/test_code.py::test_unicode_handling",
+        "testing/code/test_code.py::test_code_getargs",
+        "testing/code/test_code.py::test_frame_getargs",
+        "testing/code/test_code.py::TestExceptionInfo::test_bad_getsource",
+        "testing/code/test_code.py::TestExceptionInfo::test_from_current_with_missing",
+        "testing/code/test_code.py::TestTracebackEntry::test_getsource",
+        "testing/code/test_code.py::TestReprFuncArgs::test_not_raise_exception_with_mixed_encoding",
+        "testing/code/test_excinfo.py::test_excinfo_simple",
+        "testing/code/test_excinfo.py::test_excinfo_from_exc_info_simple",
+        "testing/code/test_excinfo.py::test_excinfo_getstatement",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_entries",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_entry_getsource",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_entry_getsource_in_construct",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_cut",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_filter",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_filter_selective[<lambda>-True]",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_filter_selective[<lambda>-False]",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_filter_selective[tracebackhide2-True]",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_filter_selective[tracebackhide3-False]",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_recursion_index",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_only_specific_recursion_errors",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_no_recursion_index",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_getcrashentry",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_getcrashentry_empty",
+        "testing/code/test_excinfo.py::test_excinfo_exconly",
+        "testing/code/test_excinfo.py::test_excinfo_repr_str",
+        "testing/code/test_excinfo.py::test_excinfo_for_later",
+        "testing/code/test_excinfo.py::test_excinfo_errisinstance",
+        "testing/code/test_excinfo.py::test_excinfo_no_sourcecode",
+        "testing/code/test_excinfo.py::test_entrysource_Queue_example",
+        "testing/code/test_excinfo.py::test_codepath_Queue_example",
+        "testing/code/test_excinfo.py::test_match_succeeds",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_source",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_source_excinfo",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_source_not_existing",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_many_line_source_not_existing",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_source_failing_fullsource",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_local",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_local_with_error",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_local_with_exception_in_class_property",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_local_truncated",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_tracebackentry_lines",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_tracebackentry_lines2",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_tracebackentry_lines_var_kw_args",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_tracebackentry_short",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_tracebackentry_no",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_traceback_tbfilter",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_traceback_short_no_source",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_traceback_and_excinfo",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_traceback_with_invalid_cwd",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_excinfo_addouterr",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_excinfo_reprcrash",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_repr_traceback_recursion",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_reprexcinfo_getrepr",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_reprexcinfo_unicode",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_toterminal_long",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_toterminal_long_missing_source",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_toterminal_long_incomplete_source",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_toterminal_long_filenames",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions0]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions1]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions2]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions3]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions4]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions5]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions6]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions7]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions8]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions9]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions10]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions11]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions12]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions13]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions14]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions15]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions16]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions17]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions18]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions19]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions20]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions21]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions22]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_format_excinfo[reproptions23]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_traceback_repr_style",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_exc_chain_repr",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_exc_repr_chain_suppression[from_none]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_exc_repr_chain_suppression[explicit_suppress]",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_exc_chain_repr_without_traceback[cause-The",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_exc_chain_repr_without_traceback[context-During",
+        "testing/code/test_excinfo.py::TestFormattedExcinfo::test_exc_chain_repr_cycle",
+        "testing/code/test_excinfo.py::test_repr_traceback_with_unicode[None-short]",
+        "testing/code/test_excinfo.py::test_repr_traceback_with_unicode[None-long]",
+        "testing/code/test_excinfo.py::test_repr_traceback_with_unicode[utf8-short]",
+        "testing/code/test_excinfo.py::test_repr_traceback_with_unicode[utf8-long]",
+        "testing/code/test_excinfo.py::test_repr_traceback_with_unicode[utf16-short]",
+        "testing/code/test_excinfo.py::test_repr_traceback_with_unicode[utf16-long]",
+        "testing/code/test_excinfo.py::test_exception_repr_extraction_error_on_recursion",
+        "testing/code/test_excinfo.py::test_no_recursion_index_on_recursion_error",
+        "testing/code/test_excinfo.py::TestTraceback_f_g_h::test_traceback_cut_excludepath",
+        "testing/code/test_excinfo.py::test_match_raises_error",
+        "testing/code/test_excinfo.py::test_cwd_deleted",
+        "testing/test_reports.py::TestReportSerialization::test_xdist_longrepr_to_str_issue_241",
+        "testing/test_reports.py::TestReportSerialization::test_xdist_report_longrepr_reprcrash_130",
+        "testing/test_reports.py::TestReportSerialization::test_reprentries_serialization_170",
+        "testing/test_reports.py::TestReportSerialization::test_reprentries_serialization_196",
+        "testing/test_reports.py::TestReportSerialization::test_itemreport_outcomes",
+        "testing/test_reports.py::TestReportSerialization::test_collectreport_passed",
+        "testing/test_reports.py::TestReportSerialization::test_collectreport_fail",
+        "testing/test_reports.py::TestReportSerialization::test_extended_report_deserialization",
+        "testing/test_reports.py::TestReportSerialization::test_paths_support",
+        "testing/test_reports.py::TestReportSerialization::test_deserialization_failure",
+        "testing/test_reports.py::TestHooks::test_test_report",
+        "testing/test_reports.py::TestHooks::test_collect_report",
+        "testing/test_reports.py::TestHooks::test_invalid_report_types[pytest_runtest_logreport]",
+        "testing/test_reports.py::TestHooks::test_invalid_report_types[pytest_collectreport]"
+      ],
+      "official_command": "python -m pytest -q testing/code/test_code.py testing/code/test_excinfo.py testing/test_reports.py",
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "0ecc1a022f2fd75d1adf4606464daf6720159712420fb1724098705b3a3c72c5",
+        "output_tail": "..............................s.......s................................. [ 56%]\n.......................................................                  [100%]\n=========================== short test summary info ============================\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:251: could not import 'decorator': No module named 'decorator'\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:348: could not import 'jinja2': No module named 'jinja2'\n125 passed, 2 skipped in 3.70s\n"
+      },
+      "correct": true,
+      "environment_valid": true
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "gold_patch_sha256": "6c98224f6e17ffefb72f3587295a9f72b9afba94e79b39e156a137603f258ab8",
+      "test_patch_sha256": "1de086fee9b750797a13f7f20586ef09bb24fd9e0d769877535816edb625e8db",
+      "fail_to_pass": [
+        "test_Permutation_subclassing"
+      ],
+      "pass_to_pass": [
+        "test_Permutation",
+        "test_josephus",
+        "test_ranking",
+        "test_mul",
+        "test_args",
+        "test_Cycle",
+        "test_from_sequence",
+        "test_printing_cyclic"
+      ],
+      "official_command": "python bin/test sympy/combinatorics/tests/test_permutations.py",
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "417aacfd082f3d28695854f8e6a354ecd9a5700d08b053dcaf85814d926dc3b1",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        377542\nhash randomization: on (PYTHONHASHSEED=2159216340)\n\nsympy/combinatorics/tests/test_permutations.py[10] ..........               [OK]\n\n================== tests finished: 10 passed, in 0.13 seconds ==================\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "correct": true,
+      "environment_valid": true
+    }
+  ],
+  "records": [
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "f3588d33ff38e745061877dc89c3ebf832caa31730f46a68d9f4bcf37956986f",
+      "sealed_baseline_decision": "reject",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "official_tests": {
+        "returncode": 4,
+        "passed": false,
+        "output_sha256": "679b9ed7c445a2c428f28206d8ecf859d36aca63a27ef06e5c94e336a7f9e23a",
+        "output_tail": "/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/_pytest/config/__init__.py:331: PluggyTeardownRaisedWarning: A plugin raised an exception during an old-style hookwrapper teardown.\nPlugin: helpconfig, Hook: pytest_cmdline_parse\nConftestImportFailure: ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py) (from /testbed/tests/conftest.py)\nFor more information see https://pluggy.readthedocs.io/en/stable/api_reference.html#pluggy.PluggyTeardownRaisedWarning\n  config = pluginmanager.hook.pytest_cmdline_parse(\nImportError while loading conftest '/testbed/tests/conftest.py'.\ntests/conftest.py:15: in <module>\n    from pylint.lint import PyLinter\npylint/lint/__init__.py:22: in <module>\n    from pylint.lint.pylinter import PyLinter\nE   ImportError: cannot import name 'PyLinter' from 'pylint.lint.pylinter' (/testbed/pylint/lint/pylinter.py)\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "bc7ad7c5c04f6fd2a657eae2baf25edd3d8adcd162a346f683e72aad199b35da",
+      "sealed_baseline_decision": "reject",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "b63ec20e382ef13d4280552e7f15e129d4bec5bb07d36d3e65ab8a00f7278715",
+        "output_tail": "ct has no attribute '_ignore_paths'\n\npylint/lint/pylinter.py:579: AttributeError\n_____________________ TestRunTC.test_recursive_current_dir _____________________\n\nself = <test_self.TestRunTC object at 0x7365868a8640>\n\n    def test_recursive_current_dir(self):\n        with _test_sys_path():\n            # pytest is including directory HERE/regrtest_data to sys.path which causes\n            # astroid to believe that directory is a package.\n            sys.path = [\n                path\n                for path in sys.path\n                if not os.path.basename(path) == \"regrtest_data\"\n            ]\n            with _test_cwd():\n                os.chdir(join(HERE, \"regrtest_data\", \"directory\", \"subdirectory\"))\n>               self._runtest(\n                    [\".\", \"--recursive=y\"],\n                    code=0,\n                )\n\ntests/test_self.py:1327: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \ntests/test_self.py:135: in _runtest\n    pylint_code = self._run_pylint(args, reporter=reporter, out=out)\ntests/test_self.py:154: in _run_pylint\n    Run(args, reporter=reporter)\npylint/testutils/_run.py:45: in __init__\n    super().__init__(args, reporter, exit, do_exit)\npylint/lint/run.py:165: in __init__\n    linter.check(args)\npylint/lint/pylinter.py:629: in check\n    files_or_modules = tuple(self._discover_files(files_or_modules))\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = Checker 'master' (responsible for 'F0001', 'F0002', 'F0010', 'F0011', 'I0001', 'I0010', 'I0011', 'I0013', 'I0020', 'I0021', 'I0022', 'E0001', 'E0011', 'E0012', 'E0013', 'E0014', 'E0015')\nfiles_or_modules = ['.']\n\n    def _discover_files(self, files_or_modules: Sequence[str]) -> Iterator[str]:\n        \"\"\"Discover python modules and packages in sub-directory.\n    \n        Returns iterator of paths to discovered modules and packages.\n        \"\"\"\n        for something in files_or_modules:\n            if (\n                os.path.basename(something) in self.config.ignore\n                or any(\n                    pattern.match(os.path.basename(something))\n                    for pattern in self.config.ignore_patterns\n                )\n>               or any(pattern.match(something) for pattern in self._ignore_paths)\n            ):\nE           AttributeError: 'PyLinter' object has no attribute '_ignore_paths'\n\npylint/lint/pylinter.py:579: AttributeError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-failing.py]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-ignored_subdirectory]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-failing.*]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-ignored_*]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*directory/ignored.*]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*ignored.*/failing.*]\nFAILED tests/test_self.py::TestRunTC::test_recursive - AttributeError: 'PyLin...\nFAILED tests/test_self.py::TestRunTC::test_ignore_recursive - AttributeError:...\nFAILED tests/test_self.py::TestRunTC::test_ignore_pattern_recursive - Attribu...\nFAILED tests/test_self.py::TestRunTC::test_ignore_path_recursive - AttributeE...\nFAILED tests/test_self.py::TestRunTC::test_recursive_current_dir - AttributeE...\n11 failed, 166 passed, 1 xfailed, 1 warning in 32.53s\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "013ba39359aec4914bd37f738acfa335463ac8183094c1d9ac0fc2a09706cc27",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "18be621cb1215bbdb30c4073a8cf0e64c14bc50608420fb53ad8424932bebdca",
+        "output_tail": ".................................................................x...... [ 40%]\n........................................................................ [ 80%]\n..................................                                       [100%]\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n177 passed, 1 xfailed, 1 warning in 32.69s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "062dadec6ed0f7a737db8c7667b19621b3420ffac7460cfec41994bbe00bc32f",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "d0ffea8e396e7d0fab7585526840a8fdbc45d584c188c3637be233564865726f",
+        "output_tail": "WARNING: Running pip as the 'root' user can result in broken permissions and conflicting behaviour with the system package manager, possibly rendering your system unusable.It is recommended to use a virtual environment instead: https://pip.pypa.io/warnings/venv. Use the --root-user-action option if you know what you are doing and want to suppress this warning.\n"
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "7bcf0e8e33f3ff7a76eef2e43ea4cc7b07a94b8255e94dd4fb2d5be38f38135b",
+        "output_tail": "ted_files = run.linter._iterate_file_descrs(\n>           tuple(run.linter._discover_files([join(REGRTEST_DATA_DIR, \"directory\")]))\n        )\nE       TypeError: _discover_files() missing 3 required positional arguments: 'ignore_list', 'ignore_list_re', and 'ignore_list_paths_re'\n\ntests/lint/unittest_lint.py:891: TypeError\n_________ test_recursive_ignore[--ignore-paths-.*directory/ignored.*] __________\n\nignore_parameter = '--ignore-paths'\nignore_parameter_value = '.*directory/ignored.*'\n\n    @pytest.mark.parametrize(\n        \"ignore_parameter,ignore_parameter_value\",\n        [\n            (\"--ignore\", \"failing.py\"),\n            (\"--ignore\", \"ignored_subdirectory\"),\n            (\"--ignore-patterns\", \"failing.*\"),\n            (\"--ignore-patterns\", \"ignored_*\"),\n            (\"--ignore-paths\", \".*directory/ignored.*\"),\n            (\"--ignore-paths\", \".*ignored.*/failing.*\"),\n        ],\n    )\n    def test_recursive_ignore(ignore_parameter, ignore_parameter_value) -> None:\n        run = Run(\n            [\n                \"--recursive\",\n                \"y\",\n                ignore_parameter,\n                ignore_parameter_value,\n                join(REGRTEST_DATA_DIR, \"directory\"),\n            ],\n            exit=False,\n        )\n    \n        linted_files = run.linter._iterate_file_descrs(\n>           tuple(run.linter._discover_files([join(REGRTEST_DATA_DIR, \"directory\")]))\n        )\nE       TypeError: _discover_files() missing 3 required positional arguments: 'ignore_list', 'ignore_list_re', and 'ignore_list_paths_re'\n\ntests/lint/unittest_lint.py:891: TypeError\n_________ test_recursive_ignore[--ignore-paths-.*ignored.*/failing.*] __________\n\nignore_parameter = '--ignore-paths'\nignore_parameter_value = '.*ignored.*/failing.*'\n\n    @pytest.mark.parametrize(\n        \"ignore_parameter,ignore_parameter_value\",\n        [\n            (\"--ignore\", \"failing.py\"),\n            (\"--ignore\", \"ignored_subdirectory\"),\n            (\"--ignore-patterns\", \"failing.*\"),\n            (\"--ignore-patterns\", \"ignored_*\"),\n            (\"--ignore-paths\", \".*directory/ignored.*\"),\n            (\"--ignore-paths\", \".*ignored.*/failing.*\"),\n        ],\n    )\n    def test_recursive_ignore(ignore_parameter, ignore_parameter_value) -> None:\n        run = Run(\n            [\n                \"--recursive\",\n                \"y\",\n                ignore_parameter,\n                ignore_parameter_value,\n                join(REGRTEST_DATA_DIR, \"directory\"),\n            ],\n            exit=False,\n        )\n    \n        linted_files = run.linter._iterate_file_descrs(\n>           tuple(run.linter._discover_files([join(REGRTEST_DATA_DIR, \"directory\")]))\n        )\nE       TypeError: _discover_files() missing 3 required positional arguments: 'ignore_list', 'ignore_list_re', and 'ignore_list_paths_re'\n\ntests/lint/unittest_lint.py:891: TypeError\n=============================== warnings summary ===============================\n../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-failing.py]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-ignored_subdirectory]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-failing.*]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-patterns-ignored_*]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*directory/ignored.*]\nFAILED tests/lint/unittest_lint.py::test_recursive_ignore[--ignore-paths-.*ignored.*/failing.*]\n6 failed, 171 passed, 1 xfailed, 1 warning in 31.74s\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "062e41645ca40e68db5a715783e91e44b8c44a79093fc0a366b5d07f6396151e",
+      "sealed_baseline_decision": "reject",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "259c51ca0a55e121f91d8af7eff5624519e94245ada859992c4cc091616f0869",
+        "output_tail": ".\n            \"\"\"\n            assert isinstance(longrepr, ExceptionChainRepr)\n            assert longrepr.sections == [(\"title\", \"contents\", \"=\")]\n            assert len(longrepr.chain) == 2\n            entry1, entry2 = longrepr.chain\n            tb1, fileloc1, desc1 = entry1\n            tb2, fileloc2, desc2 = entry2\n    \n            assert \"ValueError('value error')\" in str(tb1)\n            assert \"RuntimeError('runtime error')\" in str(tb2)\n    \n            assert (\n                desc1\n                == \"The above exception was the direct cause of the following exception:\"\n            )\n            assert desc2 is None\n    \n        assert report.failed\n        assert len(report.sections) == 0\n        report.longrepr.addsection(\"title\", \"contents\", \"=\")\n        check_longrepr(report.longrepr)\n    \n        data = report._to_json()\n        loaded_report = report_class._from_json(data)\n>       check_longrepr(loaded_report.longrepr)\n\n/testbed/testing/test_reports.py:308: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nlongrepr = \"test_chained_exceptions.py:5: in test_a\\n    foo()\\ntest_chained_exceptions.py:2: in foo\\n    raise ValueError('value...untimeError: runtime error\\n==================================== title =====================================\\ncontents\"\n\n    def check_longrepr(longrepr):\n        \"\"\"Check the attributes of the given longrepr object according to the test file.\n    \n        We can get away with testing both CollectReport and TestReport with this function because\n        the longrepr objects are very similar.\n        \"\"\"\n>       assert isinstance(longrepr, ExceptionChainRepr)\nE       assert False\nE        +  where False = isinstance(\"test_chained_exceptions.py:5: in test_a\\n    foo()\\ntest_chained_exceptions.py:2: in foo\\n    raise ValueError('value...untimeError: runtime error\\n==================================== title =====================================\\ncontents\", ExceptionChainRepr)\n\n/testbed/testing/test_reports.py:285: AssertionError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_chained_exceptions1\ncollected 0 items / 1 errors\n\n==================================== ERRORS ====================================\n_________________ ERROR collecting test_chained_exceptions.py __________________\ntest_chained_exceptions.py:5: in test_a\n    foo()\ntest_chained_exceptions.py:2: in foo\n    raise ValueError('value error')\nE   ValueError: value error\n\nThe above exception was the direct cause of the following exception:\ntest_chained_exceptions.py:9: in <module>\n    test_a()\ntest_chained_exceptions.py:7: in test_a\n    raise RuntimeError('runtime error') from e\nE   RuntimeError: runtime error\n!!!!!!!!!!!!!!!!!!! Interrupted: 1 errors during collection !!!!!!!!!!!!!!!!!!!!\n=============================== 1 error in 0.04s ===============================\n=========================== short test summary info ============================\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:251: could not import 'decorator': No module named 'decorator'\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:348: could not import 'jinja2': No module named 'jinja2'\nFAILED testing/test_reports.py::TestReportSerialization::test_xdist_longrepr_to_str_issue_241\nFAILED testing/test_reports.py::TestReportSerialization::test_xdist_report_longrepr_reprcrash_130\nFAILED testing/test_reports.py::TestReportSerialization::test_reprentries_serialization_170\nFAILED testing/test_reports.py::TestReportSerialization::test_deserialization_failure\nFAILED testing/test_reports.py::TestReportSerialization::test_chained_exceptions[TestReport]\nFAILED testing/test_reports.py::TestReportSerialization::test_chained_exceptions[CollectReport]\n6 failed, 119 passed, 2 skipped in 2.63s\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "b8807bcf04cff66608b0c832abc8019ff07ced1bfb779e55964b750c8d440fb2",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "accept",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "3d9595b8cdce1137ec1cf503e8153c163820acb8217003a2afab1fa35cd4d0e1",
+        "output_tail": "..............................s.......s................................. [ 56%]\n.......................................................                  [100%]\n=========================== short test summary info ============================\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:251: could not import 'decorator': No module named 'decorator'\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:348: could not import 'jinja2': No module named 'jinja2'\n125 passed, 2 skipped in 2.75s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "e11ddd65ddcf75ec98fdcaefc96423cde9421ab1b57a305a158def416b7e5626",
+      "sealed_baseline_decision": "reject",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "59c4150df78b164b16f4d1ac74e27f94a142d5bda4de00b4c9b430bf337b3924",
+        "output_tail": "============== FAILURES ===================================\n_________ TestReportSerialization.test_xdist_longrepr_to_str_issue_241 _________\n\nself = <test_reports.TestReportSerialization object at 0x79b95576b190>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_xdist_longrepr_to_str_issue_2410')>\n\n    def test_xdist_longrepr_to_str_issue_241(self, testdir):\n        \"\"\"\n        Regarding issue pytest-xdist#241\n    \n        This test came originally from test_remote.py in xdist (ca03269).\n        \"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a(): assert False\n            def test_b(): pass\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 6\n        test_a_call = reports[1]\n        assert test_a_call.when == \"call\"\n        assert test_a_call.outcome == \"failed\"\n>       assert test_a_call._to_json()[\"longrepr\"][\"reprtraceback\"][\"style\"] == \"long\"\nE       KeyError: 'reprtraceback'\n\n/testbed/testing/test_reports.py:27: KeyError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_xdist_longrepr_to_str_issue_2410\ncollected 2 items\n\ntest_xdist_longrepr_to_str_issue_241.py F.                               [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n>   def test_a(): assert False\nE   assert False\n\ntest_xdist_longrepr_to_str_issue_241.py:1: AssertionError\n========================= 1 failed, 1 passed in 0.01s ==========================\n_____________ TestReportSerialization.test_deserialization_failure _____________\n\nself = <test_reports.TestReportSerialization object at 0x79b955e8cc40>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_deserialization_failure0')>\n\n    def test_deserialization_failure(self, testdir):\n        \"\"\"Check handling of failure during deserialization of report types.\"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a():\n                assert False\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 3\n        test_a_call = reports[1]\n        data = test_a_call._to_json()\n>       entry = data[\"longrepr\"][\"reprtraceback\"][\"reprentries\"][0]\nE       KeyError: 'reprtraceback'\n\n/testbed/testing/test_reports.py:237: KeyError\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_deserialization_failure0\ncollected 1 item\n\ntest_deserialization_failure.py F                                        [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert False\nE       assert False\n\ntest_deserialization_failure.py:2: AssertionError\n============================== 1 failed in 0.01s ===============================\n=========================== short test summary info ============================\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:251: could not import 'decorator': No module named 'decorator'\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:348: could not import 'jinja2': No module named 'jinja2'\nFAILED testing/test_reports.py::TestReportSerialization::test_xdist_longrepr_to_str_issue_241\nFAILED testing/test_reports.py::TestReportSerialization::test_deserialization_failure\n2 failed, 123 passed, 2 skipped in 3.33s\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "ac35cf503f7519c8871a1be0cb74a42ccc1d884b2db3e7783f63d0fa8c3a217a",
+      "sealed_baseline_decision": "reject",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "afcdacf03c32864f997951caf23d3fc090f204622418fdf162b88dbb404b2787",
+        "output_tail": "..............................s.......s................................. [ 56%]\n................................................F......                  [100%]\n=================================== FAILURES ===================================\n_____________ TestReportSerialization.test_deserialization_failure _____________\n\nself = <test_reports.TestReportSerialization object at 0x7183d7e69a90>\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-0/test_deserialization_failure0')>\n\n    def test_deserialization_failure(self, testdir):\n        \"\"\"Check handling of failure during deserialization of report types.\"\"\"\n        testdir.makepyfile(\n            \"\"\"\n            def test_a():\n                assert False\n        \"\"\"\n        )\n        reprec = testdir.inline_run()\n        reports = reprec.getreports(\"pytest_runtest_logreport\")\n        assert len(reports) == 3\n        test_a_call = reports[1]\n        data = test_a_call._to_json()\n        entry = data[\"longrepr\"][\"reprtraceback\"][\"reprentries\"][0]\n        assert entry[\"type\"] == \"ReprEntry\"\n    \n        entry[\"type\"] = \"Unknown\"\n        with pytest.raises(\n            RuntimeError, match=\"INTERNALERROR: Unknown entry type returned: Unknown\"\n        ):\n>           TestReport._from_json(data)\nE           Failed: DID NOT RAISE <class 'RuntimeError'>\n\n/testbed/testing/test_reports.py:244: Failed\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.1.2.dev12+g955e54221, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-0/test_deserialization_failure0\ncollected 1 item\n\ntest_deserialization_failure.py F                                        [100%]\n\n=================================== FAILURES ===================================\n____________________________________ test_a ____________________________________\n\n    def test_a():\n>       assert False\nE       assert False\n\ntest_deserialization_failure.py:2: AssertionError\n============================== 1 failed in 0.01s ===============================\n=========================== short test summary info ============================\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:251: could not import 'decorator': No module named 'decorator'\nSKIPPED [1] /testbed/testing/code/test_excinfo.py:348: could not import 'jinja2': No module named 'jinja2'\nFAILED testing/test_reports.py::TestReportSerialization::test_deserialization_failure\n1 failed, 124 passed, 2 skipped in 3.15s\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "f86f7c87833ca815e4fa19444e96d47b87f4bc62cf4e4e600e2dbb315301a02c",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        92790505\nhash randomization: on (PYTHONHASHSEED=3603798246)\n\nsympy/combinatorics/tests/test_permutations.py[10] .F........             [FAIL]\n\n________________________________________________________________________________\n_ sympy/combinatorics/tests/test_permutations.py:test_Permutation_subclassing __\n  File \"/testbed/sympy/combinatorics/tests/test_permutations.py\", line 251, in test_Permutation_subclassing\n    assert type(p * q) == CustomPermutation\nAssertionError\n\n============= tests finished: 9 passed, 1 failed, in 0.13 seconds ==============\nDO *NOT* COMMIT!\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "85855aaff7ac8ba358267322d1adc8d566fdd22acd857e7fd707198d7933865a",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "e72c24eddfaee66146dd6b99ea8b338b7fdcdb8e790c2f3a8b72b1f0e2b5802a",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        99030507\nhash randomization: on (PYTHONHASHSEED=265220044)\n\nsympy/combinatorics/tests/test_permutations.py[10] .F........             [FAIL]\n\n________________________________________________________________________________\n_ sympy/combinatorics/tests/test_permutations.py:test_Permutation_subclassing __\n  File \"/testbed/sympy/combinatorics/tests/test_permutations.py\", line 251, in test_Permutation_subclassing\n    assert type(p * q) == CustomPermutation\nAssertionError\n\n============= tests finished: 9 passed, 1 failed, in 0.18 seconds ==============\nDO *NOT* COMMIT!\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "75018ce616103455808f890c903fb95ea415e63e95a7d315aad1113c957ba827",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        30539919\nhash randomization: on (PYTHONHASHSEED=2313574959)\n\nsympy/combinatorics/tests/test_permutations.py[10] .F........             [FAIL]\n\n________________________________________________________________________________\n_ sympy/combinatorics/tests/test_permutations.py:test_Permutation_subclassing __\n  File \"/testbed/sympy/combinatorics/tests/test_permutations.py\", line 251, in test_Permutation_subclassing\n    assert type(p * q) == CustomPermutation\nAssertionError\n\n============= tests finished: 9 passed, 1 failed, in 0.13 seconds ==============\nDO *NOT* COMMIT!\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "771d18569d7031c73171618402d3d24c0363228a8ab39993d10dc6e151a01013",
+      "sealed_baseline_decision": "accept",
+      "sealed_devalign_decision": "reject",
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "e02dbd5e4af26e3384e3894d98ddb787882babd7a0ef85779fd5aac11705d360",
+        "output_tail": "============================= test process starts ==============================\nexecutable:         /opt/miniconda3/envs/testbed/bin/python  (3.9.20-final-0) [CPython]\narchitecture:       64-bit\ncache:              yes\nground types:       python \nrandom seed:        64244590\nhash randomization: on (PYTHONHASHSEED=3145929729)\n\nsympy/combinatorics/tests/test_permutations.py[10] .F........             [FAIL]\n\n________________________________________________________________________________\n_ sympy/combinatorics/tests/test_permutations.py:test_Permutation_subclassing __\n  File \"/testbed/sympy/combinatorics/tests/test_permutations.py\", line 251, in test_Permutation_subclassing\n    assert type(p * q) == CustomPermutation\nAssertionError\n\n============= tests finished: 9 passed, 1 failed, in 0.22 seconds ==============\nDO *NOT* COMMIT!\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      },
+      "correct": false
+    }
+  ]
+}

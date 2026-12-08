@@ -1,0 +1,56 @@
+diff --git a/bug_reproduce.py b/bug_reproduce.py
+new file mode 100644
+index 0000000000..092c4dcc4b
+--- /dev/null
++++ b/bug_reproduce.py
+@@ -0,0 +1,11 @@
++from sympy import symbols, Poly, S
++
++x = symbols('x')
++
++print(Poly(x)*x)
++print(x*Poly(x))
++print(-2*Poly(x))
++print(S(-2)*Poly(x))
++print(Poly(x)*S(-2))
++
++print("Script completed successfully, no errors.")
+diff --git a/sympy/core/basic.py b/sympy/core/basic.py
+index d4ca323e0d..35085b223a 100644
+--- a/sympy/core/basic.py
++++ b/sympy/core/basic.py
+@@ -1,6 +1,7 @@
+ """Base class for all the objects in SymPy"""
+ from __future__ import print_function, division
+-from collections import Mapping, defaultdict
++from collections import defaultdict
++from collections.abc import Mapping
+ from itertools import chain
+ 
+ from .assumptions import BasicMeta, ManagedProperties
+diff --git a/sympy/core/containers.py b/sympy/core/containers.py
+index 15abd93e3a..90033d520c 100644
+--- a/sympy/core/containers.py
++++ b/sympy/core/containers.py
+@@ -14,6 +14,7 @@
+ from sympy.utilities.iterables import iterable
+ 
+ import collections
++from collections.abc import MutableSet
+ 
+ 
+ class Tuple(Basic):
+diff --git a/sympy/polys/polytools.py b/sympy/polys/polytools.py
+index d5ac051f63..69e2b2832f 100644
+--- a/sympy/polys/polytools.py
++++ b/sympy/polys/polytools.py
+@@ -4053,7 +4053,8 @@ def __rmul__(f, g):
+             try:
+                 g = f.__class__(g, *f.gens)
+             except PolynomialError:
+-                return g*f.as_expr()
++                return NotImplemented
++        return g.mul(f)
+ 
+         return g.mul(f)
+ 

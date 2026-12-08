@@ -1,0 +1,65 @@
+diff --git a/django/db/models/deletion.py b/django/db/models/deletion.py
+index 92fe4affb9..70610374fa 100644
+--- a/django/db/models/deletion.py
++++ b/django/db/models/deletion.py
+@@ -277,7 +277,8 @@ class Collector:
+             if self.can_fast_delete(instance):
+                 with transaction.mark_for_rollback_on_error():
+                     count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)
+-                return count, {model._meta.label: count}
++                    count = sql.DeleteQuery(model).delete_batch([instance.pk], self.using)
++                    instance.pk = None  # Set the primary key to None after deletion
+ 
+         with transaction.atomic(using=self.using, savepoint=False):
+             # send pre_delete signals
+diff --git a/mydatabase b/mydatabase
+new file mode 100644
+index 0000000000..9b69d9aacd
+Binary files /dev/null and b/mydatabase differ
+diff --git a/reproduce_bug.py b/reproduce_bug.py
+new file mode 100644
+index 0000000000..bef38ef44e
+--- /dev/null
++++ b/reproduce_bug.py
+@@ -0,0 +1,41 @@
++from django.db import models, connection
++from django.conf import settings
++
++# Setup Django to use settings from a standalone script
++settings.configure(
++    DATABASES={
++        'default': {
++            'ENGINE': 'django.db.backends.sqlite3',
++            'NAME': 'mydatabase',
++        }
++    },
++    INSTALLED_APPS=('__main__',),
++    USE_I18N=False,
++    USE_L10N=False,
++    USE_TZ=False,
++)
++
++# Initialize Django
++import django
++django.setup()
++
++# Define a simple model with no dependencies
++class MyModel(models.Model):
++    name = models.CharField(max_length=100)
++
++
++# Create and save an instance of the model
++instance = MyModel(name='Test Instance')
++instance.save()
++
++# Delete the instance
++instance.delete()
++
++# Check if the primary key is set to None
++if instance.pk is None:
++    print("PK is correctly set to None after deletion.")
++else:
++    print(f"PK is not set to None after deletion, it is {instance.pk}")
++
++# Add a message to indicate the script completed successfully
++print("Script completed successfully, no errors.")

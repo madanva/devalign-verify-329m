@@ -1,0 +1,53 @@
+{
+  "schema_version": "1.0",
+  "study_id": "final_confirmatory_v23",
+  "config_sha256": "fde11cdde6f6fcb3744cc654f2ebf1533554a0767db2b8c828177551884d4726",
+  "uses_official_patch_or_tests": false,
+  "records": [
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787@sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241",
+      "base_commit": "955e54221008aba577ecbaefa15679f6777d3bf8",
+      "eligible": true,
+      "failure": null,
+      "public_smoke_run": {
+        "passed": true,
+        "exit_code": 0,
+        "failure_stage": null,
+        "elapsed_seconds": 0.868,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      }
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "image": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6528@sha256:47e14a7e2b6d5f6d24ab4632ac11bd1493ab57030a8c6becdc3083c7574d0604",
+      "base_commit": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "eligible": true,
+      "failure": null,
+      "public_smoke_run": {
+        "passed": true,
+        "exit_code": 0,
+        "failure_stage": null,
+        "elapsed_seconds": 1.814,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      }
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489@sha256:da745b29eda94f68cb55a6648fb5767ea6709c242d7cc1c93caee41256ca02c6",
+      "base_commit": "aa9780761ad8c3c0f68beeef3a0ce5caac9e100b",
+      "eligible": true,
+      "failure": null,
+      "public_smoke_run": {
+        "passed": true,
+        "exit_code": 0,
+        "failure_stage": null,
+        "elapsed_seconds": 2.079,
+        "output_sha256": "e2e485efbb24c920089b02a0e9f5986b96e238d740659443311df05c10b3f833",
+        "output_tail": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+      }
+    }
+  ]
+}

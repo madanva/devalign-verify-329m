@@ -1,0 +1,8 @@
+Implemented the production fix in [sphinx/domains/python.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_medium_attempt_01-_g5yon9y/sphinx/domains/python.py:1227).
+
+Implicit Python field references now inherit the current module and class context, matching explicit xref resolution.
+
+Validation:
+- Syntax compilation passed.
+- `git diff --check` passed.
+- Targeted tests were blocked by the environment’s incompatible modern Jinja2 version.

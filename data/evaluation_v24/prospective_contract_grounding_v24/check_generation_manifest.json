@@ -1,0 +1,55 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "generated_before_candidate_access": true,
+  "model": "gpt-5.6-luna",
+  "reasoning_effort": "medium",
+  "provider": "Stanford AI API",
+  "attempts": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt": 1,
+      "probe_sha256": "3d10fd24836787286f49dc5ce439904098bea7620c36cadb9221d066a3cf3206",
+      "generation_status": "completed",
+      "structural_status": "accepted_for_candidate_blind_review"
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt": 2,
+      "probe_sha256": "4e30980f9c229330135d22c3483edfb4c3f9357c56f5d93999f4dc60e4165113",
+      "generation_status": "completed",
+      "structural_status": "accepted_for_candidate_blind_review"
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt": 1,
+      "probe_sha256": "d1b10cc73bb66593c2e9101f5c053a0c829737a40712adba492ee3bd13704941",
+      "generation_status": "completed",
+      "structural_status": "accepted_for_candidate_blind_review"
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt": 2,
+      "probe_sha256": "dcaee6d3fd729e08914369e4ee49600be0da01c4f2030a0d60016da75c6d7a6c",
+      "generation_status": "completed",
+      "structural_status": "rejected",
+      "rejection_reason": "fixture_command and command include a shell directory change instead of running exactly one allowed pytest node"
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt": 1,
+      "probe_sha256": "b941d83657e048dc0d8ff19b7aa10f262018fb78f18aae1a7f0ccd2cd32e5697",
+      "generation_status": "completed",
+      "structural_status": "accepted_for_candidate_blind_review"
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt": 2,
+      "probe_sha256": "7c7fedaad4874112d3a460a6581e788c9f0ba606b0a61c4303179bb86fc4635e",
+      "generation_status": "completed",
+      "structural_status": "accepted_for_candidate_blind_review"
+    }
+  ],
+  "candidate_accessed": false,
+  "official_evidence_accessed": false
+}

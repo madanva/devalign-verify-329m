@@ -1,0 +1,9 @@
+Implemented the production fix in [pylint/lint/pylinter.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_medium_attempt_01-26c1t04l/pylint/lint/pylinter.py).
+
+Recursive discovery now prunes directories matching `--ignore`, `--ignore-patterns`, or `--ignore-paths`.
+
+Validation:
+
+- Focused expansion tests: 5 passed
+- Worktree contains only the intended production-file modification
+- Broader test collection was blocked by a missing `py._path` dependency

@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "task_id": "pydata__xarray-7229",
+  "created_without_candidate": true,
+  "relations": [
+    {
+      "relation_id": "where-preserves-dataarray-coordinate-attributes",
+      "kind": "reported_behavior",
+      "description": "where with keep_attrs preserves the data variable and coordinate attributes of the selected DataArray.",
+      "public_symbols": ["xarray.where"],
+      "evidence_sources": ["public issue reproduction"],
+      "oracle_claims": ["data attributes remain attached to data", "coordinate attributes remain attached to coordinates"],
+      "required": true
+    },
+    {
+      "relation_id": "where-preserves-dataset-metadata-owners",
+      "kind": "unchanged_boundary",
+      "description": "where preserves distinct attributes for each Dataset variable and coordinate.",
+      "public_symbols": ["xarray.where", "xarray.Dataset"],
+      "evidence_sources": ["public issue report", "public apply_ufunc path"],
+      "oracle_claims": ["dataset attributes are preserved", "each data variable keeps its own attributes", "each coordinate keeps its own attributes"],
+      "required": true
+    }
+  ]
+}

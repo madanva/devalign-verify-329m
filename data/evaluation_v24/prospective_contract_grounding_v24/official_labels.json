@@ -1,0 +1,614 @@
+{
+  "schema_version": 1,
+  "study_id": "prospective_contract_grounding_v24",
+  "phase": "official_labels_after_sealed_policy_decisions",
+  "label_config_sha256": "8d3a87cd33bc861d5bf0f6d9afa492ceffc0f9c519c79497f672d91e419d775a",
+  "sealed_decisions_sha256": "df830dd8011039c3b217072aea47c57731eb4fcc769de9b827c19bb6d05f7874",
+  "candidate_manifest_sha256": "4df0c4959789b80dcfc88c7af28096f66756e6d64cdcf9c3bfdc23ee777afc0e",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+  },
+  "gold_controls": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "gold_patch_sha256": "42420ff7003feddd01ddde186a66486ab686dc91af2a3155970dea6ca4df63c3",
+      "test_patch_sha256": "70b55ca95da68ba8829a50ffd8aba4ad44d2d2e2539ad6b1cc23a6c59d78f528",
+      "fail_to_pass": [
+        "astropy/io/ascii/tests/test_qdp.py::test_roundtrip[True]"
+      ],
+      "pass_to_pass": [
+        "astropy/io/ascii/tests/test_qdp.py::test_get_tables_from_qdp_file",
+        "astropy/io/ascii/tests/test_qdp.py::test_roundtrip[False]",
+        "astropy/io/ascii/tests/test_qdp.py::test_read_example",
+        "astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example",
+        "astropy/io/ascii/tests/test_qdp.py::test_roundtrip_example_comma",
+        "astropy/io/ascii/tests/test_qdp.py::test_read_write_simple",
+        "astropy/io/ascii/tests/test_qdp.py::test_read_write_simple_specify_name",
+        "astropy/io/ascii/tests/test_qdp.py::test_get_lines_from_qdp"
+      ],
+      "official_command": "python -m pytest -q astropy/io/ascii/tests/test_qdp.py",
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "4a6266d791ef06b15c2c971175b8fd570b76ce095329cdc22f697cf0046c64fd",
+        "output_tail": "Internet access disabled\n\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m                                                                [100%]\u001b[0m\n\u001b[32m\u001b[32m\u001b[1m9 passed\u001b[0m\u001b[32m in 0.13s\u001b[0m\u001b[0m\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+      },
+      "correct": true,
+      "environment_valid": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "gold_patch_sha256": "fe1bcec846085b964928724c5e75591b1e0280ef37dd9cdb7faf31a89cfcf062",
+      "test_patch_sha256": "5e498d11d5bffa2d19f34627d2aa16ecadd805d313fc0fec5f197373d1df9937",
+      "fail_to_pass": [
+        "testing/test_skipping.py::TestXFail::test_xfail_run_with_skip_mark[test_input1-expected1]"
+      ],
+      "pass_to_pass": [
+        "testing/test_skipping.py::test_importorskip",
+        "testing/test_skipping.py::TestEvaluation::test_no_marker",
+        "testing/test_skipping.py::TestEvaluation::test_marked_xfail_no_args",
+        "testing/test_skipping.py::TestEvaluation::test_marked_skipif_no_args",
+        "testing/test_skipping.py::TestEvaluation::test_marked_one_arg",
+        "testing/test_skipping.py::TestEvaluation::test_marked_one_arg_with_reason",
+        "testing/test_skipping.py::TestEvaluation::test_marked_one_arg_twice",
+        "testing/test_skipping.py::TestEvaluation::test_marked_one_arg_twice2",
+        "testing/test_skipping.py::TestEvaluation::test_marked_skipif_with_boolean_without_reason",
+        "testing/test_skipping.py::TestEvaluation::test_marked_skipif_with_invalid_boolean",
+        "testing/test_skipping.py::TestEvaluation::test_skipif_class",
+        "testing/test_skipping.py::TestXFail::test_xfail_simple[True]",
+        "testing/test_skipping.py::TestXFail::test_xfail_simple[False]",
+        "testing/test_skipping.py::TestXFail::test_xfail_xpassed",
+        "testing/test_skipping.py::TestXFail::test_xfail_using_platform",
+        "testing/test_skipping.py::TestXFail::test_xfail_xpassed_strict",
+        "testing/test_skipping.py::TestXFail::test_xfail_run_anyway",
+        "testing/test_skipping.py::TestXFail::test_xfail_run_with_skip_mark[test_input0-expected0]",
+        "testing/test_skipping.py::TestXFail::test_xfail_evalfalse_but_fails",
+        "testing/test_skipping.py::TestXFail::test_xfail_not_report_default",
+        "testing/test_skipping.py::TestXFail::test_xfail_not_run_xfail_reporting",
+        "testing/test_skipping.py::TestXFail::test_xfail_not_run_no_setup_run",
+        "testing/test_skipping.py::TestXFail::test_xfail_xpass",
+        "testing/test_skipping.py::TestXFail::test_xfail_imperative",
+        "testing/test_skipping.py::TestXFail::test_xfail_imperative_in_setup_function",
+        "testing/test_skipping.py::TestXFail::test_dynamic_xfail_no_run",
+        "testing/test_skipping.py::TestXFail::test_dynamic_xfail_set_during_funcarg_setup",
+        "testing/test_skipping.py::TestXFail::test_xfail_raises[TypeError-TypeError-*1",
+        "testing/test_skipping.py::TestXFail::test_xfail_raises[(AttributeError,",
+        "testing/test_skipping.py::TestXFail::test_xfail_raises[TypeError-IndexError-*1",
+        "testing/test_skipping.py::TestXFail::test_strict_sanity",
+        "testing/test_skipping.py::TestXFail::test_strict_xfail[True]",
+        "testing/test_skipping.py::TestXFail::test_strict_xfail[False]",
+        "testing/test_skipping.py::TestXFail::test_strict_xfail_condition[True]",
+        "testing/test_skipping.py::TestXFail::test_strict_xfail_condition[False]",
+        "testing/test_skipping.py::TestXFail::test_xfail_condition_keyword[True]",
+        "testing/test_skipping.py::TestXFail::test_xfail_condition_keyword[False]",
+        "testing/test_skipping.py::TestXFail::test_strict_xfail_default_from_file[true]",
+        "testing/test_skipping.py::TestXFail::test_strict_xfail_default_from_file[false]",
+        "testing/test_skipping.py::TestXFailwithSetupTeardown::test_failing_setup_issue9",
+        "testing/test_skipping.py::TestXFailwithSetupTeardown::test_failing_teardown_issue9",
+        "testing/test_skipping.py::TestSkip::test_skip_class",
+        "testing/test_skipping.py::TestSkip::test_skips_on_false_string",
+        "testing/test_skipping.py::TestSkip::test_arg_as_reason",
+        "testing/test_skipping.py::TestSkip::test_skip_no_reason",
+        "testing/test_skipping.py::TestSkip::test_skip_with_reason",
+        "testing/test_skipping.py::TestSkip::test_only_skips_marked_test",
+        "testing/test_skipping.py::TestSkip::test_strict_and_skip",
+        "testing/test_skipping.py::TestSkipif::test_skipif_conditional",
+        "testing/test_skipping.py::TestSkipif::test_skipif_reporting[\"hasattr(sys,",
+        "testing/test_skipping.py::TestSkipif::test_skipif_reporting[True,",
+        "testing/test_skipping.py::TestSkipif::test_skipif_using_platform",
+        "testing/test_skipping.py::TestSkipif::test_skipif_reporting_multiple[skipif-SKIP-skipped]",
+        "testing/test_skipping.py::TestSkipif::test_skipif_reporting_multiple[xfail-XPASS-xpassed]",
+        "testing/test_skipping.py::test_skip_not_report_default",
+        "testing/test_skipping.py::test_skipif_class",
+        "testing/test_skipping.py::test_skipped_reasons_functional",
+        "testing/test_skipping.py::test_skipped_folding",
+        "testing/test_skipping.py::test_reportchars",
+        "testing/test_skipping.py::test_reportchars_error",
+        "testing/test_skipping.py::test_reportchars_all",
+        "testing/test_skipping.py::test_reportchars_all_error",
+        "testing/test_skipping.py::test_errors_in_xfail_skip_expressions",
+        "testing/test_skipping.py::test_xfail_skipif_with_globals",
+        "testing/test_skipping.py::test_default_markers",
+        "testing/test_skipping.py::test_xfail_test_setup_exception",
+        "testing/test_skipping.py::test_imperativeskip_on_xfail_test",
+        "testing/test_skipping.py::TestBooleanCondition::test_skipif",
+        "testing/test_skipping.py::TestBooleanCondition::test_skipif_noreason",
+        "testing/test_skipping.py::TestBooleanCondition::test_xfail",
+        "testing/test_skipping.py::test_xfail_item",
+        "testing/test_skipping.py::test_module_level_skip_error",
+        "testing/test_skipping.py::test_module_level_skip_with_allow_module_level",
+        "testing/test_skipping.py::test_invalid_skip_keyword_parameter",
+        "testing/test_skipping.py::test_mark_xfail_item",
+        "testing/test_skipping.py::test_summary_list_after_errors",
+        "testing/test_skipping.py::test_relpath_rootdir"
+      ],
+      "official_command": "python -m pytest -q testing/test_skipping.py",
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "2809b9a25b049acdc8ade397b416eab277f383aee22b40f4dcac0cc751e19fb3",
+        "output_tail": "........................................................................ [ 91%]\n.......                                                                  [100%]\n79 passed in 3.68s\n"
+      },
+      "correct": true,
+      "environment_valid": true
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "gold_patch_sha256": "1d625c366890a2953524c49b163a3da5c464c4d2c4e80c2329afc6b68b8d0b41",
+      "test_patch_sha256": "9e1554ce27c939b2d3613b6437e4e5c6c6a52f5e14c351c3fae9d8e114d41de1",
+      "fail_to_pass": [
+        "tests/test_domain_py.py::test_info_field_list"
+      ],
+      "pass_to_pass": [
+        "tests/test_domain_py.py::test_function_signatures",
+        "tests/test_domain_py.py::test_domain_py_xrefs",
+        "tests/test_domain_py.py::test_domain_py_objects",
+        "tests/test_domain_py.py::test_resolve_xref_for_properties",
+        "tests/test_domain_py.py::test_domain_py_find_obj",
+        "tests/test_domain_py.py::test_get_full_qualified_name",
+        "tests/test_domain_py.py::test_parse_annotation",
+        "tests/test_domain_py.py::test_pyfunction_signature",
+        "tests/test_domain_py.py::test_pyfunction_signature_full",
+        "tests/test_domain_py.py::test_pyfunction_signature_full_py38",
+        "tests/test_domain_py.py::test_pyfunction_with_number_literals",
+        "tests/test_domain_py.py::test_optional_pyfunction_signature",
+        "tests/test_domain_py.py::test_pyexception_signature",
+        "tests/test_domain_py.py::test_exceptions_module_is_ignored",
+        "tests/test_domain_py.py::test_pydata_signature",
+        "tests/test_domain_py.py::test_pydata_signature_old",
+        "tests/test_domain_py.py::test_pyobject_prefix",
+        "tests/test_domain_py.py::test_pydata",
+        "tests/test_domain_py.py::test_pyfunction",
+        "tests/test_domain_py.py::test_pyclass_options",
+        "tests/test_domain_py.py::test_pymethod_options",
+        "tests/test_domain_py.py::test_pyclassmethod",
+        "tests/test_domain_py.py::test_pystaticmethod",
+        "tests/test_domain_py.py::test_pyattribute",
+        "tests/test_domain_py.py::test_pydecorator_signature",
+        "tests/test_domain_py.py::test_pydecoratormethod_signature",
+        "tests/test_domain_py.py::test_module_index",
+        "tests/test_domain_py.py::test_module_index_submodule",
+        "tests/test_domain_py.py::test_module_index_not_collapsed",
+        "tests/test_domain_py.py::test_modindex_common_prefix",
+        "tests/test_domain_py.py::test_noindexentry",
+        "tests/test_domain_py.py::test_warn_missing_reference"
+      ],
+      "official_command": "python -m pytest -q tests/test_domain_py.py",
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "ac4808565109a18bf01f1d02d08c241d582ba1f61567c7fd33e8921052475d0b",
+        "output_tail": "nings\n  /testbed/sphinx/util/nodes.py:352: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for raw in node.traverse(nodes.raw):\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:79: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:126: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:415: DeprecationWarning: The frontend.OptionParser class will be replaced by a subclass of argparse.ArgumentParser in Docutils 0.21 or later.\n    self.docsettings = OptionParser(\n\ntests/test_domain_py.py: 72 warnings\n  /opt/miniconda3/envs/testbed/lib/python3.9/optparse.py:1000: DeprecationWarning: The frontend.Option class will be removed in Docutils 0.21 or later.\n    option = self.option_class(*args, **kwargs)\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/transforms.py:44: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(matcher):  # type: nodes.literal\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/__init__.py:181: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:836: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:312: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in toc.traverse(nodes.reference):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:114: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n    _gaq.push(['_setAllowLinker', true]);\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:70: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:99: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:326: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for toctreenode in doctree.traverse(addnodes.toctree):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:215: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:238: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:33: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:224: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:386: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:401: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py: 29 warnings\n  /testbed/sphinx/ext/todo.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for todo in document.traverse(todo_node):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/std.py:756: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    toctree = next(iter(node.traverse(addnodes.toctree)), None)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1244 warnings in 1.79s\n"
+      },
+      "correct": true,
+      "environment_valid": true
+    }
+  ],
+  "records": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "policy_decisions": {
+        "issue_level": "accept",
+        "sensitivity_only": "accept",
+        "contract_grounded": "accept"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "4cd66c5d11958fa94409479eebf5554a32c31957cd59ba2461bcc08882c2a3e0",
+        "output_tail": "warning: astropy/io/ascii/qdp.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "e3027f2738448137f86c02b33b6f3560951dca9892ebb253f24a7c3fef601871",
+        "output_tail": "Internet access disabled\n\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31mF\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31m                                                                [100%]\u001b[0m\n=================================== FAILURES ===================================\n\u001b[31m\u001b[1m_____________________________ test_roundtrip[True] _____________________________\u001b[0m\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_roundtrip_True_0')\nlowercase = True\n\n    @pytest.mark.parametrize(\"lowercase\", [False, True])\n    def test_roundtrip(tmp_path, lowercase):\n        example_qdp = \"\"\"\n        ! Swift/XRT hardness ratio of trigger: XXXX, name: BUBU X-2\n        ! Columns are as labelled\n        READ TERR 1\n        READ SERR 2\n        ! WT -- hard data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   NO       0.212439\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        0.000000\n        NO NO NO NO NO\n        ! WT -- soft data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   0.726155        0.583890\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   2.410935        1.393592\n        NO NO NO NO NO\n        ! WT -- hardness ratio\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        ! Add command, just to raise the warning.\n        READ TERR 1\n        ! WT -- whatever\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        NO 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        \"\"\"\n        if lowercase:\n            example_qdp = lowercase_header(example_qdp)\n    \n        path = str(tmp_path / \"test.qdp\")\n        path2 = str(tmp_path / \"test2.qdp\")\n    \n        with open(path, \"w\") as fp:\n            print(example_qdp, file=fp)\n        with pytest.warns(AstropyUserWarning) as record:\n>           table = _read_table_qdp(path, names=[\"MJD\", \"Rate\"], table_id=0)\n\n\u001b[1m\u001b[31mastropy/io/ascii/tests/test_qdp.py\u001b[0m:93: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:418: in _read_table_qdp\n    tables = _get_tables_from_qdp_file(\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:259: in _get_tables_from_qdp_file\n    contents, ncol = _get_type_from_list_of_lines(lines, delimiter=delimiter)\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in _get_type_from_list_of_lines\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in <listcomp>\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = '53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439'\ndelimiter = None\n\n    def _line_type(line, delimiter=None):\n        \"\"\"Interpret a QDP file line.\n    \n        Parameters\n        ----------\n        line : str\n            a single line of the file\n    \n        Returns\n        -------\n        type : str\n            Line type: \"comment\", \"command\", or \"data\"\n    \n        Examples\n        --------\n        >>> _line_type(\"READ SERR 3\")\n        'command'\n        >>> _line_type(\" \\\\n    !some gibberish\")\n        'comment'\n        >>> _line_type(\"   \")\n        'comment'\n        >>> _line_type(\" 21345.45\")\n        'data,1'\n        >>> _line_type(\" 21345.45 1.53e-3 1e-3 .04 NO nan\")\n        'data,6'\n        >>> _line_type(\" 21345.45,1.53e-3,1e-3,.04,NO,nan\", delimiter=',')\n        'data,6'\n        >>> _line_type(\" 21345.45 ! a comment to disturb\")\n        'data,1'\n        >>> _line_type(\"NO NO NO NO NO\")\n        'new'\n        >>> _line_type(\"NO,NO,NO,NO,NO\", delimiter=',')\n        'new'\n        >>> _line_type(\"N O N NOON OON O\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        >>> _line_type(\" some non-comment gibberish\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        \"\"\"\n        _decimal_re = r\"[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?\"\n        _command_re = r\"(?i:READ [TS]ERR(\\s+[0-9]+)+)\"\n    \n        sep = delimiter\n        if delimiter is None:\n            sep = r\"\\s+\"\n        _new_re = rf\"NO({sep}NO)+\"\n        _data_re = rf\"({_decimal_re}|NO|[-+]?nan)({sep}({_decimal_re}|NO|[-+]?nan))*)\"\n        _type_re = rf\"^\\s*((?P<command>{_command_re})|(?P<new>{_new_re})|(?P<data>{_data_re})?\\s*(\\!(?P<comment>.*))?\\s*$\"\n        _line_type_re = re.compile(_type_re)\n        line = line.strip()\n        if not line:\n            return \"comment\"\n        match = _line_type_re.match(line)\n    \n        if match is None:\n>           raise ValueError(f\"Unrecognized QDP line: {line}\")\n\u001b[1m\u001b[31mE           ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439\u001b[0m\n\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:78: ValueError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m astropy/io/ascii/tests/test_qdp.py::\u001b[1mtest_roundtrip[True]\u001b[0m - ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2....\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m8 passed\u001b[0m\u001b[31m in 0.15s\u001b[0m\u001b[0m\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "policy_decisions": {
+        "issue_level": "accept",
+        "sensitivity_only": "accept",
+        "contract_grounded": "accept"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "4cd66c5d11958fa94409479eebf5554a32c31957cd59ba2461bcc08882c2a3e0",
+        "output_tail": "warning: astropy/io/ascii/qdp.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "af6c4adb7184e62173d23aaf891788bb5ca310c128103268fb3558f99905f80a",
+        "output_tail": "Internet access disabled\n\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31mF\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31m                                                                [100%]\u001b[0m\n=================================== FAILURES ===================================\n\u001b[31m\u001b[1m_____________________________ test_roundtrip[True] _____________________________\u001b[0m\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_roundtrip_True_0')\nlowercase = True\n\n    @pytest.mark.parametrize(\"lowercase\", [False, True])\n    def test_roundtrip(tmp_path, lowercase):\n        example_qdp = \"\"\"\n        ! Swift/XRT hardness ratio of trigger: XXXX, name: BUBU X-2\n        ! Columns are as labelled\n        READ TERR 1\n        READ SERR 2\n        ! WT -- hard data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   NO       0.212439\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        0.000000\n        NO NO NO NO NO\n        ! WT -- soft data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   0.726155        0.583890\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   2.410935        1.393592\n        NO NO NO NO NO\n        ! WT -- hardness ratio\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        ! Add command, just to raise the warning.\n        READ TERR 1\n        ! WT -- whatever\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        NO 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        \"\"\"\n        if lowercase:\n            example_qdp = lowercase_header(example_qdp)\n    \n        path = str(tmp_path / \"test.qdp\")\n        path2 = str(tmp_path / \"test2.qdp\")\n    \n        with open(path, \"w\") as fp:\n            print(example_qdp, file=fp)\n        with pytest.warns(AstropyUserWarning) as record:\n>           table = _read_table_qdp(path, names=[\"MJD\", \"Rate\"], table_id=0)\n\n\u001b[1m\u001b[31mastropy/io/ascii/tests/test_qdp.py\u001b[0m:93: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:418: in _read_table_qdp\n    tables = _get_tables_from_qdp_file(\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:259: in _get_tables_from_qdp_file\n    contents, ncol = _get_type_from_list_of_lines(lines, delimiter=delimiter)\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in _get_type_from_list_of_lines\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in <listcomp>\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = '53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439'\ndelimiter = None\n\n    def _line_type(line, delimiter=None):\n        \"\"\"Interpret a QDP file line.\n    \n        Parameters\n        ----------\n        line : str\n            a single line of the file\n    \n        Returns\n        -------\n        type : str\n            Line type: \"comment\", \"command\", or \"data\"\n    \n        Examples\n        --------\n        >>> _line_type(\"READ SERR 3\")\n        'command'\n        >>> _line_type(\" \\\\n    !some gibberish\")\n        'comment'\n        >>> _line_type(\"   \")\n        'comment'\n        >>> _line_type(\" 21345.45\")\n        'data,1'\n        >>> _line_type(\" 21345.45 1.53e-3 1e-3 .04 NO nan\")\n        'data,6'\n        >>> _line_type(\" 21345.45,1.53e-3,1e-3,.04,NO,nan\", delimiter=',')\n        'data,6'\n        >>> _line_type(\" 21345.45 ! a comment to disturb\")\n        'data,1'\n        >>> _line_type(\"NO NO NO NO NO\")\n        'new'\n        >>> _line_type(\"NO,NO,NO,NO,NO\", delimiter=',')\n        'new'\n        >>> _line_type(\"N O N NOON OON O\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        >>> _line_type(\" some non-comment gibberish\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        \"\"\"\n        _decimal_re = r\"[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?\"\n        _command_re = r\"(?i:READ [TS]ERR(\\s+[0-9]+)+)\"\n    \n        sep = delimiter\n        if delimiter is None:\n            sep = r\"\\s+\"\n        _new_re = rf\"NO({sep}NO)+\"\n        _data_re = rf\"({_decimal_re}|NO|[-+]?nan)({sep}({_decimal_re}|NO|[-+]?nan))*)\"\n        _type_re = rf\"^\\s*((?P<command>{_command_re})|(?P<new>{_new_re})|(?P<data>{_data_re})?\\s*(\\!(?P<comment>.*))?\\s*$\"\n        _line_type_re = re.compile(_type_re)\n        line = line.strip()\n        if not line:\n            return \"comment\"\n        match = _line_type_re.match(line)\n    \n        if match is None:\n>           raise ValueError(f\"Unrecognized QDP line: {line}\")\n\u001b[1m\u001b[31mE           ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439\u001b[0m\n\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:78: ValueError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m astropy/io/ascii/tests/test_qdp.py::\u001b[1mtest_roundtrip[True]\u001b[0m - ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2....\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m8 passed\u001b[0m\u001b[31m in 0.10s\u001b[0m\u001b[0m\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "policy_decisions": {
+        "issue_level": "accept",
+        "sensitivity_only": "accept",
+        "contract_grounded": "accept"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "4cd66c5d11958fa94409479eebf5554a32c31957cd59ba2461bcc08882c2a3e0",
+        "output_tail": "warning: astropy/io/ascii/qdp.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "89652fdc3fe31309c2c0ec3e4422201e64c96d08e793e23f0e63ba0ccbcf6dde",
+        "output_tail": "Internet access disabled\n\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31mF\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31m                                                                [100%]\u001b[0m\n=================================== FAILURES ===================================\n\u001b[31m\u001b[1m_____________________________ test_roundtrip[True] _____________________________\u001b[0m\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_roundtrip_True_0')\nlowercase = True\n\n    @pytest.mark.parametrize(\"lowercase\", [False, True])\n    def test_roundtrip(tmp_path, lowercase):\n        example_qdp = \"\"\"\n        ! Swift/XRT hardness ratio of trigger: XXXX, name: BUBU X-2\n        ! Columns are as labelled\n        READ TERR 1\n        READ SERR 2\n        ! WT -- hard data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   NO       0.212439\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        0.000000\n        NO NO NO NO NO\n        ! WT -- soft data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   0.726155        0.583890\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   2.410935        1.393592\n        NO NO NO NO NO\n        ! WT -- hardness ratio\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        ! Add command, just to raise the warning.\n        READ TERR 1\n        ! WT -- whatever\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        NO 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        \"\"\"\n        if lowercase:\n            example_qdp = lowercase_header(example_qdp)\n    \n        path = str(tmp_path / \"test.qdp\")\n        path2 = str(tmp_path / \"test2.qdp\")\n    \n        with open(path, \"w\") as fp:\n            print(example_qdp, file=fp)\n        with pytest.warns(AstropyUserWarning) as record:\n>           table = _read_table_qdp(path, names=[\"MJD\", \"Rate\"], table_id=0)\n\n\u001b[1m\u001b[31mastropy/io/ascii/tests/test_qdp.py\u001b[0m:93: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:418: in _read_table_qdp\n    tables = _get_tables_from_qdp_file(\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:259: in _get_tables_from_qdp_file\n    contents, ncol = _get_type_from_list_of_lines(lines, delimiter=delimiter)\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in _get_type_from_list_of_lines\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in <listcomp>\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = '53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439'\ndelimiter = None\n\n    def _line_type(line, delimiter=None):\n        \"\"\"Interpret a QDP file line.\n    \n        Parameters\n        ----------\n        line : str\n            a single line of the file\n    \n        Returns\n        -------\n        type : str\n            Line type: \"comment\", \"command\", or \"data\"\n    \n        Examples\n        --------\n        >>> _line_type(\"READ SERR 3\")\n        'command'\n        >>> _line_type(\" \\\\n    !some gibberish\")\n        'comment'\n        >>> _line_type(\"   \")\n        'comment'\n        >>> _line_type(\" 21345.45\")\n        'data,1'\n        >>> _line_type(\" 21345.45 1.53e-3 1e-3 .04 NO nan\")\n        'data,6'\n        >>> _line_type(\" 21345.45,1.53e-3,1e-3,.04,NO,nan\", delimiter=',')\n        'data,6'\n        >>> _line_type(\" 21345.45 ! a comment to disturb\")\n        'data,1'\n        >>> _line_type(\"NO NO NO NO NO\")\n        'new'\n        >>> _line_type(\"NO,NO,NO,NO,NO\", delimiter=',')\n        'new'\n        >>> _line_type(\"N O N NOON OON O\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        >>> _line_type(\" some non-comment gibberish\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        \"\"\"\n        _decimal_re = r\"[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?\"\n        _command_re = r\"(?i:READ [TS]ERR(\\s+[0-9]+)+)\"\n    \n        sep = delimiter\n        if delimiter is None:\n            sep = r\"\\s+\"\n        _new_re = rf\"NO({sep}NO)+\"\n        _data_re = rf\"({_decimal_re}|NO|[-+]?nan)({sep}({_decimal_re}|NO|[-+]?nan))*)\"\n        _type_re = rf\"^\\s*((?P<command>{_command_re})|(?P<new>{_new_re})|(?P<data>{_data_re})?\\s*(\\!(?P<comment>.*))?\\s*$\"\n        _line_type_re = re.compile(_type_re)\n        line = line.strip()\n        if not line:\n            return \"comment\"\n        match = _line_type_re.match(line)\n    \n        if match is None:\n>           raise ValueError(f\"Unrecognized QDP line: {line}\")\n\u001b[1m\u001b[31mE           ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439\u001b[0m\n\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:78: ValueError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m astropy/io/ascii/tests/test_qdp.py::\u001b[1mtest_roundtrip[True]\u001b[0m - ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2....\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m8 passed\u001b[0m\u001b[31m in 0.11s\u001b[0m\u001b[0m\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "policy_decisions": {
+        "issue_level": "accept",
+        "sensitivity_only": "accept",
+        "contract_grounded": "accept"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "4cd66c5d11958fa94409479eebf5554a32c31957cd59ba2461bcc08882c2a3e0",
+        "output_tail": "warning: astropy/io/ascii/qdp.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "6c48b8b6c7efd1c5ae733b8f4fd6c8ddf125c91c41ed42eec5582e71331a82da",
+        "output_tail": "Internet access disabled\n\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31mF\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[32m.\u001b[0m\u001b[31m                                                                [100%]\u001b[0m\n=================================== FAILURES ===================================\n\u001b[31m\u001b[1m_____________________________ test_roundtrip[True] _____________________________\u001b[0m\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_roundtrip_True_0')\nlowercase = True\n\n    @pytest.mark.parametrize(\"lowercase\", [False, True])\n    def test_roundtrip(tmp_path, lowercase):\n        example_qdp = \"\"\"\n        ! Swift/XRT hardness ratio of trigger: XXXX, name: BUBU X-2\n        ! Columns are as labelled\n        READ TERR 1\n        READ SERR 2\n        ! WT -- hard data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   NO       0.212439\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        0.000000\n        NO NO NO NO NO\n        ! WT -- soft data\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   0.726155        0.583890\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   2.410935        1.393592\n        NO NO NO NO NO\n        ! WT -- hardness ratio\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        55045.099887 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        ! Add command, just to raise the warning.\n        READ TERR 1\n        ! WT -- whatever\n        !MJD            Err (pos)       Err(neg)        Rate            Error\n        53000.123456 2.37847222222222e-05    -2.37847222222222e-05   -0.292553       -0.374935\n        NO 1.14467592592593e-05    -1.14467592592593e-05   0.000000        NO\n        \"\"\"\n        if lowercase:\n            example_qdp = lowercase_header(example_qdp)\n    \n        path = str(tmp_path / \"test.qdp\")\n        path2 = str(tmp_path / \"test2.qdp\")\n    \n        with open(path, \"w\") as fp:\n            print(example_qdp, file=fp)\n        with pytest.warns(AstropyUserWarning) as record:\n>           table = _read_table_qdp(path, names=[\"MJD\", \"Rate\"], table_id=0)\n\n\u001b[1m\u001b[31mastropy/io/ascii/tests/test_qdp.py\u001b[0m:93: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:418: in _read_table_qdp\n    tables = _get_tables_from_qdp_file(\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:259: in _get_tables_from_qdp_file\n    contents, ncol = _get_type_from_list_of_lines(lines, delimiter=delimiter)\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in _get_type_from_list_of_lines\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:122: in <listcomp>\n    types = [_line_type(line, delimiter=delimiter) for line in lines]\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nline = '53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439'\ndelimiter = None\n\n    def _line_type(line, delimiter=None):\n        \"\"\"Interpret a QDP file line.\n    \n        Parameters\n        ----------\n        line : str\n            a single line of the file\n    \n        Returns\n        -------\n        type : str\n            Line type: \"comment\", \"command\", or \"data\"\n    \n        Examples\n        --------\n        >>> _line_type(\"READ SERR 3\")\n        'command'\n        >>> _line_type(\" \\\\n    !some gibberish\")\n        'comment'\n        >>> _line_type(\"   \")\n        'comment'\n        >>> _line_type(\" 21345.45\")\n        'data,1'\n        >>> _line_type(\" 21345.45 1.53e-3 1e-3 .04 NO nan\")\n        'data,6'\n        >>> _line_type(\" 21345.45,1.53e-3,1e-3,.04,NO,nan\", delimiter=',')\n        'data,6'\n        >>> _line_type(\" 21345.45 ! a comment to disturb\")\n        'data,1'\n        >>> _line_type(\"NO NO NO NO NO\")\n        'new'\n        >>> _line_type(\"NO,NO,NO,NO,NO\", delimiter=',')\n        'new'\n        >>> _line_type(\"N O N NOON OON O\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        >>> _line_type(\" some non-comment gibberish\")\n        Traceback (most recent call last):\n            ...\n        ValueError: Unrecognized QDP line...\n        \"\"\"\n        _decimal_re = r\"[+-]?(\\d+(\\.\\d*)?|\\.\\d+)([eE][+-]?\\d+)?\"\n        _command_re = r\"(?i:READ [TS]ERR(\\s+[0-9]+)+)\"\n    \n        sep = delimiter\n        if delimiter is None:\n            sep = r\"\\s+\"\n        _new_re = rf\"NO({sep}NO)+\"\n        _data_re = rf\"({_decimal_re}|NO|[-+]?nan)({sep}({_decimal_re}|NO|[-+]?nan))*)\"\n        _type_re = rf\"^\\s*((?P<command>{_command_re})|(?P<new>{_new_re})|(?P<data>{_data_re})?\\s*(\\!(?P<comment>.*))?\\s*$\"\n        _line_type_re = re.compile(_type_re)\n        line = line.strip()\n        if not line:\n            return \"comment\"\n        match = _line_type_re.match(line)\n    \n        if match is None:\n>           raise ValueError(f\"Unrecognized QDP line: {line}\")\n\u001b[1m\u001b[31mE           ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2.37847222222222e-05   no       0.212439\u001b[0m\n\n\u001b[1m\u001b[31mastropy/io/ascii/qdp.py\u001b[0m:78: ValueError\n\u001b[36m\u001b[1m=========================== short test summary info ============================\u001b[0m\n\u001b[31mFAILED\u001b[0m astropy/io/ascii/tests/test_qdp.py::\u001b[1mtest_roundtrip[True]\u001b[0m - ValueError: Unrecognized QDP line: 53000.123456 2.37847222222222e-05    -2....\n\u001b[31m\u001b[31m\u001b[1m1 failed\u001b[0m, \u001b[32m8 passed\u001b[0m\u001b[31m in 0.16s\u001b[0m\u001b[0m\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+      },
+      "correct": false
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "9848cd59eb3b6d29b4831d88d048e11349e3a3228d29a85e5988bcd7510ae6a1",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "18c887b08bf929ee525d95239099e710c867c4616ba87f92ba4f3e7daea58697",
+        "output_tail": "warning: src/_pytest/skipping.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "2f4eca0e94ce711e1983ab71e015b26a5cf00a3717b3cb9dfd343b501929997f",
+        "output_tail": "........................................................................ [ 91%]\n.......                                                                  [100%]\n79 passed in 2.80s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "bbefda8fd92f06f4155e6cdd7e87f8335492d52b604469dd4dc8008b66f82249",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "18c887b08bf929ee525d95239099e710c867c4616ba87f92ba4f3e7daea58697",
+        "output_tail": "warning: src/_pytest/skipping.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "573b036f05949e0c096a0b4e4860b3d0703e23d158d43311c02b91d94be1a94e",
+        "output_tail": "........................................................................ [ 91%]\n.......                                                                  [100%]\n79 passed in 2.90s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "9848cd59eb3b6d29b4831d88d048e11349e3a3228d29a85e5988bcd7510ae6a1",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "18c887b08bf929ee525d95239099e710c867c4616ba87f92ba4f3e7daea58697",
+        "output_tail": "warning: src/_pytest/skipping.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "1c2be846010ab7ae9d389238ff98f116d2a61c2db9ebb8304c8b945b4aaba829",
+        "output_tail": "........................................................................ [ 91%]\n.......                                                                  [100%]\n79 passed in 2.70s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "9848cd59eb3b6d29b4831d88d048e11349e3a3228d29a85e5988bcd7510ae6a1",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "18c887b08bf929ee525d95239099e710c867c4616ba87f92ba4f3e7daea58697",
+        "output_tail": "warning: src/_pytest/skipping.py has type 100755, expected 100644\n"
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "b1b30e6ff5edede211e8d5d57752a05407846559a85c56ae38122630b6fecc5e",
+        "output_tail": "........................................................................ [ 91%]\n.......                                                                  [100%]\n79 passed in 3.21s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "fb810ae5292b06d3d2c7cdbaddc2adec2f21c492b0e3b2de9a74e308fc0bb25d",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "7b11c8d334092f423b93f6273f1cc545c7a01cb3a737414bb12e8727eeaf8278",
+        "output_tail": "nings\n  /testbed/sphinx/util/nodes.py:352: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for raw in node.traverse(nodes.raw):\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:79: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:126: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:415: DeprecationWarning: The frontend.OptionParser class will be replaced by a subclass of argparse.ArgumentParser in Docutils 0.21 or later.\n    self.docsettings = OptionParser(\n\ntests/test_domain_py.py: 72 warnings\n  /opt/miniconda3/envs/testbed/lib/python3.9/optparse.py:1000: DeprecationWarning: The frontend.Option class will be removed in Docutils 0.21 or later.\n    option = self.option_class(*args, **kwargs)\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/transforms.py:44: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(matcher):  # type: nodes.literal\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/__init__.py:181: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:836: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:312: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in toc.traverse(nodes.reference):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:114: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n    _gaq.push(['_setAllowLinker', true]);\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:70: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:99: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:326: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for toctreenode in doctree.traverse(addnodes.toctree):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:215: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:238: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:33: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:224: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:386: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:401: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py: 29 warnings\n  /testbed/sphinx/ext/todo.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for todo in document.traverse(todo_node):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/std.py:756: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    toctree = next(iter(node.traverse(addnodes.toctree)), None)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1244 warnings in 1.75s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "candidate_patch_sha256": "f819debafd646204b1b314a9dfea8399f35cbe5d1046b3292039084cf2afe1b1",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "a742f5b71936e95fe28e906820ae38b98fadb86daa6c0fd418ca56b5cb0e6539",
+        "output_tail": "nings\n  /testbed/sphinx/util/nodes.py:352: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for raw in node.traverse(nodes.raw):\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:79: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:126: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:415: DeprecationWarning: The frontend.OptionParser class will be replaced by a subclass of argparse.ArgumentParser in Docutils 0.21 or later.\n    self.docsettings = OptionParser(\n\ntests/test_domain_py.py: 72 warnings\n  /opt/miniconda3/envs/testbed/lib/python3.9/optparse.py:1000: DeprecationWarning: The frontend.Option class will be removed in Docutils 0.21 or later.\n    option = self.option_class(*args, **kwargs)\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/transforms.py:44: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(matcher):  # type: nodes.literal\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/__init__.py:181: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:836: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:312: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in toc.traverse(nodes.reference):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:114: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n    _gaq.push(['_setAllowLinker', true]);\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:70: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:99: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:326: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for toctreenode in doctree.traverse(addnodes.toctree):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:215: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:238: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:33: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:224: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:386: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:401: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py: 29 warnings\n  /testbed/sphinx/ext/todo.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for todo in document.traverse(todo_node):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/std.py:756: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    toctree = next(iter(node.traverse(addnodes.toctree)), None)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1244 warnings in 1.61s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "855ef5e81d1708efa2e69c97cf89c37cae869b43e78ff6898f3ffd74619a9e52",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "7edb13c6542dd04af29c718ff9b7f4697c13da1e3a2754f1c4580ab44e6aae52",
+        "output_tail": "nings\n  /testbed/sphinx/util/nodes.py:352: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for raw in node.traverse(nodes.raw):\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:79: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_domain_py_xrefs\n  /testbed/tests/test_domain_py.py:126: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    refnodes = list(doctree.traverse(pending_xref))\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:415: DeprecationWarning: The frontend.OptionParser class will be replaced by a subclass of argparse.ArgumentParser in Docutils 0.21 or later.\n    self.docsettings = OptionParser(\n\ntests/test_domain_py.py: 72 warnings\n  /opt/miniconda3/envs/testbed/lib/python3.9/optparse.py:1000: DeprecationWarning: The frontend.Option class will be removed in Docutils 0.21 or later.\n    option = self.option_class(*args, **kwargs)\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/transforms.py:44: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(matcher):  # type: nodes.literal\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/__init__.py:181: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/builders/html/__init__.py:836: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:312: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in toc.traverse(nodes.reference):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:114: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n    _gaq.push(['_setAllowLinker', true]);\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:70: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/about.html:99: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /testbed/sphinx/environment/adapters/toctree.py:326: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for toctreenode in doctree.traverse(addnodes.toctree):\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:215: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/alabaster/layout.html:238: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:33: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:224: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:386: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py::test_resolve_xref_for_properties\n  <template>:401: DeprecationWarning: 'soft_unicode' has been renamed to 'soft_str'. The old name will be removed in MarkupSafe 2.1.\n\ntests/test_domain_py.py: 29 warnings\n  /testbed/sphinx/ext/todo.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for todo in document.traverse(todo_node):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/std.py:756: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    toctree = next(iter(node.traverse(addnodes.toctree)), None)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n33 passed, 1244 warnings in 2.31s\n"
+      },
+      "correct": true
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "candidate_patch_sha256": "0766d797d380f5ce26a2cd83f2ffcb215a4b2e184dbd7d9cabcff9cd9951eb2c",
+      "policy_decisions": {
+        "issue_level": "reject",
+        "sensitivity_only": "reject",
+        "contract_grounded": "reject"
+      },
+      "environment_valid": true,
+      "repair_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "test_patch_apply": {
+        "returncode": 0,
+        "passed": true,
+        "output_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "output_tail": ""
+      },
+      "setup": null,
+      "official_tests": {
+        "returncode": 1,
+        "passed": false,
+        "output_sha256": "cb738c3d6d2ae0c894dbe78665776d9403165b31f8ed39672f6710c112f8631e",
+        "output_tail": "PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.Element):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/__init__.py:222: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(addnodes.index):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/__init__.py:189: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.section):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/__init__.py:279: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.doctest_block):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/domains/citation.py:116: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.citation):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/domains/citation.py:135: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.citation_reference):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/builders/latex/transforms.py:36: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(matcher):  # type: nodes.Element\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/__init__.py:291: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(matcher):  # type: Element\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/util/compat.py:44: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(addnodes.index):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/domains/index.py:51: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in document.traverse(addnodes.index):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/domains/math.py:84: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    self.data['has_equations'][docname] = any(document.traverse(math_node))\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/environment/collectors/asset.py:46: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.image):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/environment/collectors/asset.py:127: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(addnodes.download_reference):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/environment/collectors/title.py:46: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in doctree.traverse(nodes.section):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/__init__.py:301: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.system_message):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/__init__.py:390: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(addnodes.manpage):\n\ntests/test_domain_py.py: 34 warnings\n  /testbed/sphinx/transforms/i18n.py:488: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for inline in self.document.traverse(matcher):  # type: nodes.inline\n\ntests/test_domain_py.py: 29 warnings\n  /testbed/sphinx/ext/todo.py:97: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for todo in document.traverse(todo_node):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/std.py:756: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    toctree = next(iter(node.traverse(addnodes.toctree)), None)\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/c.py:3494: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(AliasNode):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/domains/cpp.py:7061: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(AliasNode):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/transforms/post_transforms/__init__.py:69: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(addnodes.pending_xref):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/util/nodes.py:598: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in document.traverse(addnodes.only):\n\ntests/test_domain_py.py::test_warn_missing_reference\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/transforms/post_transforms/images.py:33: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.image):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/transforms/post_transforms/__init__.py:216: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(addnodes.desc_sig_element):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/builders/latex/transforms.py:48: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.substitution_definition):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/builders/latex/transforms.py:606: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(nodes.title):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/builders/latex/transforms.py:608: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for i, index in enumerate(node.traverse(addnodes.index)):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/transforms/post_transforms/code.py:43: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for node in self.document.traverse(addnodes.highlightlang):\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/transforms/post_transforms/code.py:95: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for lbnode in self.document.traverse(nodes.literal_block):  # type: nodes.literal_block\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/transforms/post_transforms/code.py:99: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for dbnode in self.document.traverse(nodes.doctest_block):  # type: nodes.doctest_block\n\ntests/test_domain_py.py::test_warn_missing_reference\n  /testbed/sphinx/environment/__init__.py:540: PendingDeprecationWarning: nodes.Node.traverse() is obsoleted by Node.findall().\n    for toctreenode in doctree.traverse(addnodes.toctree):\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_domain_py.py::test_domain_py_xrefs - UnboundLocalError: loc...\nFAILED tests/test_domain_py.py::test_domain_py_objects - UnboundLocalError: l...\nFAILED tests/test_domain_py.py::test_resolve_xref_for_properties - UnboundLoc...\nFAILED tests/test_domain_py.py::test_domain_py_find_obj - UnboundLocalError: ...\n4 failed, 29 passed, 799 warnings in 4.67s\n"
+      },
+      "correct": false
+    }
+  ]
+}

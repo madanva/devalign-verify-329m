@@ -1,0 +1,204 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "study_type": "fresh-task prospective contract-grounding study",
+  "status": "frozen_before_check_or_candidate_generation",
+  "research_question": "Can a deterministic public-contract gate preserve the ability of candidate-blind checks to reject incomplete coding-agent repairs without rejecting correct repairs?",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+    "public_columns": [
+      "instance_id",
+      "repo",
+      "base_commit",
+      "problem_statement",
+      "created_at",
+      "version",
+      "difficulty"
+    ],
+    "forbidden_until_official_labeling": [
+      "developer patch",
+      "reserved test patch",
+      "benchmark hints",
+      "official test names",
+      "candidate correctness labels"
+    ]
+  },
+  "selection": {
+    "tracked_task_ids_before_v24": 94,
+    "rule": "Select three task identifiers absent from tracked DevAlign studies. Use three repositories. Require public issue text that states both the reported failure and at least one additional case or general relation that can be tested without consulting hidden evidence. Do not replace a task after checks or candidates are generated.",
+    "repository_disjoint_within_v24": true,
+    "selection_inputs": [
+      "public SWE-bench Verified columns",
+      "public issue text",
+      "public files at the pinned base revision"
+    ]
+  },
+  "contract_evidence_categories": {
+    "direct_issue": "An exact public issue passage states the same behavior for the same public entry point, input class, observable, and relation.",
+    "public_documentation": "An exact passage in public project or language documentation states the behavior.",
+    "established_public_test": "A pre-existing public test at the base revision asserts the same relation. An extension may change only a dimension named by direct issue or documentation evidence.",
+    "stable_public_api": "A public API rule logically requires the assertion without choosing an undocumented representation, ordering, path interpretation, or implementation detail."
+  },
+  "contract_grounding_rule": {
+    "unit": "atomic blocking assertion",
+    "required_fields": [
+      "public entry point",
+      "input class and context",
+      "observable",
+      "expected relation",
+      "exact evidence excerpt",
+      "source locator"
+    ],
+    "deterministic_decision": "Admit a check as contract-grounded only if every atomic blocking assertion passes every rubric item. Reject the full blocking check when any assertion is unsupported.",
+    "rubric_items": [
+      "the evidence excerpt exists verbatim in the frozen public evidence packet",
+      "the evidence concerns the same public entry point",
+      "the evidence covers the same input class and execution context",
+      "the evidence supports the same observable",
+      "the expected relation follows without an extra semantic assumption",
+      "the assertion does not require an undocumented representation, ordering, normalization, timing, or implementation detail"
+    ],
+    "minimum_evidence": "One direct-issue excerpt is sufficient when it entails the full assertion. Otherwise require two independent categories, one of which must be public documentation or an established public test.",
+    "model_scores_are_advisory_only": true,
+    "unsupported_assertions_are_nonblocking": true
+  },
+  "check_generation": {
+    "occurs_before_candidate_generation": true,
+    "attempts_per_task": 2,
+    "generator": "gpt-5.6-luna",
+    "reasoning_effort": "medium",
+    "provider": {
+      "id": "stanford",
+      "name": "Stanford AI API",
+      "base_url": "https://aiapi-prod.stanford.edu/v1",
+      "env_key": "ANARRES_GATEWAY_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false
+    },
+    "allowed_inputs": [
+      "public issue text",
+      "base revision source",
+      "base revision documentation",
+      "base revision public tests",
+      "frozen evidence packet"
+    ],
+    "required_outputs": [
+      "executable check",
+      "atomic blocking assertions",
+      "evidence identifiers for each assertion"
+    ],
+    "preserve_every_attempt": true
+  },
+  "admission": {
+    "bug_sensitivity": "The check must fail twice on the untouched buggy revision for the intended behavioral reason, while its fixture or control command passes twice.",
+    "contract_grounding": "Every blocking assertion must pass the frozen deterministic contract-grounding rule.",
+    "independent_decisions": [
+      "bug_sensitive",
+      "contract_grounded"
+    ]
+  },
+  "candidate_sampling": {
+    "retain_every_successful_production_only_patch": true,
+    "retain_duplicate_patches": true,
+    "early_stopping": false,
+    "arms": [
+      {
+        "arm_id": "luna_low",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "low",
+        "attempts_per_task": 2
+      },
+      {
+        "arm_id": "luna_medium",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "medium",
+        "attempts_per_task": 2
+      }
+    ],
+    "provider": {
+      "id": "stanford",
+      "name": "Stanford AI API",
+      "base_url": "https://aiapi-prod.stanford.edu/v1",
+      "env_key": "ANARRES_GATEWAY_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false
+    },
+    "wall_time_limit_seconds_per_attempt": 900,
+    "planned_attempt_count": 12,
+    "forbidden_inputs": [
+      "generated V24 checks",
+      "contract evidence packets",
+      "developer patch",
+      "reserved test patch",
+      "official test names",
+      "benchmark hints",
+      "candidate correctness labels"
+    ]
+  },
+  "policies": {
+    "issue_level": "Run the candidate-blind issue-reproduction check and the same stable repository regression suite.",
+    "sensitivity_only": "Run issue-level validation plus every generated check that passes the bug-sensitivity gate.",
+    "contract_grounded": "Run issue-level validation plus every generated check that passes both bug sensitivity and contract grounding.",
+    "decision": "Accept only stable passes. Reject stable behavioral failures. Defer unstable, incomplete, or infrastructure evidence."
+  },
+  "analysis": {
+    "primary_population": "Every successfully generated production-only repair across all frozen attempts.",
+    "metrics": [
+      "correct repairs accepted",
+      "incorrect repairs accepted",
+      "incorrect issue-level acceptances changed to rejection",
+      "correct issue-level acceptances changed to rejection",
+      "checks admitted by bug sensitivity",
+      "checks admitted by contract grounding",
+      "execution time"
+    ],
+    "primary_comparison": "paired issue-level versus contract-grounded decisions",
+    "diagnostic_comparison": "paired sensitivity-only versus contract-grounded decisions",
+    "intervals": "Wilson 95 percent intervals for acceptance proportions",
+    "positive_criterion": "At least one incorrect issue-level acceptance changes to rejection under contract-grounded validation, and zero correct issue-level acceptances change to rejection.",
+    "mixed_or_null_result": "Report the frozen sample and all policy outcomes without task replacement or retuning."
+  },
+  "official_labeling": {
+    "starts_after_policy_decisions_are_committed": true,
+    "gold_controls_first": true,
+    "environment_amendments": "Permit only amendments justified by a gold-control failure and made before candidate labels are opened. Preserve the failed run and amendment rationale.",
+    "correctness_rule": "Use the pinned SWE-bench evaluation procedure with the official developer patch and reserved tests."
+  },
+  "tasks": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "repository": "astropy/astropy",
+      "base_commit": "7269fa3e33e8d02485a647da91a5a2a60a06af61",
+      "problem_statement_sha256": "615252d5c44819451977588671ce903d3a21c41a8bf011738e2aee39218d56c6",
+      "difficulty": "15 min - 1 hour",
+      "public_contract": "QDP commands are case-insensitive, including lowercase and mixed-case READ error commands.",
+      "source_archive_sha256": "3dff59bf2c5f0b54521cab82d4637b2bb41ea53d492b6bf5e9f0bc3a9fa27860",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
+      "production_source_roots": ["astropy"]
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "repository": "pytest-dev/pytest",
+      "base_commit": "e6e300e729dd33956e5448d8be9a0b1540b4e53a",
+      "problem_statement_sha256": "f8453cfb1e017be81d0fd5ac8fc5b6faeff6045f71763c81e7fd51537a81ef31",
+      "difficulty": "<15 min fix",
+      "public_contract": "Enabling --runxfail must not change source locations reported for skip and skipif marks.",
+      "source_archive_sha256": "5b7f9d7d90d2b68ed2cecb3007ebe851aec8d5cfa92b4e322eeed8a0152953cb",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-7432@sha256:5ec7065f9477542610ea5137247539d8f1c9762112803b0690d5ccb2e64d2f07",
+      "production_source_roots": ["src/_pytest"]
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "repository": "sphinx-doc/sphinx",
+      "base_commit": "57ed10c68057c96491acbd3e62254ccfaf9e3861",
+      "problem_statement_sha256": "59b1b15138bca3802f81a94c49ced00a098c6dc015474f0a7c06967bc623d7b6",
+      "difficulty": "15 min - 1 hour",
+      "public_contract": "Implicit type references in parameter and return fields must use the current Python module context without spurious ambiguity warnings.",
+      "source_archive_sha256": "d9b4ff35f393d14a5e5b479a8a6849748a35c7d1bb763d9333e9c798baa8716c",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8551@sha256:7ef3c26b1f402bcae518faddbdea62e12496a29b8d49b582a752874df1a5cd57",
+      "production_source_roots": ["sphinx"]
+    }
+  ]
+}

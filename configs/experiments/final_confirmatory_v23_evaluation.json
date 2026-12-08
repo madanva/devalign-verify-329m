@@ -1,0 +1,49 @@
+{
+  "schema_version": 1,
+  "study_id": "final_confirmatory_v23",
+  "status": "frozen_before_candidate_execution",
+  "candidate_manifest_sha256": "6f9f3e87aa4433e39e020e23b7707cc29a7e39ad6e9a55ec38d2e660fc79c5b1",
+  "admission_manifest_sha256": "6b325d1bb68f6face04d0bf23468b8df412451e1e05782348126d0c576610164",
+  "candidate_patch_contents_inspected_when_frozen": false,
+  "official_evidence_accessed_when_frozen": false,
+  "decision_rule": {
+    "accept": "candidate patch applies, the task regression passes, and every check assigned to the policy passes",
+    "reject": "otherwise",
+    "baseline": "task regression plus every admitted issue-reproduction check",
+    "devalign": "the same task regression plus every admitted issue-reproduction and contrastive check"
+  },
+  "tasks": [
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787@sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241",
+      "setup_command": "python -m pip install -q pytest-xdist==1.29.0",
+      "regression_command": "python -m pytest -q testing/test_reports.py",
+      "baseline_checks": ["generated_probe.focused_check.attempt1.json"],
+      "devalign_checks": ["generated_probe.focused_check.attempt1.json"]
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "image": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6528@sha256:47e14a7e2b6d5f6d24ab4632ac11bd1493ab57030a8c6becdc3083c7574d0604",
+      "setup_command": null,
+      "regression_command": "python -m pytest -q tests/lint/test_pylinter.py",
+      "baseline_checks": ["generated_probe.focused_check.attempt1.json"],
+      "devalign_checks": ["generated_probe.focused_check.attempt1.json", "generated_probe.focused_check.attempt2.json"]
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489@sha256:da745b29eda94f68cb55a6648fb5767ea6709c242d7cc1c93caee41256ca02c6",
+      "setup_command": null,
+      "regression_command": "python bin/test sympy/combinatorics/tests/test_permutations.py",
+      "baseline_checks": [],
+      "devalign_checks": ["generated_probe.focused_check.attempt2.amended.json"]
+    }
+  ],
+  "primary_outcomes": [
+    "correct baseline accepts changed to DevAlign rejects",
+    "incorrect baseline accepts changed to DevAlign rejects",
+    "correct repairs accepted by each policy",
+    "incorrect repairs accepted by each policy"
+  ],
+  "positive_criterion": "at least one incorrect baseline acceptance changes to a DevAlign rejection and zero correct baseline acceptances change to DevAlign rejections",
+  "one_sided_rule": "report the observed sample without adding or replacing tasks"
+}

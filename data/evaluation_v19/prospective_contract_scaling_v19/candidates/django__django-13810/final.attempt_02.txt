@@ -1,0 +1,6 @@
+Implemented the minimal production fix in [django/core/handlers/base.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-attempt_02-1wl72jgj/django/core/handlers/base.py).
+
+- Prevents `MiddlewareNotUsed` from poisoning the middleware handler chain.
+- Syntax and diff checks pass.
+- Targeted tests could not run because `asgiref` is unavailable.
+- Worktree contains only the intended source change.

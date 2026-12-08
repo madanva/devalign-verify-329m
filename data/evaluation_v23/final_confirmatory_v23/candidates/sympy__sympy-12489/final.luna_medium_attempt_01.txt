@@ -1,0 +1,7 @@
+Implemented the production fix in [permutations.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_medium_attempt_01-wakso8k8/sympy/combinatorics/permutations.py).
+
+- `_af_new` is now class-bound and constructs the requested subclass.
+- `Permutation.__new__` uses subclass-bound construction paths.
+- Focused subclass smoke test and syntax/diff checks pass.
+- Existing test module could not run because this pinned codebase uses removed Python 3.11 `collections` APIs.
+- Worktree contains only the production-file modification.

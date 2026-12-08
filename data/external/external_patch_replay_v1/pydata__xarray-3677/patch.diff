@@ -1,0 +1,54 @@
+diff --git a/reproduce_bug.py b/reproduce_bug.py
+new file mode 100644
+index 00000000..b2cc9bbf
+--- /dev/null
++++ b/reproduce_bug.py
+@@ -0,0 +1,14 @@
++import xarray as xr
++
++ds = xr.Dataset({'a': 0})
++da = xr.DataArray(1, name='b')
++
++# This works fine
++expected = xr.merge([ds, da])
++print(expected)
++
++# This is expected to fail
++try:
++    ds.merge(da)
++except AttributeError as e:
++    print(f"Caught an error: {e}")
+diff --git a/xarray/core/formatting.py b/xarray/core/formatting.py
+index 520fa9b9..2ef3ec3f 100644
+--- a/xarray/core/formatting.py
++++ b/xarray/core/formatting.py
+@@ -139,7 +139,7 @@ def format_item(x, timedelta_format=None, quote_strings=True):
+         return format_timedelta(x, timedelta_format=timedelta_format)
+     elif isinstance(x, (str, bytes)):
+         return repr(x) if quote_strings else x
+-    elif isinstance(x, (float, np.float)):
++    elif isinstance(x, float):
+         return f"{x:.4}"
+     else:
+         return str(x)
+diff --git a/xarray/core/merge.py b/xarray/core/merge.py
+index 10c7804d..af91c444 100644
+--- a/xarray/core/merge.py
++++ b/xarray/core/merge.py
+@@ -795,6 +795,7 @@ def merge(
+     return merged
+ 
+ 
++# Removed the import to avoid circular import issues
+ def dataset_merge_method(
+     dataset: "Dataset",
+     other: "CoercibleMapping",
+@@ -815,6 +816,8 @@ def dataset_merge_method(
+         overwrite_vars = {overwrite_vars}
+ 
+     if not overwrite_vars:
++        if isinstance(other, DataArray):
++            other = other.to_dataset()
+         objs = [dataset, other]
+         priority_arg = None
+     elif overwrite_vars == set(other):

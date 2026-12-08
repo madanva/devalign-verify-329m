@@ -1,0 +1,25 @@
+{
+  "schema_version": "1.0",
+  "task_id": "django__django-13810",
+  "created_without_candidate": true,
+  "relations": [
+    {
+      "relation_id": "unused-sync-middleware-preserves-async-chain",
+      "kind": "reported_behavior",
+      "description": "Skipping a sync-only middleware while loading ASGI middleware leaves the final chain asynchronous.",
+      "public_symbols": ["django.core.handlers.base.BaseHandler.load_middleware", "django.core.exceptions.MiddlewareNotUsed"],
+      "evidence_sources": ["public issue reproduction"],
+      "oracle_claims": ["the final middleware chain is a coroutine function"],
+      "required": true
+    },
+    {
+      "relation_id": "unused-sync-middleware-preserves-next-handler-mode",
+      "kind": "unchanged_boundary",
+      "description": "A skipped sync-only middleware does not change the handler passed to the next asynchronous middleware.",
+      "public_symbols": ["django.core.handlers.base.BaseHandler.load_middleware"],
+      "evidence_sources": ["public issue root-cause description", "public load_middleware implementation"],
+      "oracle_claims": ["the next async middleware receives a coroutine function"],
+      "required": true
+    }
+  ]
+}

@@ -1,0 +1,7 @@
+Implemented the minimal production fix in [least_angle.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-attempt_01-08_fcd1r/sklearn/linear_model/least_angle.py:1482):
+
+- `fit(copy_X=None)` now preserves the constructor value by default.
+- An explicitly provided `fit` value updates `self.copy_X`.
+- Both preprocessing and `lars_path` use the same effective value.
+
+`git diff --check` passes. Existing tests could not run because the repository’s compiled scikit-learn build artifact is missing.

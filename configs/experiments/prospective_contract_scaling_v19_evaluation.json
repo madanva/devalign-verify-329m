@@ -1,0 +1,26 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "phase": "candidate validation before official labels",
+  "generation_manifest": "data/evaluation_v19/prospective_contract_scaling_v19/candidates/manifest.json",
+  "base_admission": "data/evaluation_v19/prospective_contract_scaling_v19/admission/base_contract_admission.final.json",
+  "baseline_rule": "Accept only when the frozen public issue check and repository regression pass twice. Reject a stable failure. Defer incomplete, unstable, or boundary-violating evidence.",
+  "devalign_rule": "Accept only when the reported behavior, direct state-owner relation, and the same repository regression pass twice. Reject a stable failure. Defer incomplete, unstable, or boundary-violating evidence.",
+  "tasks": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "baseline_relation_ids": ["lassolarsic-default-fit-respects-constructor-copy-setting"],
+      "public_regression_command": "python -m pytest -q sklearn/linear_model/tests/test_least_angle.py"
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "baseline_relation_ids": ["where-preserves-dataarray-coordinate-attributes"],
+      "public_regression_command": "python -m pytest -q xarray/tests/test_computation.py -k where"
+    },
+    {
+      "task_id": "django__django-13810",
+      "baseline_relation_ids": ["unused-sync-middleware-preserves-async-chain"],
+      "public_regression_command": "python tests/runtests.py handlers.tests handlers.test_exception handlers.tests_custom_error_handlers --verbosity 0"
+    }
+  ]
+}

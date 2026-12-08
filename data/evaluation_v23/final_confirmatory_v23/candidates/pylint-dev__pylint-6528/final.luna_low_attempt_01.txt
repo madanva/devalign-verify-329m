@@ -1,0 +1,9 @@
+Implemented the production fix in [pylinter.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_01-2xj3bnuu/pylint/lint/pylinter.py).
+
+Recursive discovery now respects:
+
+- `--ignore`
+- `--ignore-patterns`
+- `--ignore-paths`
+
+Ignored directories are pruned during traversal. Only the intended production file changed, and syntax/diff checks passed.

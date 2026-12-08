@@ -1,0 +1,37 @@
+diff --git a/sklearn/utils/_show_versions.py b/sklearn/utils/_show_versions.py
+index e5d3141bf..55453c3d9 100644
+--- a/sklearn/utils/_show_versions.py
++++ b/sklearn/utils/_show_versions.py
+@@ -39,6 +39,11 @@ def _get_deps_info():
+         version information on relevant Python libraries
+ 
+     """
++    from distutils.version import LooseVersion
++
++    def get_version(module):
++        return module.__version__
++
+     deps = [
+         "pip",
+         "setuptools",
+@@ -50,8 +55,10 @@ def _get_deps_info():
+         "matplotlib",
+     ]
+ 
+-    def get_version(module):
+-        return module.__version__
++    # Get the version of sklearn and conditionally add joblib
++    sklearn_version = LooseVersion(get_version(importlib.import_module("sklearn")))
++    if sklearn_version > LooseVersion("0.20"):
++        deps.append("joblib")
+ 
+     deps_info = {}
+ 
+@@ -66,6 +73,7 @@ def _get_deps_info():
+         except ImportError:
+             deps_info[modname] = None
+ 
++
+     return deps_info
+ 
+ 

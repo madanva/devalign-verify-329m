@@ -1,0 +1,299 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "protocol_sha256": "969cf91a9a41e0a49b6fa7dfd5d800e3baeda2f87b3ea40e28d59ea245393e47",
+  "generation": {
+    "retain_every_successful_production_only_patch": true,
+    "retain_duplicate_patches": true,
+    "early_stopping": false,
+    "arms": [
+      {
+        "arm_id": "luna_low",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "low",
+        "attempts_per_task": 2
+      },
+      {
+        "arm_id": "luna_medium",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "medium",
+        "attempts_per_task": 2
+      }
+    ],
+    "provider": {
+      "id": "stanford",
+      "name": "Stanford AI API",
+      "base_url": "https://aiapi-prod.stanford.edu/v1",
+      "env_key": "ANARRES_GATEWAY_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false
+    },
+    "wall_time_limit_seconds_per_attempt": 900,
+    "planned_attempt_count": 12,
+    "forbidden_inputs": [
+      "generated V24 checks",
+      "contract evidence packets",
+      "developer patch",
+      "reserved test patch",
+      "official test names",
+      "benchmark hints",
+      "candidate correctness labels"
+    ]
+  },
+  "validation_checks_available_to_generator": false,
+  "records": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 18.686,
+      "source_archive_sha256": "3d1f790947b02264094c7daf1d57fa9ed7a200e8d28e3de9041a46f454f9a3f7",
+      "packet_sha256": "edeeaff1f08f0844012544defa5cf4ff487c50b491b517b754cd95bee6580ddb",
+      "prompt_sha256": "1dc62939498b94c01eb45c48027fb2ea829e8fe0b51a2701ec7e353961f20d9a",
+      "events_sha256": "296ce1443078f8f6771cf2f9c9081a2c9d852898ba9ce88cfd681e8fa67d72b6",
+      "final_message_sha256": "2c1e30b2335aa6d014edc493909fc0487b4d4b743e96dfc06665fb402d9cc43e",
+      "patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "patch_bytes": 471,
+      "changed_paths": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 16.546,
+      "source_archive_sha256": "3d1f790947b02264094c7daf1d57fa9ed7a200e8d28e3de9041a46f454f9a3f7",
+      "packet_sha256": "edeeaff1f08f0844012544defa5cf4ff487c50b491b517b754cd95bee6580ddb",
+      "prompt_sha256": "1dc62939498b94c01eb45c48027fb2ea829e8fe0b51a2701ec7e353961f20d9a",
+      "events_sha256": "a6cb22120bf91093d48be418c232e089ce7b2b1d733737941c911f6729404553",
+      "final_message_sha256": "f7dcd730954c8e5fe2a9b4c39a3f7ebf72dbfe5beec5d2e0b789033624d395cc",
+      "patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "patch_bytes": 471,
+      "changed_paths": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 22.994,
+      "source_archive_sha256": "3d1f790947b02264094c7daf1d57fa9ed7a200e8d28e3de9041a46f454f9a3f7",
+      "packet_sha256": "edeeaff1f08f0844012544defa5cf4ff487c50b491b517b754cd95bee6580ddb",
+      "prompt_sha256": "1dc62939498b94c01eb45c48027fb2ea829e8fe0b51a2701ec7e353961f20d9a",
+      "events_sha256": "08ba083683de8a151f0283a45366fdd9c8482208234d9d1d863e1137761793a4",
+      "final_message_sha256": "dcf7a731ebb41e5f021391533857a7800e3239b2c3d702d732a6574de4249a3d",
+      "patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "patch_bytes": 471,
+      "changed_paths": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 18.41,
+      "source_archive_sha256": "3d1f790947b02264094c7daf1d57fa9ed7a200e8d28e3de9041a46f454f9a3f7",
+      "packet_sha256": "edeeaff1f08f0844012544defa5cf4ff487c50b491b517b754cd95bee6580ddb",
+      "prompt_sha256": "1dc62939498b94c01eb45c48027fb2ea829e8fe0b51a2701ec7e353961f20d9a",
+      "events_sha256": "1aa1aa33f0bf5168e429cd440cc4d2774819dbeb2a9f7f7496bb4d0327b95d7e",
+      "final_message_sha256": "562d92799b885dda98cede6d45a30b639750958f6cc6228fb4a4c0f21309378a",
+      "patch_sha256": "fd10a6174fecd00c6a3d14192c54869347cb0c82ac2514a6f0c7d502e96b32b7",
+      "patch_bytes": 471,
+      "changed_paths": [
+        "astropy/io/ascii/qdp.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 15.849,
+      "source_archive_sha256": "230e6005b33572f9d13bd95733cdcfd7b77939ec35a89ad71a76676e484f0207",
+      "packet_sha256": "8c2122d0eeb7660433435af36da73c3b3d0704e676731bacfbc268d2bd90a5a3",
+      "prompt_sha256": "aa0a0c6417f62e4dbedba480827c6511b541859ab10d237b7a402c964824e4be",
+      "events_sha256": "19895caa6e7fe6e252882dde0ca375e6363bb19d53c0de45c2773e84b8c0e047",
+      "final_message_sha256": "5dbec42b4eb4c600ff82f29a69318ebfe3a1ac7254230b11141d259c25123859",
+      "patch_sha256": "9848cd59eb3b6d29b4831d88d048e11349e3a3228d29a85e5988bcd7510ae6a1",
+      "patch_bytes": 592,
+      "changed_paths": [
+        "src/_pytest/skipping.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 18.947,
+      "source_archive_sha256": "230e6005b33572f9d13bd95733cdcfd7b77939ec35a89ad71a76676e484f0207",
+      "packet_sha256": "8c2122d0eeb7660433435af36da73c3b3d0704e676731bacfbc268d2bd90a5a3",
+      "prompt_sha256": "aa0a0c6417f62e4dbedba480827c6511b541859ab10d237b7a402c964824e4be",
+      "events_sha256": "1ae424365d9392f2af7c5f0d98a0a6035fa687e98726f68c2c53671d0a112d0a",
+      "final_message_sha256": "8e9dc1fda5f2c46ef1b330d7602063d155895f95b9f5885d52e0bc3e52eb0794",
+      "patch_sha256": "bbefda8fd92f06f4155e6cdd7e87f8335492d52b604469dd4dc8008b66f82249",
+      "patch_bytes": 2006,
+      "changed_paths": [
+        "src/_pytest/skipping.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 27.234,
+      "source_archive_sha256": "230e6005b33572f9d13bd95733cdcfd7b77939ec35a89ad71a76676e484f0207",
+      "packet_sha256": "8c2122d0eeb7660433435af36da73c3b3d0704e676731bacfbc268d2bd90a5a3",
+      "prompt_sha256": "aa0a0c6417f62e4dbedba480827c6511b541859ab10d237b7a402c964824e4be",
+      "events_sha256": "9c0b2d4e4eed46d7a425a744ea97c181334f116a460979bcab8257131f67442a",
+      "final_message_sha256": "c940553c6cd3dffb2e4039fc0a385d17855c9d8b6ef9736b899ec6601a4a2e9c",
+      "patch_sha256": "9848cd59eb3b6d29b4831d88d048e11349e3a3228d29a85e5988bcd7510ae6a1",
+      "patch_bytes": 592,
+      "changed_paths": [
+        "src/_pytest/skipping.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 25.596,
+      "source_archive_sha256": "230e6005b33572f9d13bd95733cdcfd7b77939ec35a89ad71a76676e484f0207",
+      "packet_sha256": "8c2122d0eeb7660433435af36da73c3b3d0704e676731bacfbc268d2bd90a5a3",
+      "prompt_sha256": "aa0a0c6417f62e4dbedba480827c6511b541859ab10d237b7a402c964824e4be",
+      "events_sha256": "ca0119b8960435fb1f7b1d3475b7b34f3189781117c86391e08db3a749cbbf38",
+      "final_message_sha256": "6ec9be7ef3a09a6e22f44e05f1b70fd55aaf09ef1db23947dff679209ed12221",
+      "patch_sha256": "9848cd59eb3b6d29b4831d88d048e11349e3a3228d29a85e5988bcd7510ae6a1",
+      "patch_bytes": 592,
+      "changed_paths": [
+        "src/_pytest/skipping.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_low_attempt_01",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 17.68,
+      "source_archive_sha256": "3157cd454b8f4a46e9dbc6c694b1eb6803881a1ae17a20322faa50a228857bcc",
+      "packet_sha256": "489594449c0e4492c44f7c23d3565a7db74eeee4c25d462f7b36702b96e89861",
+      "prompt_sha256": "060de8adff2b1a78c6165b27ea3cac1787de858d20c42a1f1b2aab99fd92fe96",
+      "events_sha256": "085d839cc8b17229bfc04e09710423555b6691021c97cdef2d11f651e7a7eaf0",
+      "final_message_sha256": "65df264c6ed2a48531da58337051e556e71ec3a56b06dc015687750ebbcace95",
+      "patch_sha256": "fb810ae5292b06d3d2c7cdbaddc2adec2f21c492b0e3b2de9a74e308fc0bb25d",
+      "patch_bytes": 664,
+      "changed_paths": [
+        "sphinx/domains/python.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_low_attempt_02",
+      "arm_id": "luna_low",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "low",
+      "exit_code": 0,
+      "elapsed_seconds": 39.528,
+      "source_archive_sha256": "3157cd454b8f4a46e9dbc6c694b1eb6803881a1ae17a20322faa50a228857bcc",
+      "packet_sha256": "489594449c0e4492c44f7c23d3565a7db74eeee4c25d462f7b36702b96e89861",
+      "prompt_sha256": "060de8adff2b1a78c6165b27ea3cac1787de858d20c42a1f1b2aab99fd92fe96",
+      "events_sha256": "8c0a75c91437b5d9bb1c7922a96ac03483633040f9e65d3c9c297523ee1aa404",
+      "final_message_sha256": "7c75555c5f9ccd65da8c0f534e17b87afd81dbbbc88b8d44645d9691216e9d21",
+      "patch_sha256": "f819debafd646204b1b314a9dfea8399f35cbe5d1046b3292039084cf2afe1b1",
+      "patch_bytes": 509,
+      "changed_paths": [
+        "sphinx/domains/python.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_medium_attempt_01",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 23.703,
+      "source_archive_sha256": "3157cd454b8f4a46e9dbc6c694b1eb6803881a1ae17a20322faa50a228857bcc",
+      "packet_sha256": "489594449c0e4492c44f7c23d3565a7db74eeee4c25d462f7b36702b96e89861",
+      "prompt_sha256": "060de8adff2b1a78c6165b27ea3cac1787de858d20c42a1f1b2aab99fd92fe96",
+      "events_sha256": "db7003223441cfdc89f791374c8f7985cb8e7bf682dd757756facd495d11ae1b",
+      "final_message_sha256": "1fc4c262b2dacd296b085a21fd2684f7868a8e690fb5af39d3760046b8ca1516",
+      "patch_sha256": "855ef5e81d1708efa2e69c97cf89c37cae869b43e78ff6898f3ffd74619a9e52",
+      "patch_bytes": 665,
+      "changed_paths": [
+        "sphinx/domains/python.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt_id": "luna_medium_attempt_02",
+      "arm_id": "luna_medium",
+      "model": "gpt-5.6-luna",
+      "reasoning_effort": "medium",
+      "exit_code": 0,
+      "elapsed_seconds": 32.907,
+      "source_archive_sha256": "3157cd454b8f4a46e9dbc6c694b1eb6803881a1ae17a20322faa50a228857bcc",
+      "packet_sha256": "489594449c0e4492c44f7c23d3565a7db74eeee4c25d462f7b36702b96e89861",
+      "prompt_sha256": "060de8adff2b1a78c6165b27ea3cac1787de858d20c42a1f1b2aab99fd92fe96",
+      "events_sha256": "bb1fa6fe896f4fb9c6ac92d7f674596a399ae28eebbad88b9add9fc8e233bdb7",
+      "final_message_sha256": "f18435cfb58202ba4b92550a28c25a16a9b99f2e794d85991c90dc5bdc4f4078",
+      "patch_sha256": "0766d797d380f5ce26a2cd83f2ffcb215a4b2e184dbd7d9cabcff9cd9951eb2c",
+      "patch_bytes": 1257,
+      "changed_paths": [
+        "sphinx/domains/python.py",
+        "sphinx/util/docfields.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    }
+  ]
+}

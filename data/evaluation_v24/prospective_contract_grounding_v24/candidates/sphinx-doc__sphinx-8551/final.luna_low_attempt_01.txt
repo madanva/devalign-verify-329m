@@ -1,0 +1,5 @@
+Implemented the production fix in [sphinx/domains/python.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_01-5kt19fyh/sphinx/domains/python.py:272).
+
+Python field-generated xrefs now carry the current module/class context, matching explicit Python roles and resolving unqualified `:type:`/`:rtype:` references correctly.
+
+`git diff --check` passes. Focused tests could not run because the environment’s Jinja2 lacks the required `environmentfilter` API.

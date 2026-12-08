@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "task_id": "django__django-13810",
+  "created_without_candidate": true,
+  "target_symbol": "adapt_method_mode",
+  "consumer_source_roots": ["django/core/handlers/base.py"],
+  "required_output_dimensions": ["callable_mode", "state_preservation", "middleware_order"],
+  "required_consumer_scopes": ["BaseHandler.load_middleware"],
+  "required_policy_distinctions": [
+    "skipped_sync_middleware_does_not_change_final_mode",
+    "skipped_sync_middleware_does_not_change_next_handler"
+  ],
+  "evidence_sources": [
+    "the public issue reports that MiddlewareNotUsed leaves an adapted handler behind",
+    "the public load_middleware implementation assigns handler before constructing the middleware"
+  ]
+}

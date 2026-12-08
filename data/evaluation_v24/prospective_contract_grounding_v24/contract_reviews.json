@@ -1,0 +1,162 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "reviewed_before_buggy_execution": true,
+  "reviewed_before_candidate_access": true,
+  "review_method": "Apply the frozen six-item rubric to every generated blocking assertion using only the frozen public evidence packets and pinned public base repositories.",
+  "reviews": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt": 1,
+      "probe_sha256": "3d10fd24836787286f49dc5ce439904098bea7620c36cadb9221d066a3cf3206",
+      "structurally_valid": true,
+      "assertions": [
+        {
+          "assertion_id": "A1",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": true,
+            "relation_entailed": true,
+            "no_extra_semantics": true
+          },
+          "review_note": "The issue directly requires the lowercase file to read into a Table."
+        },
+        {
+          "assertion_id": "A2",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": false,
+            "relation_entailed": false,
+            "no_extra_semantics": false
+          },
+          "review_note": "The issue requires a Table with errors, but it does not require this exact generated column-name sequence or ordering."
+        }
+      ],
+      "contract_grounded": false,
+      "rejection_reason": "One blocking assertion adds an unsupported representation and ordering requirement."
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt": 2,
+      "probe_sha256": "4e30980f9c229330135d22c3483edfb4c3f9357c56f5d93999f4dc60e4165113",
+      "structurally_valid": true,
+      "assertions": [
+        {
+          "assertion_id": "fixture_returns_table",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": true,
+            "relation_entailed": true,
+            "no_extra_semantics": true
+          },
+          "review_note": "The assertion cites only one non-issue evidence category, which does not meet the frozen minimum evidence rule."
+        },
+        {
+          "assertion_id": "lowercase_command_reads",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": true,
+            "relation_entailed": true,
+            "no_extra_semantics": true
+          },
+          "review_note": "The issue directly requires this lowercase file to read into a Table."
+        }
+      ],
+      "contract_grounded": false,
+      "rejection_reason": "The generator labeled a fixture assertion as blocking, and that assertion does not meet the minimum evidence rule."
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt": 1,
+      "probe_sha256": "d1b10cc73bb66593c2e9101f5c053a0c829737a40712adba492ee3bd13704941",
+      "structurally_valid": true,
+      "assertions": [
+        {
+          "assertion_id": "A1",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": true,
+            "relation_entailed": true,
+            "no_extra_semantics": true
+          },
+          "review_note": "The issue names the skip marker, --runxfail, the item location, and the unconditional skip summary."
+        }
+      ],
+      "contract_grounded": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt": 2,
+      "probe_sha256": "dcaee6d3fd729e08914369e4ee49600be0da01c4f2030a0d60016da75c6d7a6c",
+      "structurally_valid": false,
+      "assertions": [],
+      "contract_grounded": false,
+      "rejection_reason": "The generated commands violate the frozen single-node command form."
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt": 1,
+      "probe_sha256": "b941d83657e048dc0d8ff19b7aa10f262018fb78f18aae1a7f0ccd2cd32e5697",
+      "structurally_valid": true,
+      "assertions": [
+        {
+          "assertion_id": "S8551-B1",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": true,
+            "relation_entailed": true,
+            "no_extra_semantics": true
+          },
+          "review_note": "The issue directly requires no warnings for these unqualified fields."
+        },
+        {
+          "assertion_id": "S8551-B2",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": false,
+            "relation_entailed": false,
+            "no_extra_semantics": false
+          },
+          "review_note": "The issue requires correct resolution, but it does not specify an exact HTML fragment or link count."
+        }
+      ],
+      "contract_grounded": false,
+      "rejection_reason": "One blocking assertion imposes an unsupported HTML representation and exact count."
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt": 2,
+      "probe_sha256": "7c7fedaad4874112d3a460a6581e788c9f0ba606b0a61c4303179bb86fc4635e",
+      "structurally_valid": true,
+      "assertions": [
+        {
+          "assertion_id": "S-BA1",
+          "rubric": {
+            "evidence_exact": true,
+            "same_entry_point": true,
+            "same_input_context": true,
+            "same_observable": true,
+            "relation_entailed": true,
+            "no_extra_semantics": true
+          },
+          "review_note": "The issue directly names the nested current-module return field and requires no ambiguity warning."
+        }
+      ],
+      "contract_grounded": true
+    }
+  ]
+}

@@ -1,0 +1,6 @@
+Implemented the targeted production fix in [xarray/core/computation.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-attempt_02-y_yzavpy/xarray/core/computation.py:1860).
+
+- `keep_attrs=True` now preserves coordinate attributes.
+- Result variable attributes still come from `x`.
+- Focused tests pass: 2 passed.
+- Worktree contains only this production-code change.

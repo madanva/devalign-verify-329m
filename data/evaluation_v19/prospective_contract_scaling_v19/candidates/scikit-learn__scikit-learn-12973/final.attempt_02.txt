@@ -1,0 +1,7 @@
+Implemented the minimal repair in [least_angle.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-attempt_02-9gvs6l6s/sklearn/linear_model/least_angle.py):
+
+- `fit(..., copy_X=None)` now inherits `self.copy_X` when omitted.
+- Explicit `fit(copy_X=...)` overrides remain supported.
+- Updated the parameter documentation.
+
+Syntax and diff checks pass. Focused tests could not run because the repository’s compiled scikit-learn build is missing.

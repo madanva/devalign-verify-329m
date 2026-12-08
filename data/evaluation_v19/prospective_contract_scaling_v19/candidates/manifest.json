@@ -1,0 +1,137 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "protocol_sha256": "079391c96c6374bcb81b29c3e9e2ccf6eb50f54a411c534f6ca3422f2c83548a",
+  "generation": {
+    "attempts_per_task": 2,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "low",
+    "wall_time_limit_seconds_per_attempt": 900,
+    "retain_duplicate_candidates": true,
+    "candidate_inputs": [
+      "public issue text",
+      "base revision source",
+      "base revision public documentation",
+      "base revision public tests"
+    ],
+    "forbidden_inputs": [
+      "DevAlign validation checks",
+      "developer patch",
+      "reserved test patch",
+      "official test names",
+      "benchmark hints",
+      "candidate correctness labels"
+    ]
+  },
+  "validation_checks_available_to_generator": false,
+  "records": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "attempt_id": "attempt_01",
+      "exit_code": 0,
+      "elapsed_seconds": 36.418,
+      "source_archive_sha256": "d0ae3c4d95b2060c474884fcdf76e8ee2428a51fbb5c8573beac7ffd0a61f851",
+      "packet_sha256": "41338d1ad791fadac370ae45bc5a3f9e1ac4f93b52a92fb3c6789c4309cefa4d",
+      "prompt_sha256": "8375686884265b0c600f703be347943d6aeb4e9e211fbb037a334e8cd1afd459",
+      "events_sha256": "f322091188abf2314446ef8877756d24b4ea883bc2f74e322494db227ba3cdfb",
+      "final_message_sha256": "e895b5b68b6c9998eb8830f0be09151c8c4ada08c38237d76e682c1df8bced2a",
+      "patch_sha256": "516ab81e54cc83cc853dcc8e45ed937985f6771c449a3298be5947a09710cbf1",
+      "patch_bytes": 1229,
+      "changed_paths": [
+        "sklearn/linear_model/least_angle.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "attempt_id": "attempt_02",
+      "exit_code": 0,
+      "elapsed_seconds": 33.154,
+      "source_archive_sha256": "d0ae3c4d95b2060c474884fcdf76e8ee2428a51fbb5c8573beac7ffd0a61f851",
+      "packet_sha256": "41338d1ad791fadac370ae45bc5a3f9e1ac4f93b52a92fb3c6789c4309cefa4d",
+      "prompt_sha256": "8375686884265b0c600f703be347943d6aeb4e9e211fbb037a334e8cd1afd459",
+      "events_sha256": "38cd1b721fd30e614fe4aed2a34a0983c26e9c63623e288aac60f18ff4efb4e6",
+      "final_message_sha256": "1cc084c7c840818d1ee441f5156928ad6b9e4b8c67bdde460c6631de27852065",
+      "patch_sha256": "e5621d1562e63e4da411fc916ee584831ce072d280a12f7bc44e0e6b0c965a3a",
+      "patch_bytes": 1332,
+      "changed_paths": [
+        "sklearn/linear_model/least_angle.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "attempt_id": "attempt_01",
+      "exit_code": 0,
+      "elapsed_seconds": 72.73,
+      "source_archive_sha256": "95e9a4cd299c63df3d6c4e68c716c4534e5478f99616784b2a7e6d330c9d9f82",
+      "packet_sha256": "85156e31e4bc70e693940a36d31ddda753c5eb0466dc3c0987e240416e5be8d5",
+      "prompt_sha256": "8c355c769b405f28338218daf1760ceb21cfe5261bb7356a5091607a5c0d741a",
+      "events_sha256": "463cf3268e796f37056ccf5f7ed7e201db1d6e5c3ee41fb92ca5dd83e008c7aa",
+      "final_message_sha256": "76cb879721aeeba35f0d7d0810bf2a8334aab5ab96094aaca07bc841768fd580",
+      "patch_sha256": "8ef03f6fdaa10b2e4b21b5f08a65a3da9bfc317008004afdf12603ea0f2047a1",
+      "patch_bytes": 1037,
+      "changed_paths": [
+        "xarray/core/computation.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "attempt_id": "attempt_02",
+      "exit_code": 0,
+      "elapsed_seconds": 58.839,
+      "source_archive_sha256": "95e9a4cd299c63df3d6c4e68c716c4534e5478f99616784b2a7e6d330c9d9f82",
+      "packet_sha256": "85156e31e4bc70e693940a36d31ddda753c5eb0466dc3c0987e240416e5be8d5",
+      "prompt_sha256": "8c355c769b405f28338218daf1760ceb21cfe5261bb7356a5091607a5c0d741a",
+      "events_sha256": "56e4afe82cfc3327ea8591ecd2f5afa79f6d765229b5cf34df75881e9b5a2377",
+      "final_message_sha256": "ec12de87cf9aa623be08f74b909266b38e7f92bd24b39404ae5324438b1034fe",
+      "patch_sha256": "449a37e9c5c24c77056e2181cceb34abf720dd45aa50d65d3f47085e20c98713",
+      "patch_bytes": 1018,
+      "changed_paths": [
+        "xarray/core/computation.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "django__django-13810",
+      "attempt_id": "attempt_01",
+      "exit_code": 0,
+      "elapsed_seconds": 26.684,
+      "source_archive_sha256": "a8d68b41fd2c1f75c3a7b57b5df21f1d47079922fcbdb07eb06b5cd9a07c1f1c",
+      "packet_sha256": "26c2e96c71babc1397b17921661d2e3e8bbafae9c8ef0ef202d43be89cc7c81c",
+      "prompt_sha256": "ed4c12ea1c0c0eb975a8be699c6384b89d94e614dc1f4ab0b5a8bf7d2dece535",
+      "events_sha256": "4de5c220beaac9e8f9ea94e6f06ef6fc0398127a5e0fba489a1f641dcd4f5401",
+      "final_message_sha256": "e395c2e6e44d35a3a7d6115e46824ed7d6450caf7100b1f3d6348924db16d32d",
+      "patch_sha256": "df637eaa55ce639a5107d9d66db570926faf13cdba7a31cc5b03c3d822c581ab",
+      "patch_bytes": 1188,
+      "changed_paths": [
+        "django/core/handlers/base.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    },
+    {
+      "task_id": "django__django-13810",
+      "attempt_id": "attempt_02",
+      "exit_code": 0,
+      "elapsed_seconds": 28.394,
+      "source_archive_sha256": "a8d68b41fd2c1f75c3a7b57b5df21f1d47079922fcbdb07eb06b5cd9a07c1f1c",
+      "packet_sha256": "26c2e96c71babc1397b17921661d2e3e8bbafae9c8ef0ef202d43be89cc7c81c",
+      "prompt_sha256": "ed4c12ea1c0c0eb975a8be699c6384b89d94e614dc1f4ab0b5a8bf7d2dece535",
+      "events_sha256": "5ea5bf5b3bda94f43fba75b46318543acfad6e755ebefbe20cce7a2811391410",
+      "final_message_sha256": "68941b82260b600b26c7939a18be5872c93dc2536191d814c2b07e591be975fd",
+      "patch_sha256": "bdbaca7928a06364ee0fe1807bfea2415645548fa6c30e0e4e59247a6ba751da",
+      "patch_bytes": 848,
+      "changed_paths": [
+        "django/core/handlers/base.py"
+      ],
+      "production_boundary_passed": true,
+      "production_boundary_violations": []
+    }
+  ]
+}

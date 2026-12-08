@@ -1,0 +1,5 @@
+Implemented the production fix in [pylinter.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_02-438pwi7b/pylint/lint/pylinter.py).
+
+Recursive discovery now respects `--ignore`, `--ignore-patterns`, and `--ignore-paths` when traversing directories.
+
+Validation: syntax and whitespace checks pass. Focused tests could not run because `pytest` is unavailable.

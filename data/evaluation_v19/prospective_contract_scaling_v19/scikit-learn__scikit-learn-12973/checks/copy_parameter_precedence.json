@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "test_path": "sklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py",
+  "test_source": "import numpy as np\nfrom unittest.mock import patch\n\nfrom sklearn.linear_model import LassoLarsIC\nfrom sklearn.linear_model import least_angle\nfrom sklearn.linear_model.base import LinearModel\n\n\ndef _observe_copy_arguments(estimator, fit_copy=None):\n    observed = {'preprocess': [], 'path': []}\n    original_preprocess = LinearModel._preprocess_data\n    original_path = least_angle.lars_path\n\n    def record_preprocess(*args, **kwargs):\n        observed['preprocess'].append(args[4])\n        return original_preprocess(*args, **kwargs)\n\n    def record_path(*args, **kwargs):\n        observed['path'].append(kwargs['copy_X'])\n        return original_path(*args, **kwargs)\n\n    rng = np.random.RandomState(0)\n    X = rng.randn(20, 4)\n    y = rng.randn(20)\n    with patch.object(LinearModel, '_preprocess_data', side_effect=record_preprocess), patch.object(least_angle, 'lars_path', side_effect=record_path):\n        if fit_copy is None:\n            estimator.fit(X, y)\n        else:\n            estimator.fit(X, y, copy_X=fit_copy)\n    return observed\n\n\ndef test_default_fit_respects_constructor_copy_setting():\n    observed = _observe_copy_arguments(LassoLarsIC(copy_X=False))\n    assert observed == {'preprocess': [False], 'path': [False]}\n\n\ndef test_explicit_fit_copy_override_is_consistent():\n    observed = _observe_copy_arguments(LassoLarsIC(copy_X=True), fit_copy=False)\n    assert observed == {'preprocess': [False], 'path': [False]}\n",
+  "asserted_output_dimensions": ["parameter_precedence", "copy_semantics"],
+  "covered_consumer_scopes": [],
+  "consumer_entrypoints": {},
+  "distinguished_policy_distinctions": [
+    "constructor_copy_setting_reaches_all_copy_boundaries",
+    "explicit_fit_override_reaches_all_copy_boundaries"
+  ],
+  "relations": {
+    "lassolarsic-default-fit-respects-constructor-copy-setting": "python -m pytest -q sklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py::test_default_fit_respects_constructor_copy_setting",
+    "lassolarsic-explicit-fit-copy-override-is-consistent": "python -m pytest -q sklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py::test_explicit_fit_copy_override_is_consistent"
+  },
+  "expected_base_failure_tokens": {
+    "lassolarsic-default-fit-respects-constructor-copy-setting": ["test_default_fit_respects_constructor_copy_setting", "AssertionError"],
+    "lassolarsic-explicit-fit-copy-override-is-consistent": ["test_explicit_fit_copy_override_is_consistent", "AssertionError"]
+  }
+}

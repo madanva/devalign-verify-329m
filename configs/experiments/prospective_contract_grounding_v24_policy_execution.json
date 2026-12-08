@@ -1,0 +1,18 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "status": "frozen_before_candidate_policy_execution",
+  "evaluation_config": "configs/experiments/prospective_contract_grounding_v24_evaluation.json",
+  "evaluation_config_sha256": "b745fd4bf045241340e64baa7972950f239c48985548785fee20c84cf1ebccfa",
+  "candidate_manifest_sha256": "4df0c4959789b80dcfc88c7af28096f66756e6d64cdcf9c3bfdc23ee777afc0e",
+  "admission_manifest_sha256": "62b91ddff494eb53a589b664a3d871e86c5fff49858478a91f7301d71f54ec01",
+  "public_environment_preflight_sha256": "0a9c507aa114d0fd4a0b89919da083a471824937f2d1d856ee70fa10405263ae",
+  "repetitions": 2,
+  "candidate_accessed_for_retuning": false,
+  "official_evidence_accessed": false,
+  "decision_rule": {
+    "accept": "The patch applies and every required regression and behavioral execution passes twice.",
+    "reject": "The patch applies and at least one required regression or behavioral execution fails twice while its fixture passes twice.",
+    "defer": "Patch application, fixture, or repeated execution evidence is incomplete or unstable."
+  }
+}

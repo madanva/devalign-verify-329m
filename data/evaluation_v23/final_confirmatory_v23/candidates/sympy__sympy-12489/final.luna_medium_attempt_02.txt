@@ -1,0 +1,7 @@
+Implemented the production fix in `sympy/combinatorics/permutations.py`:
+
+- Made `_af_new` a class method.
+- Used `cls` for all constructor paths.
+- Preserved subclass types during size adjustment.
+
+Verification: 9 existing permutation tests passed; worktree contains only the intended file change.

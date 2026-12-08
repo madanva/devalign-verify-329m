@@ -1,0 +1,105 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "frozen_before_check_generation": true,
+  "evidence": [
+    {
+      "evidence_id": "A-I1",
+      "task_id": "astropy__astropy-14365",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "QDP itself is not case sensitive"
+    },
+    {
+      "evidence_id": "A-I2",
+      "task_id": "astropy__astropy-14365",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "the expectation that all commands be all-caps should be removed"
+    },
+    {
+      "evidence_id": "A-I3",
+      "task_id": "astropy__astropy-14365",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "The following qdp file should read into a `Table` with errors, rather than crashing."
+    },
+    {
+      "evidence_id": "A-T1",
+      "task_id": "astropy__astropy-14365",
+      "category": "established_public_test",
+      "source_locator": "astropy/io/ascii/tests/test_qdp.py",
+      "exact_excerpt": "READ TERR 1\n    READ SERR 2"
+    },
+    {
+      "evidence_id": "P-I1",
+      "task_id": "pytest-dev__pytest-7432",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "When `@pytest.mark.skip`/`skipif` marks are used to skip a test"
+    },
+    {
+      "evidence_id": "P-I2",
+      "task_id": "pytest-dev__pytest-7432",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "the expected skip location reported should point to the item itself"
+    },
+    {
+      "evidence_id": "P-I3",
+      "task_id": "pytest-dev__pytest-7432",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "The `--runxfail` is only about xfail and should not affect this at all."
+    },
+    {
+      "evidence_id": "P-T1",
+      "task_id": "pytest-dev__pytest-7432",
+      "category": "established_public_test",
+      "source_locator": "testing/test_skipping.py",
+      "exact_excerpt": "def test_skipif_reporting(self, testdir, params):"
+    },
+    {
+      "evidence_id": "P-S1",
+      "task_id": "pytest-dev__pytest-7432",
+      "category": "stable_public_api",
+      "source_locator": "src/_pytest/skipping.py",
+      "exact_excerpt": "# skipped by mark.skipif; change the location of the failure"
+    },
+    {
+      "evidence_id": "S-I1",
+      "task_id": "sphinx-doc__sphinx-8551",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "The implicit xrefs created by the info fields ``:type:`` and ``:rtype:`` seems to do lookup differently than explicit xref roles."
+    },
+    {
+      "evidence_id": "S-I2",
+      "task_id": "sphinx-doc__sphinx-8551",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "For unqualified names it seems like they search for the name in every (sub)module instead of in the current module and then parent modules."
+    },
+    {
+      "evidence_id": "S-I3",
+      "task_id": "sphinx-doc__sphinx-8551",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "The ``:param:`` annotated with ``BUG`` as well as the corresponding ``rtype`` gets resolved to ``mod.A``."
+    },
+    {
+      "evidence_id": "S-I4",
+      "task_id": "sphinx-doc__sphinx-8551",
+      "category": "direct_issue",
+      "source_locator": "SWE-bench Verified problem_statement",
+      "exact_excerpt": "No warnings, and the two mentioned types should resolve to ``mod.submod.A``."
+    },
+    {
+      "evidence_id": "S-T1",
+      "task_id": "sphinx-doc__sphinx-8551",
+      "category": "established_public_test",
+      "source_locator": "tests/roots/test-domain-py/module.rst",
+      "exact_excerpt": ":param x: param x"
+    }
+  ]
+}

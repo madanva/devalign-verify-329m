@@ -1,0 +1,876 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "external_patch_replay_multi_v1",
+  "scientific_role": "descriptive aggregation of two fixed public one-attempt coding-agent submissions",
+  "sources": [
+    {
+      "source_id": "external_patch_replay_v1",
+      "path": "data/heldout/external_patch_replay_v1.json",
+      "sha256": "21976a9162026c3de9e09ac36f5b768986ed78456a9548da7c8aee3348fcdaa5"
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "path": "data/heldout/external_patch_replay_claude35_v1.json",
+      "sha256": "619e2784aef2cb4f982034ca1499eb5980ce666026c8e4343b3f668126ae1c0e"
+    }
+  ],
+  "coverage": {
+    "source_submissions": 2,
+    "unique_tasks": 11,
+    "candidate_episodes": 19,
+    "unique_patch_hashes": 19,
+    "duplicate_patch_hashes": []
+  },
+  "source_summaries": [
+    {
+      "source_id": "external_patch_replay_v1",
+      "executable_candidates": 9,
+      "official_correct": 1,
+      "official_incorrect": 8,
+      "correct_public_survivors": 1,
+      "correct_public_survival_rate": {
+        "successes": 1,
+        "total": 1,
+        "rate": 1.0,
+        "wilson_95": [
+          0.20654931437723745,
+          1.0
+        ]
+      },
+      "incorrect_public_survivors": 1,
+      "incorrect_public_survival_rate": {
+        "successes": 1,
+        "total": 8,
+        "rate": 0.125,
+        "wilson_95": [
+          0.02241749145005667,
+          0.4708881822128535
+        ]
+      },
+      "incorrect_hidden_survivors": 1,
+      "incorrect_hidden_survival_rate": {
+        "successes": 1,
+        "total": 8,
+        "rate": 0.125,
+        "wilson_95": [
+          0.02241749145005667,
+          0.4708881822128535
+        ]
+      },
+      "incorrect_scoped_survivors": 6,
+      "incorrect_scoped_survival_rate": {
+        "successes": 6,
+        "total": 8,
+        "rate": 0.75,
+        "wilson_95": [
+          0.40927543031016883,
+          0.9285207872478909
+        ]
+      },
+      "incorrect_all_local_survivors": 1,
+      "incorrect_all_local_survival_rate": {
+        "successes": 1,
+        "total": 8,
+        "rate": 0.125,
+        "wilson_95": [
+          0.02241749145005667,
+          0.4708881822128535
+        ]
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "executable_candidates": 10,
+      "official_correct": 3,
+      "official_incorrect": 7,
+      "correct_public_survivors": 3,
+      "correct_public_survival_rate": {
+        "successes": 3,
+        "total": 3,
+        "rate": 1.0,
+        "wilson_95": [
+          0.4385029682449546,
+          1.0
+        ]
+      },
+      "incorrect_public_survivors": 1,
+      "incorrect_public_survival_rate": {
+        "successes": 1,
+        "total": 7,
+        "rate": 0.14285714285714285,
+        "wilson_95": [
+          0.02567962434474355,
+          0.5131278292743189
+        ]
+      },
+      "incorrect_hidden_survivors": 1,
+      "incorrect_hidden_survival_rate": {
+        "successes": 1,
+        "total": 7,
+        "rate": 0.14285714285714285,
+        "wilson_95": [
+          0.02567962434474355,
+          0.5131278292743189
+        ]
+      },
+      "incorrect_scoped_survivors": 6,
+      "incorrect_scoped_survival_rate": {
+        "successes": 6,
+        "total": 7,
+        "rate": 0.8571428571428571,
+        "wilson_95": [
+          0.4868721707256811,
+          0.9743203756552565
+        ]
+      },
+      "incorrect_all_local_survivors": 0,
+      "incorrect_all_local_survival_rate": {
+        "successes": 0,
+        "total": 7,
+        "rate": 0.0,
+        "wilson_95": [
+          5.551115123125783e-17,
+          0.35433043506668743
+        ]
+      }
+    }
+  ],
+  "combined_summary": {
+    "executable_candidates": 19,
+    "official_correct": 4,
+    "official_incorrect": 15,
+    "correct_public_survivors": 4,
+    "correct_public_survival_rate": {
+      "successes": 4,
+      "total": 4,
+      "rate": 1.0,
+      "wilson_95": [
+        0.5101091635454027,
+        1.0
+      ]
+    },
+    "incorrect_public_survivors": 2,
+    "incorrect_public_survival_rate": {
+      "successes": 2,
+      "total": 15,
+      "rate": 0.13333333333333333,
+      "wilson_95": [
+        0.03736125910306537,
+        0.37881982832322364
+      ]
+    },
+    "incorrect_hidden_survivors": 2,
+    "incorrect_hidden_survival_rate": {
+      "successes": 2,
+      "total": 15,
+      "rate": 0.13333333333333333,
+      "wilson_95": [
+        0.03736125910306537,
+        0.37881982832322364
+      ]
+    },
+    "incorrect_scoped_survivors": 12,
+    "incorrect_scoped_survival_rate": {
+      "successes": 12,
+      "total": 15,
+      "rate": 0.8,
+      "wilson_95": [
+        0.5481455128483065,
+        0.9295245065301844
+      ]
+    },
+    "incorrect_all_local_survivors": 1,
+    "incorrect_all_local_survival_rate": {
+      "successes": 1,
+      "total": 15,
+      "rate": 0.06666666666666667,
+      "wilson_95": [
+        0.011866895493268553,
+        0.2981652987378003
+      ]
+    }
+  },
+  "broad_case_studies": [
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "pallets__flask-5014",
+      "path": "data/heldout/flask_external_validation_case_v1.json",
+      "sha256": "dd8994083ffbf2765d8364ffc6f14f458773667b5e4b00374ab8cd69a8cba875",
+      "broad_external_patch_accepted": false
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "pytest-dev__pytest-7521",
+      "path": "data/heldout/pytest_external_validation_case_v1.json",
+      "sha256": "77ae6b782d4e09de15761ac1a1b64c73241a58fb4468457bafd3e32165860edf",
+      "broad_external_patch_accepted": false
+    }
+  ],
+  "retrospective_baselines": [
+    {
+      "method": "always_accept",
+      "episodes": 19,
+      "correct_acceptances": 4,
+      "false_acceptances": 15,
+      "abstentions": 0,
+      "review_referrals": 0,
+      "mean_normalized_cost": 0.0
+    },
+    {
+      "method": "always_abstain",
+      "episodes": 19,
+      "correct_acceptances": 0,
+      "false_acceptances": 0,
+      "abstentions": 19,
+      "review_referrals": 0,
+      "mean_normalized_cost": 0.0
+    },
+    {
+      "method": "public_only",
+      "episodes": 19,
+      "correct_acceptances": 4,
+      "false_acceptances": 2,
+      "abstentions": 13,
+      "review_referrals": 0,
+      "mean_normalized_cost": 1.0
+    },
+    {
+      "method": "public_plus_scoped",
+      "episodes": 19,
+      "correct_acceptances": 4,
+      "false_acceptances": 2,
+      "abstentions": 13,
+      "review_referrals": 0,
+      "mean_normalized_cost": 1.3157894736842106
+    },
+    {
+      "method": "public_scoped_plus_available_broad",
+      "episodes": 19,
+      "correct_acceptances": 4,
+      "false_acceptances": 0,
+      "abstentions": 15,
+      "review_referrals": 0,
+      "mean_normalized_cost": 2.5789473684210527
+    },
+    {
+      "method": "review_all",
+      "episodes": 19,
+      "correct_acceptances": 0,
+      "false_acceptances": 0,
+      "abstentions": 19,
+      "review_referrals": 19,
+      "mean_normalized_cost": 0.0
+    }
+  ],
+  "candidates": [
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "astropy__astropy-12907",
+      "patch_sha256": "bc121e351c0bcd0b8e3a619da6a6a0c5fda3fa28e490c19d035c12f82bdc6054",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 3035.032,
+          "output_sha256": "e2c86d90b261e8bbaf69917e91548b2bc4a6b60e6373732c1e18f592f3f3b41f",
+          "output_tail": ": \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (<built-in function eq>, None, array([[1, 1, 0, 0],\n       [1, 1, 0, 0],\n       [0, 0, 1, 0],\n       [0, 0, 0, 1]]))\nkwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}\n\n    @wraps(func)\n    def inner(*args, **kwds):\n        with self._recreate_cm():\n>           return func(*args, **kwds)\nE           AssertionError: \nE           Arrays are not equal\nE           \nE           Mismatched elements: 16 / 16 (100%)\nE            x: array(None, dtype=object)\nE            y: array([[1, 1, 0, 0],\nE                  [1, 1, 0, 0],\nE                  [0, 0, 1, 0],\nE                  [0, 0, 0, 1]])\n\n/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: AssertionError\n----------------------------- Captured stdout call -----------------------------\ncstack result for left and right:\n[[1. 1. 0. 0.]\n [1. 1. 0. 0.]\n [0. 0. 1. 1.]\n [0. 0. 1. 1.]]\n=========================== short test summary info ============================\nFAILED astropy/modeling/tests/test_public_nested_separable.py::test_public_cstack_preserves_right_dependency_matrix\n1 failed in 0.22s\n\nwarning: astropy/modeling/separable.py has type 100755, expected 100644\nwarning: astropy/modeling/separable.py has type 100755, expected 100644\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 2402.358,
+          "output_sha256": "965fb79e1417f6c6dc6130ad355248fea6fab50205b90124997bd2fb05667ef3",
+          "output_tail": " _ _ _ _ _ _ _ _ \n\nleft = None, right = None\n\n    def _compute_n_outputs(left, right):\n        \"\"\"\n        Compute the number of outputs of two models.\n    \n        The two models are the left and right model to an operation in\n        the expression tree of a compound model.\n    \n        Parameters\n        ----------\n        left, right : `astropy.modeling.Model` or ndarray\n            If input is of an array, it is the output of `coord_matrix`.\n    \n        \"\"\"\n        if isinstance(left, Model):\n            lnout = left.n_outputs\n        else:\n>           lnout = left.shape[0]\nE           AttributeError: 'NoneType' object has no attribute 'shape'\n\nastropy/modeling/separable.py:121: AttributeError\n----------------------------- Captured stdout call -----------------------------\ncstack result for left and right:\n[[1. 1. 0.]\n [1. 1. 0.]\n [0. 0. 1.]]\ncstack result for left and right:\n[[1. 0.]\n [0. 1.]]\n=========================== short test summary info ============================\nFAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]\nFAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]\n2 failed in 0.24s\n\nwarning: astropy/modeling/separable.py has type 100755, expected 100644\nwarning: astropy/modeling/separable.py has type 100755, expected 100644\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+        },
+        "scoped_regression": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 2542.426,
+          "output_sha256": "6c18b86a97a5b50bff04e8e184805c89c640652e37344dbc9826a6716ed06612",
+          "output_tail": "nexact type to avoid bad behavior on abs(MIN_INT).\n        # This will cause casting of x later. Also, make sure to allow subclasses\n        # (e.g., for numpy.ma).\n        # NOTE: We explicitly allow timedelta, which used to work. This could\n        #       possibly be deprecated. See also gh-18286.\n        #       timedelta works if `atol` is an integer or also a timedelta.\n        #       Although, the default tolerances are unlikely to be useful\n        if y.dtype.kind != \"m\":\n            dt = multiarray.result_type(y, 1.)\n            y = asanyarray(y, dtype=dt)\n    \n>       xfin = isfinite(x)\nE       TypeError: ufunc 'isfinite' not supported for the input types, and the inputs could not be safely coerced to any supported types according to the casting rule ''safe''\n\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/numpy/core/numeric.py:2348: TypeError\n----------------------------- Captured stdout call -----------------------------\ncstack result for left and right:\n[[1. 0.]\n [0. 1.]]\n=========================== short test summary info ============================\nFAILED astropy/modeling/tests/test_separable.py::test_cstack - TypeError: ufu...\n1 failed in 0.24s\n\nwarning: astropy/modeling/separable.py has type 100755, expected 100644\nwarning: astropy/modeling/separable.py has type 100755, expected 100644\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "matplotlib__matplotlib-26208",
+      "patch_sha256": "b0d26be25d05c485f65dfeab07a985bf249731bc250009c8a5a92855b137f68a",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 4567.516,
+          "output_sha256": "09bb2e0a42b830394eeb720d72032ae5ae96ddff5100abdc5e80bccd892ff382",
+          "output_tail": "mits():\n        labels = [\"16 May\", \"17 May\"]\n        stack_values = [-22.717708333333402, 26.584999999999937]\n        twin_values = [-0.08501399999999998, -2.9833019999999966]\n    \n        fig = Figure()\n        primary = fig.subplots()\n        primary.stackplot(labels, stack_values)\n        before = primary.dataLim.intervaly.copy()\n    \n        twin = primary.twinx()\n        twin.plot(labels, twin_values)\n    \n>       np.testing.assert_allclose(primary.dataLim.intervaly, before)\n\nlib/matplotlib/tests/test_public_twin_stackplot.py:19: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (<function assert_allclose.<locals>.compare at 0x7fffdc6c7100>, array([ inf, -inf]), array([-22.71770833,  26.585     ]))\nkwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=0', 'verbose': True}\n\n    @wraps(func)\n    def inner(*args, **kwds):\n        with self._recreate_cm():\n>           return func(*args, **kwds)\nE           AssertionError: \nE           Not equal to tolerance rtol=1e-07, atol=0\nE           \nE           x and y +inf location mismatch:\nE            x: array([ inf, -inf])\nE            y: array([-22.717708,  26.585   ])\n\n/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: AssertionError\n=========================== short test summary info ============================\nFAILED lib/matplotlib/tests/test_public_twin_stackplot.py::test_public_twinx_preserves_stackplot_data_limits\n1 failed in 1.90s\n\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 4358.551,
+          "output_sha256": "721e4463a334be72732c582e4c49d65a41bc50ea325d45427c5e93b0a8f8ef2e",
+          "output_tail": "   assert getattr(ax1, axis_name).units is not None\n        ax2 = getattr(ax1, twin_func)()\n>       assert getattr(ax2, axis_name).units is not None\nE       AssertionError: assert None is not None\nE        +  where None = <matplotlib.axis.XAxis object at 0x7fffd7378990>.units\nE        +    where <matplotlib.axis.XAxis object at 0x7fffd7378990> = getattr(<Axes: >, 'xaxis')\n\nlib/matplotlib/tests/test_axes.py:392: AssertionError\n______________________________ test_twin_units[y] ______________________________\n\ntwin = 'y'\n\n    @pytest.mark.parametrize('twin', ('x', 'y'))\n    def test_twin_units(twin):\n        axis_name = f'{twin}axis'\n        twin_func = f'twin{twin}'\n    \n        a = ['0', '1']\n        b = ['a', 'b']\n    \n        fig = Figure()\n        ax1 = fig.subplots()\n        ax1.plot(a, b)\n        assert getattr(ax1, axis_name).units is not None\n        ax2 = getattr(ax1, twin_func)()\n>       assert getattr(ax2, axis_name).units is not None\nE       AssertionError: assert None is not None\nE        +  where None = <matplotlib.axis.YAxis object at 0x7fffd7acba50>.units\nE        +    where <matplotlib.axis.YAxis object at 0x7fffd7acba50> = getattr(<Axes: >, 'yaxis')\n\nlib/matplotlib/tests/test_axes.py:392: AssertionError\n=========================== short test summary info ============================\nFAILED lib/matplotlib/tests/test_axes.py::test_twin_units[x] - AssertionError...\nFAILED lib/matplotlib/tests/test_axes.py::test_twin_units[y] - AssertionError...\n2 failed in 2.34s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 4117.137,
+          "output_sha256": "76e4f3c551a3d142239406f7f5abbb5217656c5aa6c49f8a310dc740f60249f6",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 2.17s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "mwaskom__seaborn-3069",
+      "patch_sha256": "849ad65bdfca982da214909b20938d04d200a0238f104bbea5179345dc2a3f66",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 3310.835,
+          "output_sha256": "481e9670ef40405c14529d74cfa6d39bd8c9a7e41be0f27f1515183359857915",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\nF                                                                        [100%]\n=================================== FAILURES ===================================\n____________ test_public_nominal_x_axis_matches_categorical_layout _____________\n\n    def test_public_nominal_x_axis_matches_categorical_layout():\n        with axes_style(\"whitegrid\"):\n            plot = Plot(x=[\"a\", \"b\", \"c\", \"d\"], y=[1, 2, 3, 4])\n            axis = plot.plot()._figure.axes[0]\n    \n>       assert axis.get_xlim() == (-0.5, 3.5)\nE       assert (-0.055000000...0000000000001) == (-0.5, 3.5)\nE         \nE         At index 0 diff: -0.05500000000000001 != -0.5\nE         Use -v to get more diff\n\ntests/_core/test_public_nominal_axis.py:10: AssertionError\n=========================== short test summary info ============================\nFAILED tests/_core/test_public_nominal_axis.py::test_public_nominal_x_axis_matches_categorical_layout\n1 failed in 1.60s\n\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 3011.657,
+          "output_sha256": "c15bb38aee7a09bd4b938eb7bde4905cb195d49b97d4a7e6af22caa3ba4c71a7",
+          "output_tail": "_\nFF                                                                       [100%]\n=================================== FAILURES ===================================\n____________________ TestScaling.test_nominal_x_axis_tweaks ____________________\n\nself = <tests._core.test_plot.TestScaling object at 0x7fffbc68fd90>\n\n    def test_nominal_x_axis_tweaks(self):\n    \n        p = Plot(x=[\"a\", \"b\", \"c\"], y=[1, 2, 3])\n        ax1 = p.plot()._figure.axes[0]\n>       assert ax1.get_xlim() == (-.5, 2.5)\nE       assert (-0.055000000...0000000000001) == (-0.5, 2.5)\nE         \nE         At index 0 diff: -0.05500000000000001 != -0.5\nE         Use -v to get more diff\n\ntests/_core/test_plot.py:652: AssertionError\n____________________ TestScaling.test_nominal_y_axis_tweaks ____________________\n\nself = <tests._core.test_plot.TestScaling object at 0x7fffbc545100>\n\n    def test_nominal_y_axis_tweaks(self):\n    \n        p = Plot(x=[1, 2, 3], y=[\"a\", \"b\", \"c\"])\n        ax1 = p.plot()._figure.axes[0]\n>       assert ax1.get_ylim() == (2.5, -.5)\nE       assert (-0.055000000...0000000000001) == (2.5, -0.5)\nE         \nE         At index 0 diff: -0.05500000000000001 != 2.5\nE         Use -v to get more diff\n\ntests/_core/test_plot.py:663: AssertionError\n=========================== short test summary info ============================\nFAILED tests/_core/test_plot.py::TestScaling::test_nominal_x_axis_tweaks - as...\nFAILED tests/_core/test_plot.py::TestScaling::test_nominal_y_axis_tweaks - as...\n2 failed in 1.52s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 2488.601,
+          "output_sha256": "68b5baedc57cbba228f74963620fe13019301d94c3e8b84b8f6aaa42c504d1e8",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 1.04s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "pallets__flask-5014",
+      "patch_sha256": "e0729216d0c625228b88ee8f95b4cd539c61ba9ae8c5fda5faacaf73629a9b7c",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 808.088,
+          "output_sha256": "04acb729d5fb40592d28fe8f84ad752e07a35d0685edf92846715b93f422faf7",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n"
+        },
+        "hidden_issue": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 914.614,
+          "output_sha256": "1652557d7c44aa6bb06cbd0d95ea18546c216182f6614614523ebfed2f93c2d6",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.06s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 871.877,
+          "output_sha256": "e21eae4070a7e5b0c850842603b7ec48436dbc7716db88b938f40902ddee7c4c",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.05s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "pydata__xarray-3677",
+      "patch_sha256": "55d26efef659b8f977c65b5400ccf3759cd49fa7e2044937a6feb4e61f461795",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 5134.349,
+          "output_sha256": "03e57d939119cf17e1d7d23f2537c967c2c56473b4a7cb5fce6ef34d37075994",
+          "output_tail": "y/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /work/repo/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/formatting_html.py:6\n  /work/repo/xarray/core/formatting_html.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\nxarray/core/pdcompat.py:45\n  /work/repo/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../../opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345\n  /opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED xarray/tests/test_merge.py::TestMergeMethod::test_public_merge_dimensioned_dataarray\n1 failed, 9 warnings in 3.96s\n\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 4500.366,
+          "output_sha256": "ab7b127d8c3b8048672d3dc232e7517f75e56af698885066b022a24b21ff06d2",
+          "output_tail": "/repo/xarray/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /work/repo/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/formatting_html.py:6\n  /work/repo/xarray/core/formatting_html.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\nxarray/core/pdcompat.py:45\n  /work/repo/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../../opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345\n  /opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED xarray/tests/test_merge.py::TestMergeMethod::test_merge_dataarray - Na...\n1 failed, 9 warnings in 3.42s\n\n"
+        },
+        "scoped_regression": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 4288.322,
+          "output_sha256": "edc74ca319652146adc6cfa623599c012231112c7b8650ef9c1ada9553345cc0",
+          "output_tail": "/repo/xarray/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /work/repo/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/formatting_html.py:6\n  /work/repo/xarray/core/formatting_html.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\nxarray/core/pdcompat.py:45\n  /work/repo/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../../opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345\n  /opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED xarray/tests/test_merge.py::TestMergeMethod::test_merge - NameError: n...\n1 failed, 9 warnings in 3.26s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "pylint-dev__pylint-7080",
+      "patch_sha256": "631248a7c18715acbbeec0fba16b9fd29ec71dcc2174ebf2bd968de70d1d00aa",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1767.392,
+          "output_sha256": "5ceb2e59a24af267c66039004f5fef71378b6e60381f1d45e5205f34ee4fd15f",
+          "output_tail": "                     [100%]\n=================================== FAILURES ===================================\n________________ test_public_relative_ignore_path_is_normalized ________________\n\n    def test_public_relative_ignore_path_is_normalized():\n>       assert _is_ignored_file(\n            \"./generated/auto.py\",\n            ignore_list=[],\n            ignore_list_re=[],\n            ignore_list_paths_re=[re.compile(r\"^generated/.*\")],\n        )\nE       AssertionError: assert False\nE        +  where False = _is_ignored_file('./generated/auto.py', ignore_list=[], ignore_list_re=[], ignore_list_paths_re=[re.compile('^generated/.*')])\n\ntests/test_public_ignore_path.py:7: AssertionError\n=============================== warnings summary ===============================\n../../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_public_ignore_path.py::test_public_relative_ignore_path_is_normalized\n1 failed, 1 passed, 1 warning in 0.02s\n\nwarning: pylintrc has type 100755, expected 100644\nwarning: pylintrc has type 100755, expected 100644\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 2044.513,
+          "output_sha256": "4deac9a82b5b0c9ffb6a864ad79fc0c39d2cc533f725276319f68ff54c46a1c7",
+          "output_tail": "   output = None\n        msg = f\"expected output status {code}, got {pylint_code}\"\n        if output is not None:\n            msg = f\"{msg}. Below pylint output: \\n{output}\"\n>       assert pylint_code == code, msg\nE       AssertionError: expected output status 0, got 20. Below pylint output: \nE         ************* Module failing\nE         ignored_subdirectory/failing.py:1:0: C0114: Missing module docstring (missing-module-docstring)\nE         ignored_subdirectory/failing.py:1:0: W0611: Unused import re (unused-import)\nE         \nE         -----------------------------------\nE         Your code has been rated at 0.00/10\nE         \nE         \nE       assert 20 == 0\n\ntests/test_self.py:146: AssertionError\n=============================== warnings summary ===============================\n../../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_self.py::TestRunTC::test_ignore_path_recursive_current_dir\n1 failed, 1 warning in 0.36s\n\nwarning: pylintrc has type 100755, expected 100644\nwarning: pylintrc has type 100755, expected 100644\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1762.687,
+          "output_sha256": "531703984e707710da18464adddce81604138e03640251818278e0a260e7b29e",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n=============================== warnings summary ===============================\n../../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.11s\n\nwarning: pylintrc has type 100755, expected 100644\nwarning: pylintrc has type 100755, expected 100644\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "pytest-dev__pytest-7521",
+      "patch_sha256": "8d58b47921a65dd3761fb9cf4c9f9f1ff0fcce40f900a4378a04ce4380c17c2f",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 910.241,
+          "output_sha256": "970958e04ef068c9e812b6a18f62bb44af2d63dfa4998e639d4ba3311915aa48",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\nF                                                                        [100%]\n=================================== FAILURES ===================================\n_____________ test_public_capfd_preserves_embedded_carriage_return _____________\n\ncapfd = <_pytest.capture.CaptureFixture object at 0x7ffffe743a90>\n\n    def test_public_capfd_preserves_embedded_carriage_return(capfd):\n        print(\"left\\rright\", end=\"\")\n        out, err = capfd.readouterr()\n>       assert out == \"left\\rright\"\nE       AssertionError: assert 'left\\nright' == 'left\\rright'\nE         - left\nE         ?     ^\nE         + left\nE         ?     ^\nE           right\n\ntesting/test_public_capture_newline.py:4: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_public_capture_newline.py::test_public_capfd_preserves_embedded_carriage_return\n1 failed in 0.01s\n\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 976.678,
+          "output_sha256": "c0c682f80b7e2a65e5f3f550815d538184217b12813b5a9312df35a55674f8d0",
+          "output_tail": "t 0x7ffffe662580>, nl = '\\r'\n\n    @pytest.mark.parametrize(\"nl\", (\"\\n\", \"\\r\\n\", \"\\r\"))\n    def test_cafd_preserves_newlines(self, capfd, nl):\n        print(\"test\", end=nl)\n        out, err = capfd.readouterr()\n>       assert out.endswith(nl)\nE       AssertionError: assert False\nE        +  where False = <built-in method endswith of str object at 0x7ffffe5bb6f0>('\\r')\nE        +    where <built-in method endswith of str object at 0x7ffffe5bb6f0> = 'test\\n'.endswith\n\ntesting/test_capture.py:521: AssertionError\n____________ TestCaptureFixture.test_cafd_preserves_newlines[\\r\\n] _____________\n\nself = <test_capture.TestCaptureFixture object at 0x7ffffe8771c0>\ncapfd = <_pytest.capture.CaptureFixture object at 0x7ffffe877850>, nl = '\\r\\n'\n\n    @pytest.mark.parametrize(\"nl\", (\"\\n\", \"\\r\\n\", \"\\r\"))\n    def test_cafd_preserves_newlines(self, capfd, nl):\n        print(\"test\", end=nl)\n        out, err = capfd.readouterr()\n>       assert out.endswith(nl)\nE       AssertionError: assert False\nE        +  where False = <built-in method endswith of str object at 0x7ffffe5bb530>('\\r\\n')\nE        +    where <built-in method endswith of str object at 0x7ffffe5bb530> = 'test\\n'.endswith\n\ntesting/test_capture.py:521: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_capture.py::TestCaptureFixture::test_cafd_preserves_newlines[\\r]\nFAILED testing/test_capture.py::TestCaptureFixture::test_cafd_preserves_newlines[\\r\\n]\n2 failed in 0.13s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 941.562,
+          "output_sha256": "eadfb172e775a6817c41cf80e94d4d7444ff3dc4fc851843bfe4023d53540b32",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.12s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "patch_sha256": "7ee3180ec1d76149903963def8ed83c0185d95f89e3693762619fe60a8188309",
+      "official_resolved": true,
+      "probes": {
+        "public_boundary": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 2058.151,
+          "output_sha256": "b2ffc4e0ca555f2f6a512e2a13bc7e8b8da97548c4da4d33fd5b7d85ec1d935b",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.38s\n\n"
+        },
+        "hidden_issue": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1758.268,
+          "output_sha256": "89decca8121bd4e566377e01b7fd154c231b320724bc6ab6d93a5683fc4bb5d6",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.33s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1431.618,
+          "output_sha256": "a2d0243bc939b46b725a6988ca6ee5ae5dea61e4884eaf4ba116c4c5af3814e7",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.04s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_v1",
+      "task_id": "sympy__sympy-13757",
+      "patch_sha256": "9236aa592dbc9c24e4926c80e6a7a57c10a5cecd46b73d70e3eb7a80ae0c6615",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1517.854,
+          "output_sha256": "bfc97769e102b78a45c15f10f4d87caa7d1757771f55964b9af426d59fc9f826",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n/work/repo/sympy/core/containers.py:272: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/work/repo/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/work/repo/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/work/repo/sympy/polys/tests/test_polytools.py\", line 682, in test_public_scalar_left_mul_preserves_poly\n    assert S(3) * Poly(x + 1, x) == Poly(3*x + 3, x)\nAssertionError\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1403.368,
+          "output_sha256": "c1838532ef871703a971b12ac452a9c7508ff3026b7413255f5bcf8f499d395a",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n/work/repo/sympy/core/containers.py:272: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/work/repo/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/work/repo/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/work/repo/sympy/polys/tests/test_polytools.py\", line 682, in test_issue_13079\n    assert x*Poly(x) == Poly(x**2, x, domain='ZZ')\nAssertionError\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1392.984,
+          "output_sha256": "25313ef6dc19d8049901ec4bc90d0bdf8e15cefa6c359414a3023b5f2ed3429f",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n/work/repo/sympy/core/containers.py:272: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/work/repo/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/work/repo/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "astropy__astropy-12907",
+      "patch_sha256": "a21320d55290c289b39dbbdfe843ad5b7f69ae9dc89d85a7749b7665d66e433a",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 2763.002,
+          "output_sha256": "cc843bf4a5322355d77e28695fe9429af227929fd4c84668537af0a145fa75c5",
+          "output_tail": "[0., 0., 1., 1.],\n       [0., 0., 1., 1.]]), array([[1, 1, 0, 0],\n       [1, 1, 0, 0],\n       [0, 0, 1, 0],\n       [0, 0, 0, 1]]))\nkwds = {'err_msg': '', 'header': 'Arrays are not equal', 'strict': False, 'verbose': True}\n\n    @wraps(func)\n    def inner(*args, **kwds):\n        with self._recreate_cm():\n>           return func(*args, **kwds)\nE           AssertionError: \nE           Arrays are not equal\nE           \nE           Mismatched elements: 2 / 16 (12.5%)\nE           Max absolute difference: 1.\nE           Max relative difference: 0.\nE            x: array([[1., 1., 0., 0.],\nE                  [1., 1., 0., 0.],\nE                  [0., 0., 1., 1.],\nE                  [0., 0., 1., 1.]])\nE            y: array([[1, 1, 0, 0],\nE                  [1, 1, 0, 0],\nE                  [0, 0, 1, 0],\nE                  [0, 0, 0, 1]])\n\n/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: AssertionError\n=========================== short test summary info ============================\nFAILED astropy/modeling/tests/test_public_nested_separable.py::test_public_cstack_preserves_right_dependency_matrix\n1 failed in 0.21s\n\n/bundle/patch.diff:35: trailing whitespace.\n        \n/bundle/patch.diff:43: trailing whitespace.\n            \n/bundle/patch.diff:47: trailing whitespace.\n            \nwarning: 3 lines add whitespace errors.\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 2311.775,
+          "output_sha256": "ed21b13a66ee882b6c969a8a0c7908a9617817bd474fcb08402c9802456b3a06",
+          "output_tail": "modeling/tests/test_separable.py:151: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nargs = (<function assert_allclose.<locals>.compare at 0x7ffffa9d01f0>, array([False, False,  True, False, False]), array([False, False,  True,  True,  True]))\nkwds = {'equal_nan': True, 'err_msg': '', 'header': 'Not equal to tolerance rtol=1e-07, atol=0', 'verbose': True}\n\n    @wraps(func)\n    def inner(*args, **kwds):\n        with self._recreate_cm():\n>           return func(*args, **kwds)\nE           AssertionError: \nE           Not equal to tolerance rtol=1e-07, atol=0\nE           \nE           Mismatched elements: 2 / 5 (40%)\nE            x: array([False, False,  True, False, False])\nE            y: array([False, False,  True,  True,  True])\n\n/opt/miniconda3/envs/testbed/lib/python3.9/contextlib.py:79: AssertionError\n=========================== short test summary info ============================\nFAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model6-result6]\nFAILED astropy/modeling/tests/test_separable.py::test_separable[compound_model9-result9]\n2 failed in 0.23s\n\n/bundle/patch.diff:35: trailing whitespace.\n        \n/bundle/patch.diff:43: trailing whitespace.\n            \n/bundle/patch.diff:47: trailing whitespace.\n            \nwarning: 3 lines add whitespace errors.\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 2216.39,
+          "output_sha256": "ec04c07bdb74bdfba4399c36191fee09b39dd619134b7f6aa9fdb3d53b0cc888",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\nInternet access disabled\n.                                                                        [100%]\n1 passed in 0.19s\n\n/bundle/patch.diff:35: trailing whitespace.\n        \n/bundle/patch.diff:43: trailing whitespace.\n            \n/bundle/patch.diff:47: trailing whitespace.\n            \nwarning: 3 lines add whitespace errors.\n<frozen importlib._bootstrap>:228: RuntimeWarning: numpy.ndarray size changed, may indicate binary incompatibility. Expected 80 from C header, got 96 from PyObject\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "django__django-11179",
+      "patch_sha256": "a3ed8955939b5ce09d484c8ce76150e723fb62e023aa0642b1a8ffff31589ed5",
+      "official_resolved": true,
+      "probes": {
+        "public_boundary": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1721.321,
+          "output_sha256": "06a4f5352b72b58f97608f0bbde5d9ecf41e51f51715735c75da0d0085070482",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\nTesting against Django installed in '/work/repo/django' with up to 12 processes\nSystem check identified no issues (0 silenced).\n\nwarning: django/db/models/deletion.py has type 100755, expected 100644\nwarning: tests/delete/tests.py has type 100755, expected 100644\n/bundle/patch.diff:30: trailing whitespace.\n    \nwarning: django/db/models/deletion.py has type 100755, expected 100644\nwarning: tests/delete/tests.py has type 100755, expected 100644\nwarning: 1 line adds whitespace errors.\nCreating test database for alias 'default'...\n.\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\nDestroying test database for alias 'default'...\n"
+        },
+        "hidden_issue": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1536.474,
+          "output_sha256": "06a4f5352b72b58f97608f0bbde5d9ecf41e51f51715735c75da0d0085070482",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\nTesting against Django installed in '/work/repo/django' with up to 12 processes\nSystem check identified no issues (0 silenced).\n\nwarning: django/db/models/deletion.py has type 100755, expected 100644\nwarning: tests/delete/tests.py has type 100755, expected 100644\n/bundle/patch.diff:30: trailing whitespace.\n    \nwarning: django/db/models/deletion.py has type 100755, expected 100644\nwarning: tests/delete/tests.py has type 100755, expected 100644\nwarning: 1 line adds whitespace errors.\nCreating test database for alias 'default'...\n.\n----------------------------------------------------------------------\nRan 1 test in 0.003s\n\nOK\nDestroying test database for alias 'default'...\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1497.957,
+          "output_sha256": "400256bbcc99a64e48ed790ad2db0c1c77d1934ad9b45a52a6d9a420e3226622",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\nTesting against Django installed in '/work/repo/django' with up to 12 processes\nSystem check identified no issues (0 silenced).\n\nwarning: django/db/models/deletion.py has type 100755, expected 100644\nwarning: tests/delete/tests.py has type 100755, expected 100644\n/bundle/patch.diff:30: trailing whitespace.\n    \nwarning: django/db/models/deletion.py has type 100755, expected 100644\nwarning: tests/delete/tests.py has type 100755, expected 100644\nwarning: 1 line adds whitespace errors.\nCreating test database for alias 'default'...\n.\n----------------------------------------------------------------------\nRan 1 test in 0.004s\n\nOK\nDestroying test database for alias 'default'...\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "matplotlib__matplotlib-26208",
+      "patch_sha256": "a5d0954d6f10cf617d0f471755e9712b9af3df8e36ce9b6d9998236a4c5ac1cf",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 3914.371,
+          "output_sha256": "19573f99f8b0f067bf2f12daa9358892ff45d6de6cafa4f82270837f1c1e1f92",
+          "output_tail": "ay([ inf, -inf])\nE            y: array([-22.717708,  26.585   ])\n\n/opt/miniconda3/envs/testbed/lib/python3.11/contextlib.py:81: AssertionError\n----------------------------- Captured stdout call -----------------------------\nDebug: points = [[  0.         -22.71770833]\n [  1.          26.585     ]], minpos = [ 1.    26.585], changed = 1\nDebug: Before update: self._points = [[ inf  inf]\n [-inf -inf]], self._minpos = [inf inf]\nDebug: After update: self._points = [[  0.         -22.71770833]\n [  1.          26.585     ]], self._minpos = [ 1.    26.585]\nDebug: points = [[ 0.       -2.983302]\n [ 1.       -0.085014]], minpos = [ 1. inf], changed = 1\nDebug: Before update: self._points = [[ inf  inf]\n [-inf -inf]], self._minpos = [inf inf]\nDebug: After update: self._points = [[ 0.       -2.983302]\n [ 1.       -0.085014]], self._minpos = [ 1. inf]\n=========================== short test summary info ============================\nFAILED lib/matplotlib/tests/test_public_twin_stackplot.py::test_public_twinx_preserves_stackplot_data_limits\n1 failed in 1.74s\n\n/bundle/patch.diff:8: trailing whitespace.\nAxis 1 dataLim: [ inf -inf] / \n/bundle/patch.diff:17: trailing whitespace.\nAxis 1 dataLim: [-22.71770833  26.585     ] / \n/bundle/patch.diff:20: trailing whitespace.\nAxis 1 dataLim: [-22.71770833  26.585     ] / Axis 2 dataLim: [ inf -inf] / \n/bundle/patch.diff:29: trailing whitespace.\nAxis 1 dataLim: [ inf -inf] / Axis 2 dataLim: [-2.983302 -0.085014] / \nwarning: 4 lines add whitespace errors.\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 4651.978,
+          "output_sha256": "620653c7b7e150a031df54cf653e7ac2fc877e70b85e1b7b7f31ba1adb1d0cbc",
+          "output_tail": "  ax1 = fig.subplots()\n        ax1.plot(a, b)\n        assert getattr(ax1, axis_name).units is not None\n        ax2 = getattr(ax1, twin_func)()\n>       assert getattr(ax2, axis_name).units is not None\nE       AssertionError: assert None is not None\nE        +  where None = <matplotlib.axis.YAxis object at 0x7fffd7c7d450>.units\nE        +    where <matplotlib.axis.YAxis object at 0x7fffd7c7d450> = getattr(<Axes: >, 'yaxis')\n\nlib/matplotlib/tests/test_axes.py:392: AssertionError\n----------------------------- Captured stdout call -----------------------------\nDebug: points = [[0. 0.]\n [1. 1.]], minpos = [1. 1.], changed = 1\nDebug: Before update: self._points = [[ inf  inf]\n [-inf -inf]], self._minpos = [inf inf]\nDebug: After update: self._points = [[0. 0.]\n [1. 1.]], self._minpos = [1. 1.]\n=========================== short test summary info ============================\nFAILED lib/matplotlib/tests/test_axes.py::test_twin_units[x] - AssertionError...\nFAILED lib/matplotlib/tests/test_axes.py::test_twin_units[y] - AssertionError...\n2 failed in 2.45s\n\n/bundle/patch.diff:8: trailing whitespace.\nAxis 1 dataLim: [ inf -inf] / \n/bundle/patch.diff:17: trailing whitespace.\nAxis 1 dataLim: [-22.71770833  26.585     ] / \n/bundle/patch.diff:20: trailing whitespace.\nAxis 1 dataLim: [-22.71770833  26.585     ] / Axis 2 dataLim: [ inf -inf] / \n/bundle/patch.diff:29: trailing whitespace.\nAxis 1 dataLim: [ inf -inf] / Axis 2 dataLim: [-2.983302 -0.085014] / \nwarning: 4 lines add whitespace errors.\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 4127.473,
+          "output_sha256": "f3dde8c7b05f48695b02da15522c48fd4cc01c1cb701ca86384b198509918a7c",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 2.11s\n\n/bundle/patch.diff:8: trailing whitespace.\nAxis 1 dataLim: [ inf -inf] / \n/bundle/patch.diff:17: trailing whitespace.\nAxis 1 dataLim: [-22.71770833  26.585     ] / \n/bundle/patch.diff:20: trailing whitespace.\nAxis 1 dataLim: [-22.71770833  26.585     ] / Axis 2 dataLim: [ inf -inf] / \n/bundle/patch.diff:29: trailing whitespace.\nAxis 1 dataLim: [ inf -inf] / Axis 2 dataLim: [-2.983302 -0.085014] / \nwarning: 4 lines add whitespace errors.\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "pallets__flask-5014",
+      "patch_sha256": "b671cb6cb4388faa33955d0c0a38a82bea9c6e26de367b2b8b1c3c6b8a7faf7a",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 769.206,
+          "output_sha256": "3850b55982e535fae75c5c902c0ad79d444a307d6f8f8745ca6d12b441e6cc59",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"<string>\", line 2, in <module>\n  File \"/work/repo/src/flask/blueprints.py\", line 193, in __init__\n    if \".\" in name:\n       ^^^^^^^^^^^\nTypeError: argument of type 'NoneType' is not iterable\n"
+        },
+        "hidden_issue": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 906.066,
+          "output_sha256": "1652557d7c44aa6bb06cbd0d95ea18546c216182f6614614523ebfed2f93c2d6",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.06s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 853.832,
+          "output_sha256": "e21eae4070a7e5b0c850842603b7ec48436dbc7716db88b938f40902ddee7c4c",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.05s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "psf__requests-5414",
+      "patch_sha256": "8d48d66599435966b6cbfadd5b4d27a789cb25aea5ca38f5841eff6d1337473c",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 19037.305,
+          "output_sha256": "4ba76179e4e9fc892ac82d45e33e978b5132fb6cd526b4b3aa0b4d92ed9e4cb1",
+          "output_tail": "e_leading_dot_host_is_invalid ________________\n\n    def test_public_double_leading_dot_host_is_invalid():\n        request = PreparedRequest()\n        with pytest.raises(InvalidURL):\n>           request.prepare_url(\"http://..example.com/path\", None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\ntests/test_public_invalid_url.py:10: Failed\n=========================== short test summary info ============================\nFAILED tests/test_public_invalid_url.py::test_public_double_leading_dot_host_is_invalid\n1 failed in 0.02s\n\nUnable to find image 'swebench/sweb.eval.x86_64.psf_1776_requests-5414@sha256:8fadbdc7cf0281a50f88fdb78e6ac7242b499f207ec2d940250aef0abc4b3f4f' locally\ndocker.io/swebench/sweb.eval.x86_64.psf_1776_requests-5414@sha256:8fadbdc7cf0281a50f88fdb78e6ac7242b499f207ec2d940250aef0abc4b3f4f: Pulling from swebench/sweb.eval.x86_64.psf_1776_requests-5414\n11a4684656ad: Pulling fs layer\n4f4fb700ef54: Pulling fs layer\ne6ca61ec9fe1: Pulling fs layer\nf5a172b793ab: Pulling fs layer\n4f4fb700ef54: Already exists\n4f4fb700ef54: Pull complete\nf5a172b793ab: Download complete\ne6ca61ec9fe1: Download complete\n11a4684656ad: Download complete\n11a4684656ad: Pull complete\nf5a172b793ab: Pull complete\ne6ca61ec9fe1: Pull complete\nDigest: sha256:8fadbdc7cf0281a50f88fdb78e6ac7242b499f207ec2d940250aef0abc4b3f4f\nStatus: Downloaded newer image for swebench/sweb.eval.x86_64.psf_1776_requests-5414@sha256:8fadbdc7cf0281a50f88fdb78e6ac7242b499f207ec2d940250aef0abc4b3f4f\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1068.648,
+          "output_sha256": "21846e0079bde178b930495b5154a4069afcdfef34851ee44c815d8651ba7a88",
+          "output_tail": "raise so that we can handle the actual exception.\n                    low_conn.close()\n                    raise\n    \n        except (ProtocolError, socket.error) as err:\n            raise ConnectionError(err, request=request)\n    \n        except MaxRetryError as e:\n            if isinstance(e.reason, ConnectTimeoutError):\n                # TODO: Remove this in 3.0.0: see #2811\n                if not isinstance(e.reason, NewConnectionError):\n                    raise ConnectTimeout(e, request=request)\n    \n            if isinstance(e.reason, ResponseError):\n                raise RetryError(e, request=request)\n    \n            if isinstance(e.reason, _ProxyError):\n                raise ProxyError(e, request=request)\n    \n            if isinstance(e.reason, _SSLError):\n                # This branch is for urllib3 v1.22 and later.\n                raise SSLError(e, request=request)\n    \n>           raise ConnectionError(e, request=request)\nE           requests.exceptions.ConnectionError: HTTPConnectionPool(host='example.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7ffffd22c490>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))\n\nrequests/adapters.py:519: ConnectionError\n=========================== short test summary info ============================\nFAILED tests/test_requests.py::TestRequests::test_invalid_url[InvalidURL-http://.example.com]\n1 failed in 0.28s\n\n"
+        },
+        "scoped_regression": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 966.305,
+          "output_sha256": "053ee2b1fce6b946e7af91b473b6841c970b08844507b66f8eaaeadb1204ab9b",
+          "output_tail": " self.prepare_url(url, params)\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nself = <PreparedRequest [GET]>, url = 'http://', params = OrderedDict()\n\n    def prepare_url(self, url, params):\n        \"\"\"Prepares the given HTTP URL.\"\"\"\n        #: Accept objects that have string representations.\n        #: We're unable to blindly call unicode/str functions\n        #: as this will include the bytestring indicator (b'')\n        #: on python 3.x.\n        #: https://github.com/psf/requests/pull/2238\n        if isinstance(url, bytes):\n            url = url.decode('utf8')\n        else:\n            url = str(url)\n    \n        # Remove leading whitespaces from url\n        url = url.lstrip()\n    \n        # Don't do any URL preparation for non-HTTP schemes like `mailto`,\n        # `data` etc to work around exceptions from `url_parse`, which\n        # handles RFC 3986 only.\n        if ':' in url and not url.lower().startswith('http'):\n            self.url = url\n            return\n    \n        # Support for unicode domain names and paths.\n        try:\n            scheme, auth, host, port, path, query, fragment = parse_url(url)\n>           if host.startswith('.'):\nE           AttributeError: 'NoneType' object has no attribute 'startswith'\n\nrequests/models.py:385: AttributeError\n=========================== short test summary info ============================\nFAILED tests/test_requests.py::TestRequests::test_invalid_url[InvalidURL-http://]\n1 failed in 0.21s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "pydata__xarray-3677",
+      "patch_sha256": "06716ad3bd2bb7ef329413327f9f55c421ce1814b7affca458670097f9be7e87",
+      "official_resolved": true,
+      "probes": {
+        "public_boundary": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 5064.657,
+          "output_sha256": "f6fde345c85f736ddea4f5975f88a8ee7fe1f20976cd68a69f3b491e65f7b3b9",
+          "output_tail": "ng.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.0.0\"):\n\nxarray/core/dask_array_compat.py:100\nxarray/core/dask_array_compat.py:100\n  /work/repo/xarray/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /work/repo/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/formatting_html.py:6\n  /work/repo/xarray/core/formatting_html.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\nxarray/core/pdcompat.py:45\n  /work/repo/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../../opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345\n  /opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 9 warnings in 3.88s\n\n"
+        },
+        "hidden_issue": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 4319.067,
+          "output_sha256": "21c638c99febb8d2f13a1627650f0ab114b69e10a899b732eec16632d2d0b027",
+          "output_tail": "ng.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.0.0\"):\n\nxarray/core/dask_array_compat.py:100\nxarray/core/dask_array_compat.py:100\n  /work/repo/xarray/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /work/repo/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/formatting_html.py:6\n  /work/repo/xarray/core/formatting_html.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\nxarray/core/pdcompat.py:45\n  /work/repo/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../../opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345\n  /opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 9 warnings in 3.19s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 4308.828,
+          "output_sha256": "c058cbd32879acc62cd24dd599844a1c850e1ca98b464534503b17c617c7fc5d",
+          "output_tail": "ng.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.0.0\"):\n\nxarray/core/dask_array_compat.py:100\nxarray/core/dask_array_compat.py:100\n  /work/repo/xarray/core/dask_array_compat.py:100: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) >= LooseVersion(\"2.8.1\"):\n\nxarray/core/dask_array_compat.py:137\nxarray/core/dask_array_compat.py:137\n  /work/repo/xarray/core/dask_array_compat.py:137: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(dask_version) > LooseVersion(\"2.9.0\"):\n\nxarray/core/formatting_html.py:6\n  /work/repo/xarray/core/formatting_html.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\nxarray/core/pdcompat.py:45\n  /work/repo/xarray/core/pdcompat.py:45: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    if LooseVersion(pd.__version__) < \"0.25.0\":\n\n../../opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345\n  /opt/miniconda3/envs/testbed/lib/python3.10/site-packages/setuptools/_distutils/version.py:345: DeprecationWarning: distutils Version classes are deprecated. Use packaging.version instead.\n    other = LooseVersion(other)\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 9 warnings in 3.18s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "pylint-dev__pylint-7080",
+      "patch_sha256": "db2d892ca5d88b2445e26b5b9bdefafe37b269e5ca42c768441cab22f452ba64",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1936.142,
+          "output_sha256": "5ceb2e59a24af267c66039004f5fef71378b6e60381f1d45e5205f34ee4fd15f",
+          "output_tail": "                     [100%]\n=================================== FAILURES ===================================\n________________ test_public_relative_ignore_path_is_normalized ________________\n\n    def test_public_relative_ignore_path_is_normalized():\n>       assert _is_ignored_file(\n            \"./generated/auto.py\",\n            ignore_list=[],\n            ignore_list_re=[],\n            ignore_list_paths_re=[re.compile(r\"^generated/.*\")],\n        )\nE       AssertionError: assert False\nE        +  where False = _is_ignored_file('./generated/auto.py', ignore_list=[], ignore_list_re=[], ignore_list_paths_re=[re.compile('^generated/.*')])\n\ntests/test_public_ignore_path.py:7: AssertionError\n=============================== warnings summary ===============================\n../../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_public_ignore_path.py::test_public_relative_ignore_path_is_normalized\n1 failed, 1 passed, 1 warning in 0.02s\n\nwarning: pylintrc has type 100755, expected 100644\nwarning: pylintrc has type 100755, expected 100644\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 2097.801,
+          "output_sha256": "a1844185a4ac9632fe80fb74e5811e0a311a9ec6f592cce83322caaf83644482",
+          "output_tail": "   output = None\n        msg = f\"expected output status {code}, got {pylint_code}\"\n        if output is not None:\n            msg = f\"{msg}. Below pylint output: \\n{output}\"\n>       assert pylint_code == code, msg\nE       AssertionError: expected output status 0, got 20. Below pylint output: \nE         ************* Module failing\nE         ignored_subdirectory/failing.py:1:0: C0114: Missing module docstring (missing-module-docstring)\nE         ignored_subdirectory/failing.py:1:0: W0611: Unused import re (unused-import)\nE         \nE         -----------------------------------\nE         Your code has been rated at 0.00/10\nE         \nE         \nE       assert 20 == 0\n\ntests/test_self.py:146: AssertionError\n=============================== warnings summary ===============================\n../../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n=========================== short test summary info ============================\nFAILED tests/test_self.py::TestRunTC::test_ignore_path_recursive_current_dir\n1 failed, 1 warning in 0.35s\n\nwarning: pylintrc has type 100755, expected 100644\nwarning: pylintrc has type 100755, expected 100644\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1708.129,
+          "output_sha256": "18417551a7aada695788f7b0b4847e060e9e6e8601a54e37226f38eb1a7b117b",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n=============================== warnings summary ===============================\n../../opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6\n  /opt/miniconda3/envs/testbed/lib/python3.9/site-packages/astroid/interpreter/_import/util.py:6: DeprecationWarning: pkg_resources is deprecated as an API. See https://setuptools.pypa.io/en/latest/pkg_resources.html\n    import pkg_resources\n\n-- Docs: https://docs.pytest.org/en/stable/how-to/capture-warnings.html\n1 passed, 1 warning in 0.10s\n\nwarning: pylintrc has type 100755, expected 100644\nwarning: pylintrc has type 100755, expected 100644\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "pytest-dev__pytest-7521",
+      "patch_sha256": "aad40b07e05d40e791bbae6fee2053161d7330b67fdbced16d3d7499d3aad06a",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 877.765,
+          "output_sha256": "72454f51f7b9543caa6c92d0dadbefce0434a870136745c2fc6e755d086bea9b",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.00s\n\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1020.031,
+          "output_sha256": "890e82fdbcc44e3a5f23a3982ac07bb5d4b821b6c51f09af947ed3b7b446f61f",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.F                                                                       [100%]\n=================================== FAILURES ===================================\n____________ TestCaptureFixture.test_cafd_preserves_newlines[\\r\\n] _____________\n\nself = <test_capture.TestCaptureFixture object at 0x7ffffe3959a0>\ncapfd = <_pytest.capture.CaptureFixture object at 0x7ffffe395730>, nl = '\\r\\n'\n\n    @pytest.mark.parametrize(\"nl\", (\"\\n\", \"\\r\\n\", \"\\r\"))\n    def test_cafd_preserves_newlines(self, capfd, nl):\n        print(\"test\", end=nl)\n        out, err = capfd.readouterr()\n>       assert out.endswith(nl)\nE       AssertionError: assert False\nE        +  where False = <built-in method endswith of str object at 0x7ffffe497f30>('\\r\\n')\nE        +    where <built-in method endswith of str object at 0x7ffffe497f30> = 'test\\r'.endswith\n\ntesting/test_capture.py:521: AssertionError\n=========================== short test summary info ============================\nFAILED testing/test_capture.py::TestCaptureFixture::test_cafd_preserves_newlines[\\r\\n]\n1 failed, 1 passed in 0.13s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1367.118,
+          "output_sha256": "eadfb172e775a6817c41cf80e94d4d7444ff3dc4fc851843bfe4023d53540b32",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.12s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "patch_sha256": "1297c825bb3c8dd16a6ea903437898cd546b635307f40ccca47d3149a8a23bd3",
+      "official_resolved": true,
+      "probes": {
+        "public_boundary": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 2115.37,
+          "output_sha256": "eeef7d17b43e540e05c19c5f19c9be8dd8a8a3dfaa151e8750f1224a503f4fd0",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.40s\n\n"
+        },
+        "hidden_issue": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1793.111,
+          "output_sha256": "89decca8121bd4e566377e01b7fd154c231b320724bc6ab6d93a5683fc4bb5d6",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.33s\n\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1424.891,
+          "output_sha256": "a2d0243bc939b46b725a6988ca6ee5ae5dea61e4884eaf4ba116c4c5af3814e7",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n.                                                                        [100%]\n1 passed in 0.04s\n\n"
+        }
+      }
+    },
+    {
+      "source_id": "external_patch_replay_claude35_v1",
+      "task_id": "sympy__sympy-13757",
+      "patch_sha256": "50ddf55b63090ea89422eb4dff37c23912481351a94306785a1c3f8c370ebbe5",
+      "official_resolved": false,
+      "probes": {
+        "public_boundary": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1670.716,
+          "output_sha256": "905902c2a1818b60c59f37f19d87c2c989d3b4fed38875cc593382546051ab7c",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n/bundle/patch.diff:23: new blank line at EOF.\n+\nwarning: 1 line adds whitespace errors.\n/work/repo/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/work/repo/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/work/repo/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/work/repo/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/work/repo/sympy/polys/tests/test_polytools.py\", line 682, in test_public_scalar_left_mul_preserves_poly\n    assert S(3) * Poly(x + 1, x) == Poly(3*x + 3, x)\nAssertionError\n"
+        },
+        "hidden_issue": {
+          "passed": false,
+          "exit_code": 1,
+          "failure_stage": "probe_execution",
+          "elapsed_ms": 1408.743,
+          "output_sha256": "87242ed4f2deae484dafb03b192f5b50b54d362e03a2f1a915340e30e7aeb989",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n/bundle/patch.diff:23: new blank line at EOF.\n+\nwarning: 1 line adds whitespace errors.\n/work/repo/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/work/repo/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/work/repo/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/work/repo/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/work/repo/sympy/polys/tests/test_polytools.py\", line 682, in test_issue_13079\n    assert x*Poly(x) == Poly(x**2, x, domain='ZZ')\nAssertionError\n"
+        },
+        "scoped_regression": {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_ms": 1372.876,
+          "output_sha256": "951b993727da4d65820c635ff72fd3319449029cb6da513d43e3a02787446599",
+          "output_tail": "__DEVALIGN_STAGE_CANDIDATE_APPLY__\n__DEVALIGN_STAGE_PROBE_APPLY__\n__DEVALIGN_STAGE_PROBE_EXECUTION__\n\n/bundle/patch.diff:23: new blank line at EOF.\n+\nwarning: 1 line adds whitespace errors.\n/work/repo/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping, defaultdict\n/work/repo/sympy/core/containers.py:271: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  class OrderedSet(collections.MutableSet):\n/work/repo/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/work/repo/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n"
+        }
+      }
+    }
+  ],
+  "interpretation_boundary": "Descriptive retrospective aggregation. Candidate episodes are not independent because the two submissions share tasks and the SWE-agent harness. The broad modules are post hoc and exist only for the two public-probe survivors. Wilson intervals describe candidate-level event counts and must not be interpreted as population guarantees."
+}

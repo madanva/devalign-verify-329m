@@ -1,0 +1,5 @@
+Implemented the minimal production fix in [sphinx/domains/python.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_02-3d6v94oh/sphinx/domains/python.py:1190).
+
+Python field-generated xrefs now inherit the current reference context, allowing `:type:` and `:rtype:` to resolve relative to the current module/class.
+
+`git diff --check` passes. Tests could not run because the environment’s Jinja2 lacks the legacy `environmentfilter` API.

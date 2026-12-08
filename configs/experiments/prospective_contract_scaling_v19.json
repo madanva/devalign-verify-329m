@@ -1,0 +1,58 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "study_type": "fresh-task prospective contract scaling study",
+  "research_question": "Do unchanged state and ownership checks reject naturally incorrect repairs without rejecting correct repairs on fresh repositories?",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+    "public_columns": ["instance_id", "repo", "base_commit", "problem_statement", "created_at", "version", "difficulty"]
+  },
+  "selection_rule": "Exclude every task identifier in tracked DevAlign artifacts before V19. Using only public columns, select three non-security tasks from different repositories whose issue text states a state, copy, or metadata-preservation contract. Do not inspect candidate patches, developer patches, reserved test patches, hints, or correctness labels.",
+  "frozen_contract_rule": "Use the V18 rule without revision. Pair one check of the reported behavior with one direct check of the affected state owner, copy boundary, or metadata owner. Admit each check twice on the buggy base before repair generation.",
+  "candidate_generation": {
+    "attempts_per_task": 2,
+    "model": "gpt-5.6-luna",
+    "reasoning_effort": "low",
+    "wall_time_limit_seconds_per_attempt": 900,
+    "retain_duplicate_candidates": true,
+    "candidate_inputs": ["public issue text", "base revision source", "base revision public documentation", "base revision public tests"],
+    "forbidden_inputs": ["DevAlign validation checks", "developer patch", "reserved test patch", "official test names", "benchmark hints", "candidate correctness labels"]
+  },
+  "tasks": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "repository": "scikit-learn/scikit-learn",
+      "base_commit": "a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a",
+      "problem_statement_sha256": "9f4c3ac86062600df1bbf16897c088a862213cb9418d09da8d0d6e32163ba223",
+      "difficulty": "15 min - 1 hour",
+      "contract_family": "copy_parameter_precedence",
+      "production_source_roots": ["sklearn"],
+      "public_smoke_command": "python -c 'from sklearn.linear_model import LassoLarsIC'",
+      "image": "swebench/sweb.eval.x86_64.scikit-learn_1776_scikit-learn-12973@sha256:0ded1c3401a3e88cc39a5bc976b572d4f08c570bcbf599bf822814440aa45767"
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "repository": "pydata/xarray",
+      "base_commit": "3aa75c8d00a4a2d4acf10d80f76b937cadb666b7",
+      "problem_statement_sha256": "1755ba7fe03d6f5917886ea3d5f0e5116a78593b08596ad9d394c5ccbb7f26aa",
+      "difficulty": "15 min - 1 hour",
+      "contract_family": "coordinate_metadata_preservation",
+      "production_source_roots": ["xarray"],
+      "public_smoke_command": "python -c 'import xarray; from xarray import where'",
+      "image": "swebench/sweb.eval.x86_64.pydata_1776_xarray-7229@sha256:ff7d2a1c6f69491a593147a1356df8469f0d67b75d2583b19fe28bf776abb88e"
+    },
+    {
+      "task_id": "django__django-13810",
+      "repository": "django/django",
+      "base_commit": "429d089d0a8fbd400e0c010708df4f0d16218970",
+      "problem_statement_sha256": "56e9927b1d405bb6be5bd7a327cea4ed7a83858f705590310391df2fd2066379",
+      "difficulty": "15 min - 1 hour",
+      "contract_family": "middleware_state_preservation",
+      "production_source_roots": ["django"],
+      "public_smoke_command": "python -c 'from django.core.handlers.base import BaseHandler'",
+      "image": "swebench/sweb.eval.x86_64.django_1776_django-13810@sha256:b3b2851bafad29b19506a85779bf248365381c6f04b228989f57d5c5c54c5ddb"
+    }
+  ]
+}

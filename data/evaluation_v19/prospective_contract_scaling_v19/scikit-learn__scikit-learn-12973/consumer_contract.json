@@ -1,0 +1,17 @@
+{
+  "schema_version": "1.0",
+  "task_id": "scikit-learn__scikit-learn-12973",
+  "created_without_candidate": true,
+  "target_symbol": "LassoLarsIC.fit",
+  "consumer_source_roots": [],
+  "required_output_dimensions": ["parameter_precedence", "copy_semantics"],
+  "required_consumer_scopes": [],
+  "required_policy_distinctions": [
+    "constructor_copy_setting_reaches_all_copy_boundaries",
+    "explicit_fit_override_reaches_all_copy_boundaries"
+  ],
+  "evidence_sources": [
+    "the public issue reports conflicting constructor and fit copy_X values",
+    "the public fit implementation sends different copy_X values to preprocessing and lars_path"
+  ]
+}

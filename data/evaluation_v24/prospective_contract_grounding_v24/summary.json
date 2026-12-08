@@ -1,0 +1,288 @@
+{
+  "schema_version": 1,
+  "study_id": "prospective_contract_grounding_v24",
+  "gold_controls_valid": true,
+  "candidate_count": 12,
+  "correct_count": 7,
+  "incorrect_count": 5,
+  "policies": {
+    "issue_level": {
+      "correct_acceptance": {
+        "successes": 0,
+        "total": 7,
+        "rate": 0.0,
+        "wilson_95": [
+          5.551115123125783E-17,
+          0.35433043506668743
+        ]
+      },
+      "incorrect_acceptance": {
+        "successes": 4,
+        "total": 5,
+        "rate": 0.8,
+        "wilson_95": [
+          0.37553462976252533,
+          0.9637758913675698
+        ]
+      },
+      "accepted_total": 4
+    },
+    "sensitivity_only": {
+      "correct_acceptance": {
+        "successes": 0,
+        "total": 7,
+        "rate": 0.0,
+        "wilson_95": [
+          5.551115123125783E-17,
+          0.35433043506668743
+        ]
+      },
+      "incorrect_acceptance": {
+        "successes": 4,
+        "total": 5,
+        "rate": 0.8,
+        "wilson_95": [
+          0.37553462976252533,
+          0.9637758913675698
+        ]
+      },
+      "accepted_total": 4
+    },
+    "contract_grounded": {
+      "correct_acceptance": {
+        "successes": 0,
+        "total": 7,
+        "rate": 0.0,
+        "wilson_95": [
+          5.551115123125783E-17,
+          0.35433043506668743
+        ]
+      },
+      "incorrect_acceptance": {
+        "successes": 4,
+        "total": 5,
+        "rate": 0.8,
+        "wilson_95": [
+          0.37553462976252533,
+          0.9637758913675698
+        ]
+      },
+      "accepted_total": 4
+    }
+  },
+  "paired_switches": [],
+  "incorrect_accepts_removed": 0,
+  "correct_accepts_removed": 0,
+  "predeclared_positive_criterion_met": false,
+  "by_task": {
+    "astropy__astropy-14365": {
+      "candidate_count": 4,
+      "correct_count": 0,
+      "incorrect_count": 4,
+      "policies": {
+        "issue_level": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "wilson_95": null
+          },
+          "incorrect_acceptance": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson_95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "accepted_total": 4
+        },
+        "sensitivity_only": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "wilson_95": null
+          },
+          "incorrect_acceptance": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson_95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "accepted_total": 4
+        },
+        "contract_grounded": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "wilson_95": null
+          },
+          "incorrect_acceptance": {
+            "successes": 4,
+            "total": 4,
+            "rate": 1.0,
+            "wilson_95": [
+              0.5101091635454027,
+              1.0
+            ]
+          },
+          "accepted_total": 4
+        }
+      }
+    },
+    "pytest-dev__pytest-7432": {
+      "candidate_count": 4,
+      "correct_count": 4,
+      "incorrect_count": 0,
+      "policies": {
+        "issue_level": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "incorrect_acceptance": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "wilson_95": null
+          },
+          "accepted_total": 0
+        },
+        "sensitivity_only": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "incorrect_acceptance": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "wilson_95": null
+          },
+          "accepted_total": 0
+        },
+        "contract_grounded": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 4,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.4898908364545973
+            ]
+          },
+          "incorrect_acceptance": {
+            "successes": 0,
+            "total": 0,
+            "rate": null,
+            "wilson_95": null
+          },
+          "accepted_total": 0
+        }
+      }
+    },
+    "sphinx-doc__sphinx-8551": {
+      "candidate_count": 4,
+      "correct_count": 3,
+      "incorrect_count": 1,
+      "policies": {
+        "issue_level": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              5.551115123125783E-17,
+              0.5614970317550454
+            ]
+          },
+          "incorrect_acceptance": {
+            "successes": 0,
+            "total": 1,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "accepted_total": 0
+        },
+        "sensitivity_only": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              5.551115123125783E-17,
+              0.5614970317550454
+            ]
+          },
+          "incorrect_acceptance": {
+            "successes": 0,
+            "total": 1,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "accepted_total": 0
+        },
+        "contract_grounded": {
+          "correct_acceptance": {
+            "successes": 0,
+            "total": 3,
+            "rate": 0.0,
+            "wilson_95": [
+              5.551115123125783E-17,
+              0.5614970317550454
+            ]
+          },
+          "incorrect_acceptance": {
+            "successes": 0,
+            "total": 1,
+            "rate": 0.0,
+            "wilson_95": [
+              0.0,
+              0.7934506856227626
+            ]
+          },
+          "accepted_total": 0
+        }
+      }
+    }
+  },
+  "post_label_disagreement_audit": {
+    "primary_result_unchanged": true,
+    "astropy__astropy-14365": {
+      "mechanism": "benchmark_contract_mismatch",
+      "finding": "All repairs satisfy the public lowercase-command example. The reserved test also requires lowercase NO data markers, which the public issue does not name."
+    },
+    "pytest-dev__pytest-7432": {
+      "mechanism": "oracle_construction_error",
+      "finding": "The check requires line 3, but its generated file places the test definition on line 2. Correct repairs report the item location and are rejected by the hard-coded line number."
+    },
+    "sphinx-doc__sphinx-8551": {
+      "mechanism": "test_harness_error",
+      "finding": "The check passes a legacy LocalPath to a helper that requires pathlib.Path. It fails before the reference-resolution behavior is exercised."
+    }
+  },
+  "official_labels_sha256": "0103efb7f8340244d99c8cfb003790bdffcb76a869ec3ed9f3633998989df5d0",
+  "sealed_decisions_sha256": "df830dd8011039c3b217072aea47c57731eb4fcc769de9b827c19bb6d05f7874"
+}

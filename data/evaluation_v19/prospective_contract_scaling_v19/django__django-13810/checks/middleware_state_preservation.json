@@ -1,0 +1,20 @@
+{
+  "schema_version": "1.0",
+  "test_path": "tests/handlers/test_devalign_middleware_state.py",
+  "test_source": "import asyncio\n\nfrom django.core.exceptions import MiddlewareNotUsed\nfrom django.core.handlers.base import BaseHandler\nfrom django.test import SimpleTestCase, override_settings\n\n\nclass UnusedSyncMiddleware:\n    sync_capable = True\n    async_capable = False\n\n    def __init__(self, get_response):\n        raise MiddlewareNotUsed\n\n\nclass RecordingAsyncMiddleware:\n    sync_capable = False\n    async_capable = True\n    received_handler = None\n\n    def __init__(self, get_response):\n        type(self).received_handler = get_response\n        self.get_response = get_response\n\n    async def __call__(self, request):\n        return await self.get_response(request)\n\n\nclass MiddlewareStatePreservationTests(SimpleTestCase):\n    @override_settings(MIDDLEWARE=['handlers.test_devalign_middleware_state.UnusedSyncMiddleware'])\n    def test_unused_sync_middleware_preserves_async_chain(self):\n        handler = BaseHandler()\n        handler.load_middleware(is_async=True)\n        self.assertTrue(asyncio.iscoroutinefunction(handler._middleware_chain))\n\n    @override_settings(MIDDLEWARE=[\n        'handlers.test_devalign_middleware_state.RecordingAsyncMiddleware',\n        'handlers.test_devalign_middleware_state.UnusedSyncMiddleware',\n    ])\n    def test_unused_sync_middleware_preserves_next_handler_mode(self):\n        RecordingAsyncMiddleware.received_handler = None\n        handler = BaseHandler()\n        handler.load_middleware(is_async=True)\n        self.assertTrue(asyncio.iscoroutinefunction(RecordingAsyncMiddleware.received_handler))\n",
+  "asserted_output_dimensions": ["callable_mode", "state_preservation", "middleware_order"],
+  "covered_consumer_scopes": ["BaseHandler.load_middleware"],
+  "consumer_entrypoints": {"BaseHandler.load_middleware": "load_middleware"},
+  "distinguished_policy_distinctions": [
+    "skipped_sync_middleware_does_not_change_final_mode",
+    "skipped_sync_middleware_does_not_change_next_handler"
+  ],
+  "relations": {
+    "unused-sync-middleware-preserves-async-chain": "python tests/runtests.py handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests.test_unused_sync_middleware_preserves_async_chain --verbosity 0",
+    "unused-sync-middleware-preserves-next-handler-mode": "python tests/runtests.py handlers.test_devalign_middleware_state.MiddlewareStatePreservationTests.test_unused_sync_middleware_preserves_next_handler_mode --verbosity 0"
+  },
+  "expected_base_failure_tokens": {
+    "unused-sync-middleware-preserves-async-chain": ["FAILED", "False is not true"],
+    "unused-sync-middleware-preserves-next-handler-mode": ["FAILED", "False is not true"]
+  }
+}

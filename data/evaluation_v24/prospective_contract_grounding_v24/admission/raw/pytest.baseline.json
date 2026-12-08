@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "pytest-dev__pytest-7432",
+  "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-7432@sha256:5ec7065f9477542610ea5137247539d8f1c9762112803b0690d5ccb2e64d2f07",
+  "probe_path": "/lfs/skampere2/0/vmadan/devalign-verify-v24/data/evaluation_v24/prospective_contract_grounding_v24/pytest-dev__pytest-7432/checks/baseline_issue.json",
+  "probe_sha256": "176619de3ce3fc84726aeb44e8bb0df252e582f5aae0dbe80343c3cee577d206",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "repetition": 1,
+      "setup_command": null,
+      "setup_returncode": null,
+      "setup_stdout": "",
+      "setup_stderr": "",
+      "fixture_returncode": 0,
+      "fixture_stdout": ".                                                                        [100%]\n1 passed in 0.05s\n",
+      "fixture_stderr": "",
+      "issue_returncode": 1,
+      "issue_stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_issue_skip_location_with_runxfail ____________________\n\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-1/test_issue_skip_location_with_runxfail0')>\n\n    def test_issue_skip_location_with_runxfail(testdir):\n        testdir.makepyfile(\n            test_foo=\"\"\"\n    import pytest\n    @pytest.mark.skip\n    def test_that():\n        assert 0\n    \"\"\"\n        )\n        result = testdir.runpytest(\"-rs\", \"--runxfail\")\n>       result.stdout.fnmatch_lines([\"*SKIPPED*test_foo.py:3*unconditional skip*\"])\nE       Failed: nomatch: '*SKIPPED*test_foo.py:3*unconditional skip*'\nE           and: '============================= test session starts =============================='\nE           and: 'platform linux -- Python 3.9.20, pytest-5.4.1.dev593+ge6e300e72.d20260815, py-1.11.0, pluggy-0.13.1'\nE           and: 'rootdir: /tmp/pytest-of-root/pytest-1/test_issue_skip_location_with_runxfail0'\nE           and: 'collected 1 item'\nE           and: ''\nE           and: 'test_foo.py s                                                            [100%]'\nE           and: ''\nE           and: '=========================== short test summary info ============================'\nE           and: 'SKIPPED [1] ../../../../testbed/src/_pytest/skipping.py:239: unconditional skip'\nE           and: '============================== 1 skipped in 0.01s =============================='\nE       remains unmatched: '*SKIPPED*test_foo.py:3*unconditional skip*'\n\n/testbed/test_v24_issue_pytest_7432.py:21: Failed\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.4.1.dev593+ge6e300e72.d20260815, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-1/test_issue_skip_location_with_runxfail0\ncollected 1 item\n\ntest_foo.py s                                                            [100%]\n\n=========================== short test summary info ============================\nSKIPPED [1] ../../../../testbed/src/_pytest/skipping.py:239: unconditional skip\n============================== 1 skipped in 0.01s ==============================\n=========================== short test summary info ============================\nFAILED test_v24_issue_pytest_7432.py::test_issue_skip_location_with_runxfail\n1 failed in 0.05s\n",
+      "issue_stderr": "",
+      "semantic_failure": true,
+      "admitted": true
+    },
+    {
+      "repetition": 2,
+      "setup_command": null,
+      "setup_returncode": null,
+      "setup_stdout": "",
+      "setup_stderr": "",
+      "fixture_returncode": 0,
+      "fixture_stdout": ".                                                                        [100%]\n1 passed in 0.03s\n",
+      "fixture_stderr": "",
+      "issue_returncode": 1,
+      "issue_stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n____________________ test_issue_skip_location_with_runxfail ____________________\n\ntestdir = <Testdir local('/tmp/pytest-of-root/pytest-1/test_issue_skip_location_with_runxfail0')>\n\n    def test_issue_skip_location_with_runxfail(testdir):\n        testdir.makepyfile(\n            test_foo=\"\"\"\n    import pytest\n    @pytest.mark.skip\n    def test_that():\n        assert 0\n    \"\"\"\n        )\n        result = testdir.runpytest(\"-rs\", \"--runxfail\")\n>       result.stdout.fnmatch_lines([\"*SKIPPED*test_foo.py:3*unconditional skip*\"])\nE       Failed: nomatch: '*SKIPPED*test_foo.py:3*unconditional skip*'\nE           and: '============================= test session starts =============================='\nE           and: 'platform linux -- Python 3.9.20, pytest-5.4.1.dev593+ge6e300e72.d20260815, py-1.11.0, pluggy-0.13.1'\nE           and: 'rootdir: /tmp/pytest-of-root/pytest-1/test_issue_skip_location_with_runxfail0'\nE           and: 'collected 1 item'\nE           and: ''\nE           and: 'test_foo.py s                                                            [100%]'\nE           and: ''\nE           and: '=========================== short test summary info ============================'\nE           and: 'SKIPPED [1] ../../../../testbed/src/_pytest/skipping.py:239: unconditional skip'\nE           and: '============================== 1 skipped in 0.00s =============================='\nE       remains unmatched: '*SKIPPED*test_foo.py:3*unconditional skip*'\n\n/testbed/test_v24_issue_pytest_7432.py:21: Failed\n----------------------------- Captured stdout call -----------------------------\n============================= test session starts ==============================\nplatform linux -- Python 3.9.20, pytest-5.4.1.dev593+ge6e300e72.d20260815, py-1.11.0, pluggy-0.13.1\nrootdir: /tmp/pytest-of-root/pytest-1/test_issue_skip_location_with_runxfail0\ncollected 1 item\n\ntest_foo.py s                                                            [100%]\n\n=========================== short test summary info ============================\nSKIPPED [1] ../../../../testbed/src/_pytest/skipping.py:239: unconditional skip\n============================== 1 skipped in 0.00s ==============================\n=========================== short test summary info ============================\nFAILED test_v24_issue_pytest_7432.py::test_issue_skip_location_with_runxfail\n1 failed in 0.04s\n",
+      "issue_stderr": "",
+      "semantic_failure": true,
+      "admitted": true
+    }
+  ],
+  "admitted": true
+}

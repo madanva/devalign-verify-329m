@@ -1,0 +1,49 @@
+diff --git a/astropy/modeling/separable.py b/astropy/modeling/separable.py
+index a308e2729..60c659ebb 100644
+--- a/astropy/modeling/separable.py
++++ b/astropy/modeling/separable.py
+@@ -244,7 +244,8 @@ def _cstack(left, right):
+         cright = np.zeros((noutp, right.shape[1]))
+         cright[-right.shape[0]:, -right.shape[1]:] = 1
+ 
+-    return np.hstack([cleft, cright])
++    print("cstack result for left and right:")
++    print(np.hstack([cleft, cright]))
+ 
+ 
+ def _cdot(left, right):
+@@ -302,7 +303,8 @@ def _separable(transform):
+         Each element represents the separablity of the corresponding output.
+     """
+     if (transform_matrix := transform._calculate_separability_matrix()) is not NotImplemented:
+-        return transform_matrix
++        print(f"Custom separability matrix for {transform}:")
++        print(transform_matrix)
+     elif isinstance(transform, CompoundModel):
+         sepleft = _separable(transform.left)
+         sepright = _separable(transform.right)
+diff --git a/reproduce_separability.py b/reproduce_separability.py
+new file mode 100644
+index 000000000..bc2c2d808
+--- /dev/null
++++ b/reproduce_separability.py
+@@ -0,0 +1,19 @@
++from astropy.modeling import models as m
++from astropy.modeling.separable import separability_matrix
++
++# Simple compound model
++cm = m.Linear1D(10) & m.Linear1D(5)
++print("Separability matrix for simple compound model:")
++print(separability_matrix(cm))
++
++# More complex compound model
++complex_cm = m.Pix2Sky_TAN() & m.Linear1D(10) & m.Linear1D(5)
++print("\nSeparability matrix for more complex compound model:")
++print(separability_matrix(complex_cm))
++
++# Nested compound model
++nested_cm = m.Pix2Sky_TAN() & cm
++print("\nSeparability matrix for nested compound model:")
++print(separability_matrix(nested_cm))
++
++print("\nScript completed successfully, no errors.")

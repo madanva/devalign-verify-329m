@@ -1,0 +1,6 @@
+Implemented the production fix in [src/_pytest/reports.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_medium_attempt_02-fuzxu1go/src/_pytest/reports.py).
+
+- Chained exception tracebacks are now serialized and reconstructed across workers.
+- Legacy unchained report serialization remains compatible.
+- Syntax and diff checks pass.
+- Full tests could not run because required development dependencies (`atomicwrites`, `attr`) are unavailable.

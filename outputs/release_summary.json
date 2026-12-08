@@ -1,0 +1,76 @@
+{
+  "schema_version": "1.0",
+  "human_study": {
+    "participants": 9,
+    "mean_log_loss_improvement": 0.39627537632231996,
+    "participant_bootstrap_95_percent_ci": [
+      0.2135100586772801,
+      0.5874048361739016
+    ],
+    "personalized_accuracy": 0.9444444444444444,
+    "shared_prior_accuracy": 0.7777777777777778
+  },
+  "historical_replay": {
+    "repairs": 19,
+    "correct_accepted": [
+      4,
+      4,
+      4,
+      4
+    ],
+    "incorrect_accepted": [
+      15,
+      2,
+      2,
+      0
+    ]
+  },
+  "controlled_requests": {
+    "incorrect_accepted_issue_level": 2,
+    "incorrect_accepted_deeper": 0,
+    "correct_accepted": 1
+  },
+  "prospective_studies": [
+    {
+      "name": "State owner",
+      "baseline": {
+        "correct_total": 3,
+        "correct_accepted": 3,
+        "incorrect_total": 3,
+        "incorrect_accepted": 3,
+        "correct_rate": 1.0,
+        "incorrect_rate": 1.0
+      },
+      "devalign": {
+        "correct_total": 3,
+        "correct_accepted": 3,
+        "incorrect_total": 3,
+        "incorrect_accepted": 1,
+        "correct_rate": 1.0,
+        "incorrect_rate": 0.3333333333333333
+      }
+    },
+    {
+      "name": "Mixed portfolio",
+      "baseline": {
+        "correct_rate": 1.0,
+        "incorrect_rate": 0.5
+      },
+      "devalign": {
+        "correct_rate": 0.5,
+        "incorrect_rate": 0.0
+      }
+    },
+    {
+      "name": "Contract gate",
+      "baseline": {
+        "correct_rate": 0.0,
+        "incorrect_rate": 0.8
+      },
+      "devalign": {
+        "correct_rate": 0.0,
+        "incorrect_rate": 0.8
+      }
+    }
+  ]
+}

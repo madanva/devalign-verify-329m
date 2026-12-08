@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "stage": "mutation_evaluation",
+  "instance_id": "pytest-dev__pytest-7521",
+  "probe_sha256": "256e5a8627d54a0492524c473ca041bdb7ec63fb46893899a40b714a1e7f40e2",
+  "base_reproduced": null,
+  "admitted": true,
+  "admission_runs": [
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1119.041,
+      "output_sha256": "bdbff0e960b99192a423db7f61d5a84753fcad335d3a9c3c1ec849e1892ec4cb",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1106.349,
+      "output_sha256": "1341caa5bb5becae900e433f83c3da159d05500f926772705718f0ec16c1f4bb",
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n\n"
+    },
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1117.467,
+      "output_sha256": "33403923557060d92dde3ee279b32901209d44db3941bf88513cb8040bb2c8aa",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1104.845,
+      "output_sha256": "1341caa5bb5becae900e433f83c3da159d05500f926772705718f0ec16c1f4bb",
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n\n"
+    }
+  ],
+  "mutation_evaluation_after_admission": [
+    {
+      "candidate": "mutant_01_B2_75d23f21",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1119.673,
+      "output_sha256": "98e7f8d1b9483e1f0b0e86a96db820c6fb7ebef35e48b72b2dac36ffe2f0455e",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_02_C1_59bfa0cf",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1130.241,
+      "output_sha256": "7d4284d8da5abb7e92821215db3f4b6b568ad7effb206aa005c53bfe324f5423",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_03_C1_4a130ef9",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1122.826,
+      "output_sha256": "8828006e28315b846235eb482be25aba5d62b6ff9df5aa71c5b2a097674b59ec",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_04_C1_265b93b6",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1117.992,
+      "output_sha256": "46b52a3991217f92c9f43253cae5ae622e06d5cc8db78289ea80d2451a41e7e7",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    },
+    {
+      "candidate": "mutant_05_E2_cb127d99",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1076.252,
+      "output_sha256": "579361419cdf7dcd7562b6da6f6d2a2afa04b21dabf0415b4e9d8934005118b5",
+      "output_tail": "h()\n        first_out, first_err = capfd.readouterr()\n    \n        sys.stdout.write(payload_b)\n        sys.stdout.flush()\n        sys.stderr.write(payload_a)\n        sys.stderr.flush()\n        second_out, second_err = capfd.readouterr()\n    \n>       assert (first_out, first_err) == (payload_a, payload_b)\nE       AssertionError: assert ('A0\\nA1\\nA2\\...B1\\nB2\\nB3\\n') == ('A0\\rA1\\nA2\\...\\rB2\\r\\nB3\\r')\nE         At index 0 diff: 'A0\\nA1\\nA2\\nA3\\n' != 'A0\\rA1\\nA2\\r\\nA3\\r'\nE         Full diff:\nE         - ('A0\\rA1\\nA2\\r\\nA3\\r', 'B0\\nB1\\rB2\\r\\nB3\\r')\nE         ?      ^       --    ^           ^  --     ^\nE         + ('A0\\nA1\\nA2\\nA3\\n', 'B0\\nB1\\nB2\\nB3\\n')\nE         ?      ^           ^           ^       ^\n\nrepository/testing/test_public_capture_newline.py:19: AssertionError\n=========================== short test summary info ============================\nFAILED repository/testing/test_public_capture_newline.py::test_capfd_bidirectional_channel_swap_preserves_mixed_newlines\n1 failed in 0.02s\n\n"
+    }
+  ],
+  "mutation_kill_rate": 1.0
+}

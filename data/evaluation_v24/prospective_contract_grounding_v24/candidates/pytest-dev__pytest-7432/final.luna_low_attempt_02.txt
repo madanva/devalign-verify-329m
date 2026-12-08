@@ -1,0 +1,5 @@
+Implemented the minimal production fix in [src/_pytest/skipping.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_02-hlquvwgv/src/_pytest/skipping.py).
+
+Skip location normalization now runs before `--runxfail` handling, preserving correct item locations for marked skips.
+
+Focused tests could not run because the environment lacks the repository’s compatible `_pytest._py` dependency.

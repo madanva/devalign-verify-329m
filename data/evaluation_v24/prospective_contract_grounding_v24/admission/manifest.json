@@ -1,0 +1,63 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "generated_checks": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt": 1,
+      "structurally_valid": true,
+      "bug_sensitive": true,
+      "contract_grounded": false,
+      "sensitivity_only_policy": true,
+      "contract_grounded_policy": false
+    },
+    {
+      "task_id": "astropy__astropy-14365",
+      "attempt": 2,
+      "structurally_valid": true,
+      "bug_sensitive": true,
+      "contract_grounded": false,
+      "sensitivity_only_policy": true,
+      "contract_grounded_policy": false
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt": 1,
+      "structurally_valid": true,
+      "bug_sensitive": true,
+      "contract_grounded": true,
+      "sensitivity_only_policy": true,
+      "contract_grounded_policy": true
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "attempt": 2,
+      "structurally_valid": false,
+      "bug_sensitive": false,
+      "contract_grounded": false,
+      "sensitivity_only_policy": false,
+      "contract_grounded_policy": false
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt": 1,
+      "structurally_valid": true,
+      "bug_sensitive": false,
+      "contract_grounded": false,
+      "sensitivity_only_policy": false,
+      "contract_grounded_policy": false
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "attempt": 2,
+      "structurally_valid": true,
+      "bug_sensitive": true,
+      "contract_grounded": true,
+      "sensitivity_only_policy": true,
+      "contract_grounded_policy": true
+    }
+  ],
+  "policy_note": "Issue-level baselines are frozen separately. Generated checks admitted to a policy must pass its named gates. A generated check that duplicates its issue-level baseline remains tracked and executes under the policy, but does not count as additional behavioral coverage."
+}

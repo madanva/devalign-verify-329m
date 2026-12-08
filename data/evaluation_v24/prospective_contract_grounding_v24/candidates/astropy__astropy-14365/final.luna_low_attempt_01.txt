@@ -1,0 +1,6 @@
+Implemented the production fix in [qdp.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_01-wo79ec1i/astropy/io/ascii/qdp.py:63):
+
+- QDP `READ SERR`/`READ TERR` commands are now recognized case-insensitively.
+- Only the requested production file changed.
+- Syntax and whitespace checks passed.
+- Full runtime tests were blocked by the unbuilt source checkout and missing `setuptools_scm`.

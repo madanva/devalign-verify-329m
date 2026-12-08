@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "task_id": "sympy__sympy-12489",
+  "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489@sha256:da745b29eda94f68cb55a6648fb5767ea6709c242d7cc1c93caee41256ca02c6",
+  "probe_path": "/lfs/skampere2/0/vmadan/devalign-v23-generated-checks/sympy__sympy-12489/generated_probe.focused_check.attempt2.json",
+  "probe_sha256": "c33f403632f6110ea7b007350b4196b4d992d5ecc356c7f50bb76d4e0f546552",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "repetition": 1,
+      "fixture_returncode": 1,
+      "fixture_stdout": "",
+      "fixture_stderr": "/opt/miniconda3/envs/testbed/bin/python: No module named pytest\n",
+      "issue_returncode": 1,
+      "issue_stdout": "",
+      "issue_stderr": "/opt/miniconda3/envs/testbed/bin/python: No module named pytest\n",
+      "semantic_failure": false,
+      "admitted": false
+    },
+    {
+      "repetition": 2,
+      "fixture_returncode": 1,
+      "fixture_stdout": "",
+      "fixture_stderr": "/opt/miniconda3/envs/testbed/bin/python: No module named pytest\n",
+      "issue_returncode": 1,
+      "issue_stdout": "",
+      "issue_stderr": "/opt/miniconda3/envs/testbed/bin/python: No module named pytest\n",
+      "semantic_failure": false,
+      "admitted": false
+    }
+  ],
+  "admitted": false
+}

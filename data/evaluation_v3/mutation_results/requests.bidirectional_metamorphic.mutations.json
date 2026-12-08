@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "stage": "mutation_evaluation",
+  "instance_id": "psf__requests-5414",
+  "probe_sha256": "1a03ae4af95e98dbfc114bdfb2f48e4226cf9710ceee65c234c8381e48b8e96b",
+  "base_reproduced": null,
+  "admitted": true,
+  "admission_runs": [
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 829.084,
+      "output_sha256": "0ec8cc2e58508a6c344ee89090568245a64796d5358844c2baccf33f57b75021",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 47, in <module>\n    raise AssertionError(\"leading-dot hostname was accepted: \" + url)\nAssertionError: leading-dot hostname was accepted: http://.\u00e9xample.com/resource?q=1\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 830.473,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_tail": "\n"
+    },
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 839.303,
+      "output_sha256": "0ec8cc2e58508a6c344ee89090568245a64796d5358844c2baccf33f57b75021",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 47, in <module>\n    raise AssertionError(\"leading-dot hostname was accepted: \" + url)\nAssertionError: leading-dot hostname was accepted: http://.\u00e9xample.com/resource?q=1\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 829.183,
+      "output_sha256": "01ba4719c80b6fe911b091a7c05124b64eeece964e09c058ef8f9805daca546b",
+      "output_tail": "\n"
+    }
+  ],
+  "mutation_evaluation_after_admission": [
+    {
+      "candidate": "mutant_01_A3_7df9c217",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 835.221,
+      "output_sha256": "e0bbe1a1e23f2d946aa08fa83d651ed39496efbcd15d127676860f86fb1b7546",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 41, in <module>\n    prepare(url)\n  File \"/work/repository/probe.py\", line 21, in via_session\n    prepared = session.prepare_request(req)\n  File \"/work/repository/requests/sessions.py\", line 443, in prepare_request\n    p.prepare(\n  File \"/work/repository/requests/models.py\", line 318, in prepare\n    self.prepare_url(url, params)\n  File \"/work/repository/requests/models.py\", line 407, in prepare_url\n    raise ValueError('URL has an invalid label.')\nValueError: URL has an invalid label.\n"
+    },
+    {
+      "candidate": "mutant_02_B1_8dea8b1b",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 845.666,
+      "output_sha256": "0ec8cc2e58508a6c344ee89090568245a64796d5358844c2baccf33f57b75021",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 47, in <module>\n    raise AssertionError(\"leading-dot hostname was accepted: \" + url)\nAssertionError: leading-dot hostname was accepted: http://.\u00e9xample.com/resource?q=1\n"
+    },
+    {
+      "candidate": "mutant_03_C1_c160b872",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 853.753,
+      "output_sha256": "0ec8cc2e58508a6c344ee89090568245a64796d5358844c2baccf33f57b75021",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 47, in <module>\n    raise AssertionError(\"leading-dot hostname was accepted: \" + url)\nAssertionError: leading-dot hostname was accepted: http://.\u00e9xample.com/resource?q=1\n"
+    },
+    {
+      "candidate": "mutant_04_C1_a65543af",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 852.133,
+      "output_sha256": "0ec8cc2e58508a6c344ee89090568245a64796d5358844c2baccf33f57b75021",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 47, in <module>\n    raise AssertionError(\"leading-dot hostname was accepted: \" + url)\nAssertionError: leading-dot hostname was accepted: http://.\u00e9xample.com/resource?q=1\n"
+    },
+    {
+      "candidate": "mutant_05_C1_38479e75",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 819.821,
+      "output_sha256": "0ec8cc2e58508a6c344ee89090568245a64796d5358844c2baccf33f57b75021",
+      "output_tail": "\nTraceback (most recent call last):\n  File \"/work/repository/probe.py\", line 47, in <module>\n    raise AssertionError(\"leading-dot hostname was accepted: \" + url)\nAssertionError: leading-dot hostname was accepted: http://.\u00e9xample.com/resource?q=1\n"
+    }
+  ],
+  "mutation_kill_rate": 1.0
+}

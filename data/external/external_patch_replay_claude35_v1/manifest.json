@@ -1,0 +1,236 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "external_patch_replay_claude35_v1",
+  "scientific_role": "retrospective external-validity replay over a second public one-attempt SWE-agent submission",
+  "source": {
+    "benchmark": "SWE-bench test",
+    "submission_id": "20240620_sweagent_claude3.5sonnet",
+    "agent": "SWE-agent",
+    "model": "Claude 3.5 Sonnet",
+    "attempts_per_task": 1,
+    "experiments_commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+    "results_url": "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/test/20240620_sweagent_claude3.5sonnet/results/results.json",
+    "results_sha256": "fb390d807fde449b68c3c29ba06e07fb9347a4bd20c0bb94d4fb496ca77d1b52",
+    "trajectory_url_template": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/{task_id}.traj"
+  },
+  "selection_rule": "Use the same twelve admission-ready task ids as external_patch_replay_v1. The second source was selected because it uses the same open SWE-agent harness, one attempt per task, and a different model. No task is selected or removed using its outcome.",
+  "records": [
+    {
+      "task_id": "astropy__astropy-12907",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/astropy__astropy-12907.traj",
+      "trajectory_sha256": "3c9ab810e412bc5ba4164674488c8bff8d5009200a7cb6133f359109040696a5",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/astropy__astropy-12907/patch.diff",
+      "patch_sha256": "a21320d55290c289b39dbbdfe843ad5b7f69ae9dc89d85a7749b7665d66e433a",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 142.15831799999987,
+        "instance_cost": 1.7084940000000002,
+        "tokens_sent": 542768,
+        "tokens_received": 5346,
+        "api_calls": 34
+      }
+    },
+    {
+      "task_id": "django__django-11179",
+      "official_status": "resolved",
+      "official_resolved": true,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/django__django-11179.traj",
+      "trajectory_sha256": "df0b65f26fca75494c4c4288d0b6cd8ea94c574a8627ee7886fff2e97b6652e5",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/django__django-11179/patch.diff",
+      "patch_sha256": "a3ed8955939b5ce09d484c8ce76150e723fb62e023aa0642b1a8ffff31589ed5",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 251.02918800000026,
+        "instance_cost": 1.377822,
+        "tokens_sent": 442459,
+        "tokens_received": 3363,
+        "api_calls": 27
+      }
+    },
+    {
+      "task_id": "matplotlib__matplotlib-26208",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/matplotlib__matplotlib-26208.traj",
+      "trajectory_sha256": "1bebea83fa3a8e10a60d64f5f69671f79b342731a3656d424a4ffcbb712ec4f9",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/matplotlib__matplotlib-26208/patch.diff",
+      "patch_sha256": "a5d0954d6f10cf617d0f471755e9712b9af3df8e36ce9b6d9998236a4c5ac1cf",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 33.30913499999997,
+        "instance_cost": 4.053218999999999,
+        "tokens_sent": 1305738,
+        "tokens_received": 9067,
+        "api_calls": 81
+      }
+    },
+    {
+      "task_id": "mwaskom__seaborn-3069",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/mwaskom__seaborn-3069.traj",
+      "trajectory_sha256": "2e49bf21f6a2d02499f5ffc95b578c9de399f0a1388f9f2b3aa7124ce4f6de2b",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/mwaskom__seaborn-3069/patch.diff",
+      "patch_sha256": "518e1e45ca49542fa30a162f31b9a43ee9b8566104b8ab424161ccc442230a78",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 125.8499400000001,
+        "instance_cost": 1.8124680000000006,
+        "tokens_sent": 554826,
+        "tokens_received": 9866,
+        "api_calls": 33
+      }
+    },
+    {
+      "task_id": "pallets__flask-5014",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/pallets__flask-5014.traj",
+      "trajectory_sha256": "afb398ae41bb3097c7f2c4c0d188cc130ad4b260bf7770b14bd2980d9ef45e63",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/pallets__flask-5014/patch.diff",
+      "patch_sha256": "b671cb6cb4388faa33955d0c0a38a82bea9c6e26de367b2b8b1c3c6b8a7faf7a",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 171.4984169999998,
+        "instance_cost": 0.38152800000000003,
+        "tokens_sent": 122756,
+        "tokens_received": 884,
+        "api_calls": 12
+      }
+    },
+    {
+      "task_id": "psf__requests-5414",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/psf__requests-5414.traj",
+      "trajectory_sha256": "649935731d5a59f6cf586a889c6898b44fc7416305befe73b543690025625b88",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/psf__requests-5414/patch.diff",
+      "patch_sha256": "8d48d66599435966b6cbfadd5b4d27a789cb25aea5ca38f5841eff6d1337473c",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 14.584650000000003,
+        "instance_cost": 0.7809270000000003,
+        "tokens_sent": 239694,
+        "tokens_received": 4123,
+        "api_calls": 19
+      }
+    },
+    {
+      "task_id": "pydata__xarray-3677",
+      "official_status": "resolved",
+      "official_resolved": true,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/pydata__xarray-3677.traj",
+      "trajectory_sha256": "6da8b1e0a174fb4d596a46d2edc02ea6e2c83169dee11d4d3af9f9d2c43478ad",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/pydata__xarray-3677/patch.diff",
+      "patch_sha256": "06716ad3bd2bb7ef329413327f9f55c421ce1814b7affca458670097f9be7e87",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 77.65401899999996,
+        "instance_cost": 0.8157,
+        "tokens_sent": 260920,
+        "tokens_received": 2196,
+        "api_calls": 23
+      }
+    },
+    {
+      "task_id": "pylint-dev__pylint-7080",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/pylint-dev__pylint-7080.traj",
+      "trajectory_sha256": "4fca55fe02568b5ae647caadc304d7745934082f1f1ba2d7489d2c27f2695be3",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/pylint-dev__pylint-7080/patch.diff",
+      "patch_sha256": "db2d892ca5d88b2445e26b5b9bdefafe37b269e5ca42c768441cab22f452ba64",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 154.05328799999975,
+        "instance_cost": 1.5810990000000003,
+        "tokens_sent": 518733,
+        "tokens_received": 1660,
+        "api_calls": 15
+      }
+    },
+    {
+      "task_id": "pytest-dev__pytest-7521",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/pytest-dev__pytest-7521.traj",
+      "trajectory_sha256": "7286e18f14f109db68a04cc10f13992caf47c7067d5881c28ae6b6d77a3465f8",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/pytest-dev__pytest-7521/patch.diff",
+      "patch_sha256": "aad40b07e05d40e791bbae6fee2053161d7330b67fdbced16d3d7499d3aad06a",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 144.17625000000044,
+        "instance_cost": 3.6555900000000006,
+        "tokens_sent": 1171195,
+        "tokens_received": 9467,
+        "api_calls": 72
+      }
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-14141",
+      "official_status": "resolved",
+      "official_resolved": true,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/scikit-learn__scikit-learn-14141.traj",
+      "trajectory_sha256": "e625f210c73d0843df04a800d972a41dbc71317ef7899027b6bf5d8520d14c57",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/scikit-learn__scikit-learn-14141/patch.diff",
+      "patch_sha256": "1297c825bb3c8dd16a6ea903437898cd546b635307f40ccca47d3149a8a23bd3",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 298.2262320000013,
+        "instance_cost": 0.34302299999999997,
+        "tokens_sent": 109241,
+        "tokens_received": 1020,
+        "api_calls": 11
+      }
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-9258",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/sphinx-doc__sphinx-9258.traj",
+      "trajectory_sha256": "59b92228eaec07969a68ee2118cedd1f43de4fed3fa7c7965d4b7cf340cddf15",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/sphinx-doc__sphinx-9258/patch.diff",
+      "patch_sha256": "c9f4970771207f077fe12dd6057084d6fe01e0f95cde94ab0a975555d7b64b36",
+      "exit_status": "submitted",
+      "model_stats": {
+        "total_cost": 246.79426499999948,
+        "instance_cost": 1.0777560000000002,
+        "tokens_sent": 337307,
+        "tokens_received": 4389,
+        "api_calls": 25
+      }
+    },
+    {
+      "task_id": "sympy__sympy-13757",
+      "official_status": "implicit_unresolved",
+      "official_resolved": false,
+      "available": true,
+      "trajectory_url": "https://swe-bench-submissions.s3.amazonaws.com/test/20240620_sweagent_claude3.5sonnet/trajs/sympy__sympy-13757.traj",
+      "trajectory_sha256": "dba2343d7ad7ac751c9fa5134fc433ae50dda126d4aac3c89a6541aed8c8b6d4",
+      "patch_path": "data/external/external_patch_replay_claude35_v1/sympy__sympy-13757/patch.diff",
+      "patch_sha256": "50ddf55b63090ea89422eb4dff37c23912481351a94306785a1c3f8c370ebbe5",
+      "exit_status": "submitted (exit_cost)",
+      "model_stats": {
+        "total_cost": 82.81508999999997,
+        "instance_cost": 4.047930000000001,
+        "tokens_sent": 1299985,
+        "tokens_received": 9865,
+        "api_calls": 78
+      }
+    }
+  ],
+  "interpretation_boundary": "The source submission and per-task outcomes were public before this replay. This is a retrospective external-validity analysis, not a preregistered confirmatory benchmark. Official SWE-bench resolution is the correctness label. Local probes are diagnostic evidence available to the validation controller, except for the reserved issue test, which remains hidden audit evidence."
+}

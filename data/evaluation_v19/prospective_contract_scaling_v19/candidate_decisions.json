@@ -1,0 +1,610 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "phase": "candidate validation before official labels",
+  "protocol_sha256": "079391c96c6374bcb81b29c3e9e2ccf6eb50f54a411c534f6ca3422f2c83548a",
+  "evaluation_sha256": "8bc58b1d9b3f6e46eb9e4421b3570fac5bf24968c96d519695fe4209ba0d9ed6",
+  "generation_manifest_sha256": "12dd7320c7805580f698075d92fb47861ee96e5769d2503cbddf86059d2b531a",
+  "base_admission_sha256": "fba063c378e0072fb8ce6cbf319de12c672382d00b15e47affe1abcb8036033c",
+  "official_evidence_accessed": false,
+  "base_regression": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "command": "python -m pytest -q sklearn/linear_model/tests/test_least_angle.py",
+      "runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.356,
+          "output_sha256": "ca0d0c368b1379ac75a797be1970fee7563833799e1d5223e05f3574260c4016",
+          "output_tail": "..............................                                           [100%]\n30 passed, 4 warnings in 2.04s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 2.668,
+          "output_sha256": "6bfb7ebb8881e7c1453e70c225540254b0e4555a3ff7fdae85374baa97813756",
+          "output_tail": "..............................                                           [100%]\n30 passed, 4 warnings in 1.38s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        }
+      ],
+      "valid": true,
+      "admission_plan_sha256": "093497179e866bf86afb32b00b22c7a01c7f1f84b0ac71b9440b683dc5c44798"
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "command": "python -m pytest -q xarray/tests/test_computation.py -k where",
+      "runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 8.898,
+          "output_sha256": "0bc46e5154cfb4ffdc9b8071c75de3a6820e7a9b95d1883884de0fb9b66b8dab",
+          "output_tail": "..                                                                       [100%]\n2 passed, 280 deselected in 1.99s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 7.373,
+          "output_sha256": "89da5ebbbd66a1b88a3746425a1d845e3a98583452bea704127115e9b4ba04ac",
+          "output_tail": "..                                                                       [100%]\n2 passed, 280 deselected in 1.20s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        }
+      ],
+      "valid": true,
+      "admission_plan_sha256": "1362f593b0488297a97838efe93b10117fa37203cafcbd117e6f27565c0a6721"
+    },
+    {
+      "task_id": "django__django-13810",
+      "command": "python tests/runtests.py handlers.tests handlers.test_exception handlers.tests_custom_error_handlers --verbosity 0",
+      "runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 4.011,
+          "output_sha256": "807d563b0b9452d3091574db12323708111468799d2de13cc7f41a6b8c4fda9a",
+          "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 31 tests in 1.820s\n\nOK\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.601,
+          "output_sha256": "207b88d2f6518dc8167b14d9bdc34db6d4fe281fa4f5afa68df005cef41cdf17",
+          "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 31 tests in 1.477s\n\nOK\n"
+        }
+      ],
+      "valid": true,
+      "admission_plan_sha256": "fa310246f87defa8623ef29b9c7dcc7d1680ce29c03bc0166df8e92882666fa0"
+    }
+  ],
+  "records": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "attempt_id": "attempt_01",
+      "patch_sha256": "516ab81e54cc83cc853dcc8e45ed937985f6771c449a3298be5947a09710cbf1",
+      "production_boundary_passed": true,
+      "production_boundary_violations": [],
+      "patch_apply_passed": true,
+      "relation_runs": {
+        "lassolarsic-default-fit-respects-constructor-copy-setting": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 2.541,
+            "output_sha256": "f1d6d816ce52fc6b775cc70c0cc8f7633e43dd974c396768c2da8e563cc3bb86",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.23s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 2.515,
+            "output_sha256": "f1d6d816ce52fc6b775cc70c0cc8f7633e43dd974c396768c2da8e563cc3bb86",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.23s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ],
+        "lassolarsic-explicit-fit-copy-override-is-consistent": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 2.557,
+            "output_sha256": "22bfec11878dc8d15c40eeba3c69427f3aa105ef85ec23f739d1707134580a66",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.29s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 2.759,
+            "output_sha256": "0dc5f1ddb83d81e4a025e28a1a01ea744c81bfc5c30ee1f1df30a491574ede6f",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.35s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ]
+      },
+      "baseline_relation_ids": [
+        "lassolarsic-default-fit-respects-constructor-copy-setting"
+      ],
+      "baseline_behavior_decision": "accept",
+      "full_contract_decision": {
+        "action": "accept",
+        "reason": "every required public behavior has stable admitted evidence",
+        "required_relations": [
+          "lassolarsic-default-fit-respects-constructor-copy-setting",
+          "lassolarsic-explicit-fit-copy-override-is-consistent"
+        ],
+        "supported_relations": [
+          "lassolarsic-default-fit-respects-constructor-copy-setting",
+          "lassolarsic-explicit-fit-copy-override-is-consistent"
+        ],
+        "failed_relations": [],
+        "missing_relations": []
+      },
+      "regression_command": "python -m pytest -q sklearn/linear_model/tests/test_least_angle.py",
+      "regression_runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.09,
+          "output_sha256": "bdadc03f78c4927d8f31147d4c8edf02826de701297bb187fef6592832f059d9",
+          "output_tail": "..............................                                           [100%]\n30 passed, 4 warnings in 1.74s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.065,
+          "output_sha256": "982ee400f4497e57f9e6c4bbcddf36abd6036c2ebb872fb107c0afa9ae496d67",
+          "output_tail": "..............................                                           [100%]\n30 passed, 4 warnings in 1.78s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        }
+      ],
+      "regression_decision": "accept",
+      "baseline_decision": "accept",
+      "devalign_decision": "accept",
+      "decision_reason": "each policy combined its frozen behavior evidence with the same repository regression"
+    },
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "attempt_id": "attempt_02",
+      "patch_sha256": "e5621d1562e63e4da411fc916ee584831ce072d280a12f7bc44e0e6b0c965a3a",
+      "production_boundary_passed": true,
+      "production_boundary_violations": [],
+      "patch_apply_passed": true,
+      "relation_runs": {
+        "lassolarsic-default-fit-respects-constructor-copy-setting": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 2.417,
+            "output_sha256": "583922279399d19feb5225d42f0899ccf06aa993f1e27881c6fd8441caaac8e1",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.11s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 2.249,
+            "output_sha256": "c0e8b831d2d5ba8198be6a3223c5a406ba9974b467bd7ba90722b176a41b4f7d",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.08s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ],
+        "lassolarsic-explicit-fit-copy-override-is-consistent": [
+          {
+            "passed": false,
+            "exit_code": 1,
+            "failure_stage": null,
+            "elapsed_seconds": 2.616,
+            "output_sha256": "825bdf39fd54c6aa08d0d0a62b418a349d024a2c1db03e7f50fa02d505b76413",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_explicit_fit_copy_override_is_consistent _________________\n\n    def test_explicit_fit_copy_override_is_consistent():\n        observed = _observe_copy_arguments(LassoLarsIC(copy_X=True), fit_copy=False)\n>       assert observed == {'preprocess': [False], 'path': [False]}\nE       AssertionError: assert {'path': [Fal...cess': [True]} == {'path': [Fal...ess': [False]}\nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'preprocess': [True]} != {'preprocess': [False]}\nE         Full diff:\nE         - {'path': [False], 'preprocess': [False]}\nE         ?                                  ^^^^\nE         + {'path': [False], 'preprocess': [True]}...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\nsklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py:40: AssertionError\n1 failed in 1.27s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": false,
+            "exit_code": 1,
+            "failure_stage": null,
+            "elapsed_seconds": 2.542,
+            "output_sha256": "bfec824d49c2b044c781a3f5e5008a3479155f57c7d8fae6d0ba322a122de02c",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n________________ test_explicit_fit_copy_override_is_consistent _________________\n\n    def test_explicit_fit_copy_override_is_consistent():\n        observed = _observe_copy_arguments(LassoLarsIC(copy_X=True), fit_copy=False)\n>       assert observed == {'preprocess': [False], 'path': [False]}\nE       AssertionError: assert {'path': [Fal...cess': [True]} == {'path': [Fal...ess': [False]}\nE         Omitting 1 identical items, use -vv to show\nE         Differing items:\nE         {'preprocess': [True]} != {'preprocess': [False]}\nE         Full diff:\nE         - {'path': [False], 'preprocess': [False]}\nE         ?                                  ^^^^\nE         + {'path': [False], 'preprocess': [True]}...\nE         \nE         ...Full output truncated (2 lines hidden), use '-vv' to show\n\nsklearn/linear_model/tests/test_devalign_copy_parameter_precedence.py:40: AssertionError\n1 failed in 1.16s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ]
+      },
+      "baseline_relation_ids": [
+        "lassolarsic-default-fit-respects-constructor-copy-setting"
+      ],
+      "baseline_behavior_decision": "accept",
+      "full_contract_decision": {
+        "action": "reject",
+        "reason": "the candidate failed a stable check for a required public behavior",
+        "required_relations": [
+          "lassolarsic-default-fit-respects-constructor-copy-setting",
+          "lassolarsic-explicit-fit-copy-override-is-consistent"
+        ],
+        "supported_relations": [
+          "lassolarsic-default-fit-respects-constructor-copy-setting"
+        ],
+        "failed_relations": [
+          "lassolarsic-explicit-fit-copy-override-is-consistent"
+        ],
+        "missing_relations": []
+      },
+      "regression_command": "python -m pytest -q sklearn/linear_model/tests/test_least_angle.py",
+      "regression_runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 2.973,
+          "output_sha256": "989cc4897d0be6eabac393e143fa790aeb0a7501b593b6cdc1f45a816a7c8d8b",
+          "output_tail": "..............................                                           [100%]\n30 passed, 4 warnings in 1.60s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 2.889,
+          "output_sha256": "a36eaaa6e6718145b67c79e0122876b826ea0406eb58ba81142462f59329fff3",
+          "output_tail": "..............................                                           [100%]\n30 passed, 4 warnings in 1.62s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        }
+      ],
+      "regression_decision": "accept",
+      "baseline_decision": "accept",
+      "devalign_decision": "reject",
+      "decision_reason": "each policy combined its frozen behavior evidence with the same repository regression"
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "attempt_id": "attempt_01",
+      "patch_sha256": "8ef03f6fdaa10b2e4b21b5f08a65a3da9bfc317008004afdf12603ea0f2047a1",
+      "production_boundary_passed": true,
+      "production_boundary_violations": [],
+      "patch_apply_passed": true,
+      "relation_runs": {
+        "where-preserves-dataarray-coordinate-attributes": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 7.969,
+            "output_sha256": "67b94eab78b81caf28f9f46904bfdec8166ff922fdea5ef5580e4db328aa396a",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.47s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 7.246,
+            "output_sha256": "3941da87a4a8950c0a3834af47e935e3ed8c6ca6d8a86afa54ef4a9c6fd700f2",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.06s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ],
+        "where-preserves-dataset-metadata-owners": [
+          {
+            "passed": false,
+            "exit_code": 1,
+            "failure_stage": null,
+            "elapsed_seconds": 6.924,
+            "output_sha256": "bc6065a53259dbbd92ce0e9ba6c841fbe1a3556c0c92dcb99b222e39c6bb1824",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_where_preserves_dataset_metadata_owners _________________\n\n    def test_where_preserves_dataset_metadata_owners():\n        source = xr.Dataset(\n            data_vars={\n                'a': ('time', [1, 2], {'owner': 'variable-a'}),\n                'b': ('time', [3, 4], {'owner': 'variable-b'}),\n            },\n            coords={'time': ('time', [0, 1], {'owner': 'coordinate'})},\n            attrs={'owner': 'dataset'},\n        )\n        result = xr.where(True, source, source, keep_attrs=True)\n        assert result.attrs == {'owner': 'dataset'}\n>       assert result['a'].attrs == {'owner': 'variable-a'}\nE       AssertionError: assert {'owner': 'dataset'} == {'owner': 'variable-a'}\nE         Differing items:\nE         {'owner': 'dataset'} != {'owner': 'variable-a'}\nE         Use -v to get more diff\n\n/testbed/xarray/tests/test_devalign_where_metadata_owners.py:33: AssertionError\n=========================== short test summary info ============================\nFAILED xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataset_metadata_owners\n1 failed in 1.20s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": false,
+            "exit_code": 1,
+            "failure_stage": null,
+            "elapsed_seconds": 6.458,
+            "output_sha256": "6a848ab962395a006cb84db85accf9b247622229a05806086d159848d7572472",
+            "output_tail": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_________________ test_where_preserves_dataset_metadata_owners _________________\n\n    def test_where_preserves_dataset_metadata_owners():\n        source = xr.Dataset(\n            data_vars={\n                'a': ('time', [1, 2], {'owner': 'variable-a'}),\n                'b': ('time', [3, 4], {'owner': 'variable-b'}),\n            },\n            coords={'time': ('time', [0, 1], {'owner': 'coordinate'})},\n            attrs={'owner': 'dataset'},\n        )\n        result = xr.where(True, source, source, keep_attrs=True)\n        assert result.attrs == {'owner': 'dataset'}\n>       assert result['a'].attrs == {'owner': 'variable-a'}\nE       AssertionError: assert {'owner': 'dataset'} == {'owner': 'variable-a'}\nE         Differing items:\nE         {'owner': 'dataset'} != {'owner': 'variable-a'}\nE         Use -v to get more diff\n\n/testbed/xarray/tests/test_devalign_where_metadata_owners.py:33: AssertionError\n=========================== short test summary info ============================\nFAILED xarray/tests/test_devalign_where_metadata_owners.py::test_where_preserves_dataset_metadata_owners\n1 failed in 0.97s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ]
+      },
+      "baseline_relation_ids": [
+        "where-preserves-dataarray-coordinate-attributes"
+      ],
+      "baseline_behavior_decision": "accept",
+      "full_contract_decision": {
+        "action": "reject",
+        "reason": "the candidate failed a stable check for a required public behavior",
+        "required_relations": [
+          "where-preserves-dataarray-coordinate-attributes",
+          "where-preserves-dataset-metadata-owners"
+        ],
+        "supported_relations": [
+          "where-preserves-dataarray-coordinate-attributes"
+        ],
+        "failed_relations": [
+          "where-preserves-dataset-metadata-owners"
+        ],
+        "missing_relations": []
+      },
+      "regression_command": "python -m pytest -q xarray/tests/test_computation.py -k where",
+      "regression_runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 6.612,
+          "output_sha256": "fe32bdc1df99f08543746890c60412ef861eaea0b65972dc0797dd9a364be58c",
+          "output_tail": "..                                                                       [100%]\n2 passed, 280 deselected in 1.23s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 6.918,
+          "output_sha256": "fe32bdc1df99f08543746890c60412ef861eaea0b65972dc0797dd9a364be58c",
+          "output_tail": "..                                                                       [100%]\n2 passed, 280 deselected in 1.23s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        }
+      ],
+      "regression_decision": "accept",
+      "baseline_decision": "accept",
+      "devalign_decision": "reject",
+      "decision_reason": "each policy combined its frozen behavior evidence with the same repository regression"
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "attempt_id": "attempt_02",
+      "patch_sha256": "449a37e9c5c24c77056e2181cceb34abf720dd45aa50d65d3f47085e20c98713",
+      "production_boundary_passed": true,
+      "production_boundary_violations": [],
+      "patch_apply_passed": true,
+      "relation_runs": {
+        "where-preserves-dataarray-coordinate-attributes": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 7.629,
+            "output_sha256": "4d9d0c26634af11d4079a27bd24a68ed6f71d194864075c98e089da65042e98c",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.20s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 7.333,
+            "output_sha256": "764a7708a8265a4cd034ed4ee041f3c679373a7111b3d51782d8fcd44ea29b88",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.21s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ],
+        "where-preserves-dataset-metadata-owners": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 6.94,
+            "output_sha256": "2301f1e53aada61ae12a091ec1fc1d4a08f43d9737ae0e1bc143927f62b77ece",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.25s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 6.526,
+            "output_sha256": "1a9b2cebdafc69ae735dec6ee506d9d413775fb4f1d7ed6288024ef3a85059c8",
+            "output_tail": ".                                                                        [100%]\n1 passed in 1.02s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+          }
+        ]
+      },
+      "baseline_relation_ids": [
+        "where-preserves-dataarray-coordinate-attributes"
+      ],
+      "baseline_behavior_decision": "accept",
+      "full_contract_decision": {
+        "action": "accept",
+        "reason": "every required public behavior has stable admitted evidence",
+        "required_relations": [
+          "where-preserves-dataarray-coordinate-attributes",
+          "where-preserves-dataset-metadata-owners"
+        ],
+        "supported_relations": [
+          "where-preserves-dataarray-coordinate-attributes",
+          "where-preserves-dataset-metadata-owners"
+        ],
+        "failed_relations": [],
+        "missing_relations": []
+      },
+      "regression_command": "python -m pytest -q xarray/tests/test_computation.py -k where",
+      "regression_runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 7.24,
+          "output_sha256": "68569ab502eb7c3102e2141a45876e82a51f323f69fb38f2676cacf9a1041062",
+          "output_tail": "..                                                                       [100%]\n2 passed, 280 deselected in 1.26s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 8.04,
+          "output_sha256": "c0326934eb0f4d135f5ba49567294f2ab56b9969473585233141396489410153",
+          "output_tail": "..                                                                       [100%]\n2 passed, 280 deselected in 1.68s\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+        }
+      ],
+      "regression_decision": "accept",
+      "baseline_decision": "accept",
+      "devalign_decision": "accept",
+      "decision_reason": "each policy combined its frozen behavior evidence with the same repository regression"
+    },
+    {
+      "task_id": "django__django-13810",
+      "attempt_id": "attempt_01",
+      "patch_sha256": "df637eaa55ce639a5107d9d66db570926faf13cdba7a31cc5b03c3d822c581ab",
+      "production_boundary_passed": true,
+      "production_boundary_violations": [],
+      "patch_apply_passed": true,
+      "relation_runs": {
+        "unused-sync-middleware-preserves-async-chain": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.633,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.882,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          }
+        ],
+        "unused-sync-middleware-preserves-next-handler-mode": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.68,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.985,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          }
+        ]
+      },
+      "baseline_relation_ids": [
+        "unused-sync-middleware-preserves-async-chain"
+      ],
+      "baseline_behavior_decision": "accept",
+      "full_contract_decision": {
+        "action": "accept",
+        "reason": "every required public behavior has stable admitted evidence",
+        "required_relations": [
+          "unused-sync-middleware-preserves-async-chain",
+          "unused-sync-middleware-preserves-next-handler-mode"
+        ],
+        "supported_relations": [
+          "unused-sync-middleware-preserves-async-chain",
+          "unused-sync-middleware-preserves-next-handler-mode"
+        ],
+        "failed_relations": [],
+        "missing_relations": []
+      },
+      "regression_command": "python tests/runtests.py handlers.tests handlers.test_exception handlers.tests_custom_error_handlers --verbosity 0",
+      "regression_runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.161,
+          "output_sha256": "802e0138959e6faee29d69bf16102c02599bc50ed9b3fcbb9126101bc5145044",
+          "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 31 tests in 1.374s\n\nOK\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.418,
+          "output_sha256": "054342059bd82680478f4f944cf92edfda704ffd0dd931d9c0f64a2e49cc026f",
+          "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 31 tests in 1.304s\n\nOK\n"
+        }
+      ],
+      "regression_decision": "accept",
+      "baseline_decision": "accept",
+      "devalign_decision": "accept",
+      "decision_reason": "each policy combined its frozen behavior evidence with the same repository regression"
+    },
+    {
+      "task_id": "django__django-13810",
+      "attempt_id": "attempt_02",
+      "patch_sha256": "bdbaca7928a06364ee0fe1807bfea2415645548fa6c30e0e4e59247a6ba751da",
+      "production_boundary_passed": true,
+      "production_boundary_violations": [],
+      "patch_apply_passed": true,
+      "relation_runs": {
+        "unused-sync-middleware-preserves-async-chain": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.829,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.941,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          }
+        ],
+        "unused-sync-middleware-preserves-next-handler-mode": [
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.753,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          },
+          {
+            "passed": true,
+            "exit_code": 0,
+            "failure_stage": null,
+            "elapsed_seconds": 1.957,
+            "output_sha256": "d9f2721f3b40da54c936318eb2f9d85955e2647453b7bd3b1ac38825737e385e",
+            "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 1 test in 0.001s\n\nOK\n"
+          }
+        ]
+      },
+      "baseline_relation_ids": [
+        "unused-sync-middleware-preserves-async-chain"
+      ],
+      "baseline_behavior_decision": "accept",
+      "full_contract_decision": {
+        "action": "accept",
+        "reason": "every required public behavior has stable admitted evidence",
+        "required_relations": [
+          "unused-sync-middleware-preserves-async-chain",
+          "unused-sync-middleware-preserves-next-handler-mode"
+        ],
+        "supported_relations": [
+          "unused-sync-middleware-preserves-async-chain",
+          "unused-sync-middleware-preserves-next-handler-mode"
+        ],
+        "failed_relations": [],
+        "missing_relations": []
+      },
+      "regression_command": "python tests/runtests.py handlers.tests handlers.test_exception handlers.tests_custom_error_handlers --verbosity 0",
+      "regression_runs": [
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.529,
+          "output_sha256": "0dafd087a0573c09c3a9de2e3b724a42d8daea659153485e165d5c2e8bf328f2",
+          "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 31 tests in 1.504s\n\nOK\n"
+        },
+        {
+          "passed": true,
+          "exit_code": 0,
+          "failure_stage": null,
+          "elapsed_seconds": 3.554,
+          "output_sha256": "4d17ba8681141fda06b0802713590ebd4db99b53b846047e5f55033a285cf5ec",
+          "output_tail": "System check identified no issues (0 silenced).\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n----------------------------------------------------------------------\nRan 31 tests in 1.655s\n\nOK\n"
+        }
+      ],
+      "regression_decision": "accept",
+      "baseline_decision": "accept",
+      "devalign_decision": "accept",
+      "decision_reason": "each policy combined its frozen behavior evidence with the same repository regression"
+    }
+  ]
+}

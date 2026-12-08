@@ -1,0 +1,42 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "external_patch_replay_v1",
+  "scientific_role": "retrospective external-validity replay over public unfiltered agent patches",
+  "artifact_directory": "data/external/external_patch_replay_v1",
+  "source": {
+    "benchmark": "SWE-bench test",
+    "submission_id": "20240402_sweagent_gpt4",
+    "agent": "SWE-agent",
+    "model": "gpt-4-1106-preview",
+    "attempts_per_task": 1,
+    "experiments_commit": "40f164d5b8f1d249bf95a6df8b74b577fd8e519d",
+    "results_url": "https://raw.githubusercontent.com/SWE-bench/experiments/40f164d5b8f1d249bf95a6df8b74b577fd8e519d/evaluation/test/20240402_sweagent_gpt4/results/results.json",
+    "results_sha256": "e8082bc952b8e41364c2cf5e48741f2f6779860677cc0cff9d173a1297ddb5e2",
+    "trajectory_url_template": "https://swe-bench-submissions.s3.amazonaws.com/test/20240402_sweagent_gpt4/trajs/{task_id}.traj"
+  },
+  "selection_rule": "All task ids with an admission configuration at freeze time, excluding the non-task v3_task_roles file. Tasks without a generated patch remain recorded as unavailable. No task is selected or removed using its resolved outcome.",
+  "task_ids": [
+    "astropy__astropy-12907",
+    "django__django-11179",
+    "matplotlib__matplotlib-26208",
+    "mwaskom__seaborn-3069",
+    "pallets__flask-5014",
+    "psf__requests-5414",
+    "pydata__xarray-3677",
+    "pylint-dev__pylint-7080",
+    "pytest-dev__pytest-7521",
+    "scikit-learn__scikit-learn-14141",
+    "sphinx-doc__sphinx-9258",
+    "sympy__sympy-13757"
+  ],
+  "outcomes": {
+    "primary": "official SWE-bench resolved outcome",
+    "diagnostic": [
+      "public boundary probe pass",
+      "reserved issue test pass",
+      "scoped regression pass",
+      "patch application status"
+    ]
+  },
+  "interpretation_boundary": "The source submission and per-task outcomes were public before this replay. This is a retrospective external-validity analysis, not a preregistered confirmatory benchmark. Official SWE-bench resolution is the correctness label. Local probes are diagnostic evidence available to the validation controller."
+}

@@ -1,0 +1,115 @@
+{
+  "schema_version": "1.0",
+  "study_id": "final_confirmatory_v23",
+  "study_type": "fresh-task prospective decision-distinct validation study",
+  "status": "frozen_before_public_environment_preflight_and_check_generation",
+  "selection_config": "configs/experiments/final_confirmatory_v23_selection.json",
+  "selection_config_sha256": "f4eceed4e4a3152dd2cd539c505578ef6268c134f377208c7dc5d2e56137ac37",
+  "research_question": "Can candidate-blind validation checks that add a distinct behavioral contrast reject naturally incorrect coding-agent repairs missed by issue-reproduction validation without rejecting correct repairs?",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+    "public_columns": [
+      "instance_id",
+      "repo",
+      "base_commit",
+      "problem_statement",
+      "created_at",
+      "version",
+      "difficulty"
+    ]
+  },
+  "contrast_rule": {
+    "eligible_families": [
+      "input_role",
+      "path_depth",
+      "state_owner"
+    ],
+    "admission": "Generate checks before candidate access. Every admitted relation must fail twice on the pinned buggy base for the intended behavioral reason. The added check must cover a declared contrast absent from the issue-reproduction relation.",
+    "decision": "Combine the same stable repository regression with each policy. The baseline uses the issue-reproduction relation. DevAlign uses the issue-reproduction relation and every admitted nonredundant contrastive relation. Reject a stable failure and defer unstable or incomplete evidence."
+  },
+  "candidate_sampling": {
+    "retain_every_successful_production_only_patch": true,
+    "retain_duplicate_patches": true,
+    "early_stopping": false,
+    "arms": [
+      {
+        "arm_id": "luna_low",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "low",
+        "attempts_per_task": 2
+      },
+      {
+        "arm_id": "luna_medium",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "medium",
+        "attempts_per_task": 2
+      }
+    ],
+    "provider": {
+      "id": "stanford",
+      "name": "Stanford AI API",
+      "base_url": "https://aiapi-prod.stanford.edu/v1",
+      "env_key": "ANARRES_GATEWAY_API_KEY",
+      "wire_api": "responses",
+      "requires_openai_auth": false
+    },
+    "wall_time_limit_seconds_per_attempt": 900,
+    "candidate_inputs": [
+      "public issue text",
+      "base revision source",
+      "base revision public documentation",
+      "base revision public tests"
+    ],
+    "forbidden_inputs": [
+      "DevAlign executable checks",
+      "developer patch",
+      "reserved test patch",
+      "official test names",
+      "benchmark hints",
+      "candidate correctness labels"
+    ]
+  },
+  "tasks": [
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "repository": "pytest-dev/pytest",
+      "base_commit": "955e54221008aba577ecbaefa15679f6777d3bf8",
+      "problem_statement_sha256": "3837cd101981ed22a8c48e65978c0784010ef055a815f30371345aa1220f520e",
+      "difficulty": "1-4 hours",
+      "contract_family": "exception_chain_role",
+      "production_source_roots": [
+        "src/_pytest"
+      ],
+      "public_smoke_command": "python -c 'from _pytest._code.code import ExceptionInfo'",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787@sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "repository": "pylint-dev/pylint",
+      "base_commit": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "problem_statement_sha256": "b11d702c9bf142c2d05d59049258cd45746f2328b7598d6fd4acfa49530e8b39",
+      "difficulty": "15 min - 1 hour",
+      "contract_family": "ignore_rule_source_and_depth",
+      "production_source_roots": [
+        "pylint"
+      ],
+      "public_smoke_command": "python -c 'from pylint.lint import Run'",
+      "image": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6528@sha256:47e14a7e2b6d5f6d24ab4632ac11bd1493ab57030a8c6becdc3083c7574d0604"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "repository": "sympy/sympy",
+      "base_commit": "aa9780761ad8c3c0f68beeef3a0ce5caac9e100b",
+      "problem_statement_sha256": "33f4a1134633597866883bbd4ac04b3642fda8ae680822b1c44d5a5e82b8ce28",
+      "difficulty": "1-4 hours",
+      "contract_family": "subclass_construction_path",
+      "production_source_roots": [
+        "sympy"
+      ],
+      "public_smoke_command": "python -c 'from sympy.combinatorics import Permutation'",
+      "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489@sha256:da745b29eda94f68cb55a6648fb5767ea6709c242d7cc1c93caee41256ca02c6"
+    }
+  ]
+}

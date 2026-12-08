@@ -1,0 +1,10 @@
+Implemented the production fix in [pylint/lint/pylinter.py](/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_medium_attempt_02-vvskq5r5/pylint/lint/pylinter.py).
+
+Recursive discovery now applies `--ignore`, `--ignore-patterns`, and `--ignore-paths` while pruning directories and files.
+
+Verified:
+
+- Syntax parses successfully.
+- All three ignore modes exclude the test `.a/foo.py`.
+- `git diff --check` passes.
+- Worktree contains only the production-code change.

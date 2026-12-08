@@ -1,0 +1,5 @@
+Implemented the production fix in [src/_pytest/reports.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_01-4qvhyq15/src/_pytest/reports.py).
+
+Chained exceptions are now serialized using their complete terminal representation, preserving all linked tracebacks under xdist.
+
+Existing tests could not run because the environment lacks the `atomicwrites` dependency.

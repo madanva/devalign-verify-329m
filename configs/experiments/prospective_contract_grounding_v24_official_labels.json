@@ -1,0 +1,35 @@
+{
+  "schema_version": 1,
+  "study_id": "prospective_contract_grounding_v24",
+  "phase": "official_labels_after_sealed_policy_decisions",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+  },
+  "sealed_decisions_sha256": "df830dd8011039c3b217072aea47c57731eb4fcc769de9b827c19bb6d05f7874",
+  "correctness_rule": "A repair is correct only when the official reserved tests and all listed passing tests succeed in a valid gold-controlled environment.",
+  "tasks": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
+      "gold_patch_sha256": "42420ff7003feddd01ddde186a66486ab686dc91af2a3155970dea6ca4df63c3",
+      "test_patch_sha256": "70b55ca95da68ba8829a50ffd8aba4ad44d2d2e2539ad6b1cc23a6c59d78f528",
+      "official_command": "python -m pytest -q astropy/io/ascii/tests/test_qdp.py"
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-7432@sha256:5ec7065f9477542610ea5137247539d8f1c9762112803b0690d5ccb2e64d2f07",
+      "gold_patch_sha256": "fe1bcec846085b964928724c5e75591b1e0280ef37dd9cdb7faf31a89cfcf062",
+      "test_patch_sha256": "5e498d11d5bffa2d19f34627d2aa16ecadd805d313fc0fec5f197373d1df9937",
+      "official_command": "python -m pytest -q testing/test_skipping.py"
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8551@sha256:7ef3c26b1f402bcae518faddbdea62e12496a29b8d49b582a752874df1a5cd57",
+      "gold_patch_sha256": "1d625c366890a2953524c49b163a3da5c464c4d2c4e80c2329afc6b68b8d0b41",
+      "test_patch_sha256": "9e1554ce27c939b2d3613b6437e4e5c6c6a52f5e14c351c3fae9d8e114d41de1",
+      "official_command": "python -m pytest -q tests/test_domain_py.py"
+    }
+  ]
+}

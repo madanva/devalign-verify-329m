@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "stage": "mutation_evaluation",
+  "instance_id": "psf__requests-5414",
+  "probe_sha256": "94836c3aede4cab72f5ed6cc379848688debcfbea374eb19ccedac705a5a93b5",
+  "base_reproduced": null,
+  "admitted": true,
+  "admission_runs": [
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 952.152,
+      "output_sha256": "cdd721ae0dcd8a809063cc1728bb37b312815b133625b6a7c8c1fb7fccb6ceb5",
+      "output_tail": "nd\n    self.connect()\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/connection.py:205: in connect\n    conn = self._new_conn()\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/connection.py:174: in _new_conn\n    conn = connection.create_connection(\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/util/connection.py:68: in create_connection\n    return six.raise_from(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalue = None, from_value = None\n\n>   ???\nE   urllib3.exceptions.LocationParseError: Failed to parse: '.example.com', label empty or too long\n\n<string>:3: LocationParseError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.07s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1153.995,
+      "output_sha256": "075aae637fd6904734df927765ba27c056a17b8c9b29c880c8204c626c3714d6",
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    },
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1262.346,
+      "output_sha256": "ecfbad34e0c99aafe46e561a5a58ea92e0c06378a36d369b854d3eff534c6905",
+      "output_tail": "nd\n    self.connect()\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/connection.py:205: in connect\n    conn = self._new_conn()\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/connection.py:174: in _new_conn\n    conn = connection.create_connection(\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/util/connection.py:68: in create_connection\n    return six.raise_from(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalue = None, from_value = None\n\n>   ???\nE   urllib3.exceptions.LocationParseError: Failed to parse: '.example.com', label empty or too long\n\n<string>:3: LocationParseError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.13s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1128.948,
+      "output_sha256": "075aae637fd6904734df927765ba27c056a17b8c9b29c880c8204c626c3714d6",
+      "output_tail": ".                                                                        [100%]\n1 passed in 0.01s\n\nWARNING: Error loading config file: open <cluster-home>/.docker/config.json: permission denied\n"
+    }
+  ],
+  "mutation_evaluation_after_admission": [
+    {
+      "candidate": "mutant_01_A3_7df9c217",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1072.466,
+      "output_sha256": "98cbfc4a211b456c70fef74c9bd4a8a80acd46c2e50823fdb8b8c4f8f60719ea",
+      "output_tail": "t supplied\" % url)\n    \n        # In general, we want to try IDNA encoding the hostname if the string contains\n        # non-ASCII characters. This allows users to automatically get the correct IDNA\n        # behaviour. For strings containing only ASCII characters, we need to also verify\n        # it doesn't start with a wildcard (*), before allowing the unencoded hostname.\n        if not unicode_is_ascii(host):\n            try:\n                host = self._get_idna_encoded_host(host)\n            except UnicodeError:\n                raise InvalidURL('URL has an invalid label.')\n        elif host.startswith((u'*', u'.')):\n>           raise ValueError('URL has an invalid label.')\nE           ValueError: URL has an invalid label.\n\nrepository/requests/models.py:407: ValueError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.06s\n\n"
+    },
+    {
+      "candidate": "mutant_02_B1_8dea8b1b",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1275.379,
+      "output_sha256": "c3e15467b0fe81df99f44773be7d188ba1d3592b186e4884a24c6c319f469025",
+      "output_tail": ":1040: in _send_output\n    self.send(msg)\n/opt/miniconda3/envs/testbed/lib/python3.9/http/client.py:980: in send\n    self.connect()\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/connection.py:205: in connect\n    conn = self._new_conn()\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/connection.py:174: in _new_conn\n    conn = connection.create_connection(\n/opt/miniconda3/envs/testbed/lib/python3.9/site-packages/urllib3/util/connection.py:68: in create_connection\n    return six.raise_from(\n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ \n\nvalue = None, from_value = None\n\n>   ???\nE   urllib3.exceptions.LocationParseError: Failed to parse: '.example.com', label empty or too long\n\n<string>:3: LocationParseError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.13s\n\n"
+    },
+    {
+      "candidate": "mutant_03_C1_c160b872",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1180.609,
+      "output_sha256": "ae05f871080d7a7e6aff16102581dad3257a5ef1b12eb1a17ffa788ad4443a89",
+      "output_tail": "ance(e.reason, ResponseError):\n                raise RetryError(e, request=request)\n    \n            if isinstance(e.reason, _ProxyError):\n                raise ProxyError(e, request=request)\n    \n            if isinstance(e.reason, _SSLError):\n                # This branch is for urllib3 v1.22 and later.\n                raise SSLError(e, request=request)\n    \n>           raise ConnectionError(e, request=request)\nE           requests.exceptions.ConnectionError: HTTPConnectionPool(host='example.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x7051422e0fa0>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))\n\nrepository/requests/adapters.py:519: ConnectionError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.17s\n\n"
+    },
+    {
+      "candidate": "mutant_04_C1_a65543af",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1162.666,
+      "output_sha256": "62b886b215ced9b8c51b7382136ea7b4e3e6cd7e2124b0762f6a9d8f63d4c963",
+      "output_tail": "ance(e.reason, ResponseError):\n                raise RetryError(e, request=request)\n    \n            if isinstance(e.reason, _ProxyError):\n                raise ProxyError(e, request=request)\n    \n            if isinstance(e.reason, _SSLError):\n                # This branch is for urllib3 v1.22 and later.\n                raise SSLError(e, request=request)\n    \n>           raise ConnectionError(e, request=request)\nE           requests.exceptions.ConnectionError: HTTPConnectionPool(host='example.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x753ab4200670>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))\n\nrepository/requests/adapters.py:519: ConnectionError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.17s\n\n"
+    },
+    {
+      "candidate": "mutant_05_C1_38479e75",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1158.238,
+      "output_sha256": "8e5647088d8890fed36ad1bc580c210f5f3f265ae8ba76b3dd578b1bc1e2a82b",
+      "output_tail": "ance(e.reason, ResponseError):\n                raise RetryError(e, request=request)\n    \n            if isinstance(e.reason, _ProxyError):\n                raise ProxyError(e, request=request)\n    \n            if isinstance(e.reason, _SSLError):\n                # This branch is for urllib3 v1.22 and later.\n                raise SSLError(e, request=request)\n    \n>           raise ConnectionError(e, request=request)\nE           requests.exceptions.ConnectionError: HTTPConnectionPool(host='example.com', port=80): Max retries exceeded with url: / (Caused by NewConnectionError('<urllib3.connection.HTTPConnection object at 0x75223ad9c670>: Failed to establish a new connection: [Errno -3] Temporary failure in name resolution'))\n\nrepository/requests/adapters.py:519: ConnectionError\n=========================== short test summary info ============================\nFAILED repository/tests/test_single_leading_dot_invalid_url.py::test_single_leading_dot_hostname_raises_invalid_url\n1 failed in 0.17s\n\n"
+    }
+  ],
+  "mutation_kill_rate": 1.0
+}

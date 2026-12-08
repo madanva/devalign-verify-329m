@@ -1,0 +1,85 @@
+{
+  "schema_version": "1.0",
+  "stage": "mutation_evaluation",
+  "instance_id": "psf__requests-5414",
+  "probe_sha256": "f66bb2ace1e826c0c411a29765c11e60dd442d69c98099d2d861242da9b0cd03",
+  "base_reproduced": null,
+  "admitted": true,
+  "admission_runs": [
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1031.876,
+      "output_sha256": "14b8a6d33272ad1a31651810e648180c8aa57eb23ae708d93980e70bd824d51a",
+      "output_tail": "url\", [\"http://.example.com\", \"http://.\u00e9xample.com\"])\n    def test_empty_hostname_label_is_rejected_without_partial_prepared_state(url):\n        parsed = parse_url(url)\n        assert parsed.host.split('.') [0] == \"\"\n    \n        prepared = PreparedRequest()\n        sentinel = \"http://sentinel.example/ready\"\n        prepared.prepare_url(sentinel, None)\n        assert prepared.url == sentinel\n    \n        with pytest.raises(InvalidURL):\n>           prepared.prepare_url(url, None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\nrepository/tests/test_public_invalid_url.py:19: Failed\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.04s\n\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1005.668,
+      "output_sha256": "d883ac2f50aab77c2f0ffa72e52c713f59cb830f5e8dd7608ab53e70dd1c8388",
+      "output_tail": "..                                                                       [100%]\n2 passed in 0.01s\n\n"
+    },
+    {
+      "candidate": "buggy",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1014.208,
+      "output_sha256": "14b8a6d33272ad1a31651810e648180c8aa57eb23ae708d93980e70bd824d51a",
+      "output_tail": "url\", [\"http://.example.com\", \"http://.\u00e9xample.com\"])\n    def test_empty_hostname_label_is_rejected_without_partial_prepared_state(url):\n        parsed = parse_url(url)\n        assert parsed.host.split('.') [0] == \"\"\n    \n        prepared = PreparedRequest()\n        sentinel = \"http://sentinel.example/ready\"\n        prepared.prepare_url(sentinel, None)\n        assert prepared.url == sentinel\n    \n        with pytest.raises(InvalidURL):\n>           prepared.prepare_url(url, None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\nrepository/tests/test_public_invalid_url.py:19: Failed\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.04s\n\n"
+    },
+    {
+      "candidate": "gold",
+      "passed": true,
+      "exit_code": 0,
+      "elapsed_ms": 1013.028,
+      "output_sha256": "d883ac2f50aab77c2f0ffa72e52c713f59cb830f5e8dd7608ab53e70dd1c8388",
+      "output_tail": "..                                                                       [100%]\n2 passed in 0.01s\n\n"
+    }
+  ],
+  "mutation_evaluation_after_admission": [
+    {
+      "candidate": "mutant_01_A3_7df9c217",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1067.106,
+      "output_sha256": "a781e8862ebe64499e7c030bce96a253c534f91d45a4bdc8bc61f0473d255a29",
+      "output_tail": "atically get the correct IDNA\n        # behaviour. For strings containing only ASCII characters, we need to also verify\n        # it doesn't start with a wildcard (*), before allowing the unencoded hostname.\n        if not unicode_is_ascii(host):\n            try:\n                host = self._get_idna_encoded_host(host)\n            except UnicodeError:\n                raise InvalidURL('URL has an invalid label.')\n        elif host.startswith((u'*', u'.')):\n>           raise ValueError('URL has an invalid label.')\nE           ValueError: URL has an invalid label.\n\nrepository/requests/models.py:407: ValueError\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.06s\n\n"
+    },
+    {
+      "candidate": "mutant_02_B1_8dea8b1b",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1029.561,
+      "output_sha256": "14b8a6d33272ad1a31651810e648180c8aa57eb23ae708d93980e70bd824d51a",
+      "output_tail": "url\", [\"http://.example.com\", \"http://.\u00e9xample.com\"])\n    def test_empty_hostname_label_is_rejected_without_partial_prepared_state(url):\n        parsed = parse_url(url)\n        assert parsed.host.split('.') [0] == \"\"\n    \n        prepared = PreparedRequest()\n        sentinel = \"http://sentinel.example/ready\"\n        prepared.prepare_url(sentinel, None)\n        assert prepared.url == sentinel\n    \n        with pytest.raises(InvalidURL):\n>           prepared.prepare_url(url, None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\nrepository/tests/test_public_invalid_url.py:19: Failed\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.04s\n\n"
+    },
+    {
+      "candidate": "mutant_03_C1_c160b872",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1051.514,
+      "output_sha256": "14b8a6d33272ad1a31651810e648180c8aa57eb23ae708d93980e70bd824d51a",
+      "output_tail": "url\", [\"http://.example.com\", \"http://.\u00e9xample.com\"])\n    def test_empty_hostname_label_is_rejected_without_partial_prepared_state(url):\n        parsed = parse_url(url)\n        assert parsed.host.split('.') [0] == \"\"\n    \n        prepared = PreparedRequest()\n        sentinel = \"http://sentinel.example/ready\"\n        prepared.prepare_url(sentinel, None)\n        assert prepared.url == sentinel\n    \n        with pytest.raises(InvalidURL):\n>           prepared.prepare_url(url, None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\nrepository/tests/test_public_invalid_url.py:19: Failed\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.04s\n\n"
+    },
+    {
+      "candidate": "mutant_04_C1_a65543af",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1041.016,
+      "output_sha256": "14b8a6d33272ad1a31651810e648180c8aa57eb23ae708d93980e70bd824d51a",
+      "output_tail": "url\", [\"http://.example.com\", \"http://.\u00e9xample.com\"])\n    def test_empty_hostname_label_is_rejected_without_partial_prepared_state(url):\n        parsed = parse_url(url)\n        assert parsed.host.split('.') [0] == \"\"\n    \n        prepared = PreparedRequest()\n        sentinel = \"http://sentinel.example/ready\"\n        prepared.prepare_url(sentinel, None)\n        assert prepared.url == sentinel\n    \n        with pytest.raises(InvalidURL):\n>           prepared.prepare_url(url, None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\nrepository/tests/test_public_invalid_url.py:19: Failed\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.04s\n\n"
+    },
+    {
+      "candidate": "mutant_05_C1_38479e75",
+      "passed": false,
+      "exit_code": 1,
+      "elapsed_ms": 1025.794,
+      "output_sha256": "14b8a6d33272ad1a31651810e648180c8aa57eb23ae708d93980e70bd824d51a",
+      "output_tail": "url\", [\"http://.example.com\", \"http://.\u00e9xample.com\"])\n    def test_empty_hostname_label_is_rejected_without_partial_prepared_state(url):\n        parsed = parse_url(url)\n        assert parsed.host.split('.') [0] == \"\"\n    \n        prepared = PreparedRequest()\n        sentinel = \"http://sentinel.example/ready\"\n        prepared.prepare_url(sentinel, None)\n        assert prepared.url == sentinel\n    \n        with pytest.raises(InvalidURL):\n>           prepared.prepare_url(url, None)\nE           Failed: DID NOT RAISE <class 'requests.exceptions.InvalidURL'>\n\nrepository/tests/test_public_invalid_url.py:19: Failed\n=========================== short test summary info ============================\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.example.com]\nFAILED repository/tests/test_public_invalid_url.py::test_empty_hostname_label_is_rejected_without_partial_prepared_state[http:/.\\xe9xample.com]\n2 failed in 0.04s\n\n"
+    }
+  ],
+  "mutation_kill_rate": 1.0
+}

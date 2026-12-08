@@ -1,0 +1,34 @@
+{
+  "schema_version": 1,
+  "task_id": "pytest-dev__pytest-5787",
+  "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787@sha256:48c6ca4406eb36dae43e08dc2137b750239b8ad8f9ccdf2924e8fc2177fca241",
+  "probe_path": "/lfs/skampere2/0/vmadan/devalign-v23-generated-checks/pytest-dev__pytest-5787/generated_probe.focused_check.attempt1.json",
+  "probe_sha256": "afbf4bbc8675970a1cb775d8202817080cfe6fa3e160967112ebbed7cb55f537",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "repetition": 1,
+      "fixture_returncode": 0,
+      "fixture_stdout": ".                                                                        [100%]\n1 passed in 0.02s\n",
+      "fixture_stderr": "",
+      "issue_returncode": 1,
+      "issue_stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_issue_behavior ______________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_issue_behavior0')\n\n    def test_issue_behavior(tmp_path):\n        target = tmp_path / \"test_chained_exceptions.py\"\n        target.write_text(CHAINED_TESTS, encoding=\"utf-8\")\n        run_root = Path(__file__).resolve().parents[2]\n        result = subprocess.run(\n            [sys.executable, \"-m\", \"pytest\", \"-vv\", \"-n\", \"1\", str(target)],\n            cwd=str(run_root),\n            text=True,\n            capture_output=True,\n        )\n        output = result.stdout + result.stderr\n        assert result.returncode != 0\n>       assert \"gw0\" in output\nE       AssertionError: assert 'gw0' in 'ERROR: usage: pytest.py [options] [file_or_dir] [file_or_dir] [...]\\npytest.py: error: unrecognized arguments: -n\\n  inifile: None\\n  rootdir: /tmp/pytest-of-root/pytest-0/test_issue_behavior0\\n\\n'\n\ntests/test_probe.py:57: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_probe.py::test_issue_behavior - AssertionError: assert 'gw0...\n1 failed in 0.20s\n",
+      "issue_stderr": "",
+      "semantic_failure": false,
+      "admitted": false
+    },
+    {
+      "repetition": 2,
+      "fixture_returncode": 0,
+      "fixture_stdout": ".                                                                        [100%]\n1 passed in 0.01s\n",
+      "fixture_stderr": "",
+      "issue_returncode": 1,
+      "issue_stdout": "F                                                                        [100%]\n=================================== FAILURES ===================================\n_____________________________ test_issue_behavior ______________________________\n\ntmp_path = PosixPath('/tmp/pytest-of-root/pytest-0/test_issue_behavior0')\n\n    def test_issue_behavior(tmp_path):\n        target = tmp_path / \"test_chained_exceptions.py\"\n        target.write_text(CHAINED_TESTS, encoding=\"utf-8\")\n        run_root = Path(__file__).resolve().parents[2]\n        result = subprocess.run(\n            [sys.executable, \"-m\", \"pytest\", \"-vv\", \"-n\", \"1\", str(target)],\n            cwd=str(run_root),\n            text=True,\n            capture_output=True,\n        )\n        output = result.stdout + result.stderr\n        assert result.returncode != 0\n>       assert \"gw0\" in output\nE       AssertionError: assert 'gw0' in 'ERROR: usage: pytest.py [options] [file_or_dir] [file_or_dir] [...]\\npytest.py: error: unrecognized arguments: -n\\n  inifile: None\\n  rootdir: /tmp/pytest-of-root/pytest-0/test_issue_behavior0\\n\\n'\n\ntests/test_probe.py:57: AssertionError\n=========================== short test summary info ============================\nFAILED tests/test_probe.py::test_issue_behavior - AssertionError: assert 'gw0...\n1 failed in 0.27s\n",
+      "issue_stderr": "",
+      "semantic_failure": false,
+      "admitted": false
+    }
+  ],
+  "admitted": false
+}

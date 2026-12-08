@@ -1,0 +1,6 @@
+Implemented the production repair in [permutations.py](/private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-luna_low_attempt_01-m3vc9q6v/sympy/combinatorics/permutations.py).
+
+- `_af_new` now uses `@classmethod` and constructs the calling class.
+- `Permutation.__new__` dispatches through `cls`.
+- Only the requested production file changed.
+- Tests were blocked by the legacy repository’s Python 3.11 incompatibility (`collections.Mapping`).

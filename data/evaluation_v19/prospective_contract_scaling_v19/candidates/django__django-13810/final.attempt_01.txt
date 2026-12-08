@@ -1,0 +1,5 @@
+Implemented the minimal production fix in [django/core/handlers/base.py](</private/var/folders/ss/p7lwxzw518qf6qpt5v3xvy040000gn/T/devalign-v11-attempt_01-3i_tsch0/django/core/handlers/base.py>).
+
+The adapted handler is now committed only after middleware construction succeeds, preventing `MiddlewareNotUsed` from poisoning the ASGI middleware chain.
+
+`git diff --check` passes. Tests could not run because `asgiref` is unavailable in the environment.

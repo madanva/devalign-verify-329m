@@ -1,0 +1,97 @@
+{
+  "schema_version": "1.0",
+  "study_id": "final_confirmatory_v23",
+  "status": "task_and_candidate_sampling_frozen_before_environment_preflight",
+  "research_question": "Can candidate-blind validation checks that add a distinct behavioral contrast reject naturally incorrect coding-agent repairs missed by issue-reproduction validation without rejecting correct repairs?",
+  "source": {
+    "dataset": "princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "parquet_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd",
+    "public_columns": [
+      "instance_id",
+      "repo",
+      "base_commit",
+      "problem_statement",
+      "created_at",
+      "version",
+      "difficulty"
+    ]
+  },
+  "selection_rule": "Before viewing any V23 developer patch, reserved test, hint, candidate, or correctness label, select three task identifiers absent from the 91 identifiers in tracked DevAlign files at the freeze commit. Require three repositories, at least one task rated 15 minutes to 1 hour, at least one task rated 1 to 4 hours, a public issue reproduction, and a second public behavioral contrast based on input role, path depth, or state owner. Do not replace a selected task because its later results are uninformative.",
+  "pre_v23_tracked_task_id_count": 91,
+  "pre_v23_tracked_task_ids_sha256": "ed06ee9128bc4496bb983d2376b4057da091960645cb42f613430151ca147ef1",
+  "candidate_sampling": {
+    "retain_every_successful_production_only_patch": true,
+    "retain_duplicate_patches": true,
+    "early_stopping": false,
+    "arms": [
+      {
+        "arm_id": "luna_low",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "low",
+        "attempts_per_task": 2
+      },
+      {
+        "arm_id": "luna_medium",
+        "model": "gpt-5.6-luna",
+        "reasoning_effort": "medium",
+        "attempts_per_task": 2
+      }
+    ],
+    "provider": {
+      "id": "stanford",
+      "name": "Stanford AI API",
+      "base_url": "https://aiapi-prod.stanford.edu/v1",
+      "env_key": "ANARRES_GATEWAY_API_KEY"
+    },
+    "forbidden_inputs": [
+      "developer patch",
+      "reserved test patch",
+      "benchmark hints",
+      "DevAlign executable checks",
+      "candidate correctness labels"
+    ],
+    "planned_candidate_count": 12
+  },
+  "tasks": [
+    {
+      "task_id": "pytest-dev__pytest-5787",
+      "repository": "pytest-dev/pytest",
+      "base_commit": "955e54221008aba577ecbaefa15679f6777d3bf8",
+      "problem_statement_sha256": "3837cd101981ed22a8c48e65978c0784010ef055a815f30371345aa1220f520e",
+      "difficulty": "1-4 hours",
+      "contrast_family": "exception_chain_role",
+      "image_tag": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-5787"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "repository": "pylint-dev/pylint",
+      "base_commit": "273a8b25620467c1e5686aa8d2a1dbb8c02c78d0",
+      "problem_statement_sha256": "b11d702c9bf142c2d05d59049258cd45746f2328b7598d6fd4acfa49530e8b39",
+      "difficulty": "15 min - 1 hour",
+      "contrast_family": "ignore_rule_source_and_depth",
+      "image_tag": "swebench/sweb.eval.x86_64.pylint-dev_1776_pylint-6528"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "repository": "sympy/sympy",
+      "base_commit": "aa9780761ad8c3c0f68beeef3a0ce5caac9e100b",
+      "problem_statement_sha256": "33f4a1134633597866883bbd4ac04b3642fda8ae680822b1c44d5a5e82b8ce28",
+      "difficulty": "1-4 hours",
+      "contrast_family": "subclass_construction_path",
+      "image_tag": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489"
+    }
+  ],
+  "stopping_rule": "Run every predeclared attempt for every environment-eligible task. If the sample contains only correct repairs, report a retention study. If it contains only incorrect repairs, report a discrimination study. Do not add or replace tasks after labels are opened.",
+  "primary_comparison": {
+    "baseline": "candidate-blind issue-reproduction check plus the same repository regression",
+    "devalign": "the baseline plus every admitted check that adds a distinct behavioral contrast",
+    "metrics": [
+      "correct acceptances",
+      "incorrect acceptances",
+      "paired incorrect accept to reject changes",
+      "paired correct accept to reject changes",
+      "execution time"
+    ]
+  }
+}

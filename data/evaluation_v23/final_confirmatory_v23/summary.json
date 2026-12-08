@@ -1,0 +1,235 @@
+{
+  "schema_version": 1,
+  "study_id": "final_confirmatory_v23",
+  "official_labels_sha256": "f97abebe33813c3bbb3e9c5b71783d4ee6d806ed43c526d787f7ec72d37818ef",
+  "gold_controls_valid": true,
+  "candidate_count": 12,
+  "correct_count": 2,
+  "incorrect_count": 10,
+  "baseline": {
+    "correct_acceptance": {
+      "successes": 2,
+      "total": 2,
+      "rate": 1.0,
+      "wilson_95": [
+        0.34238022750665303,
+        1.0
+      ]
+    },
+    "incorrect_acceptance": {
+      "successes": 5,
+      "total": 10,
+      "rate": 0.5,
+      "wilson_95": [
+        0.236593090512564,
+        0.7634069094874361
+      ]
+    },
+    "accepted_total": 7
+  },
+  "devalign": {
+    "correct_acceptance": {
+      "successes": 1,
+      "total": 2,
+      "rate": 0.5,
+      "wilson_95": [
+        0.09453120573423074,
+        0.9054687942657693
+      ]
+    },
+    "incorrect_acceptance": {
+      "successes": 0,
+      "total": 10,
+      "rate": 0.0,
+      "wilson_95": [
+        0.0,
+        0.2775327998628892
+      ]
+    },
+    "accepted_total": 1
+  },
+  "paired_switches": [
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_01",
+      "correct": true,
+      "baseline": "accept",
+      "devalign": "reject"
+    },
+    {
+      "task_id": "pylint-dev__pylint-6528",
+      "attempt_id": "luna_medium_attempt_02",
+      "correct": false,
+      "baseline": "accept",
+      "devalign": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_01",
+      "correct": false,
+      "baseline": "accept",
+      "devalign": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_low_attempt_02",
+      "correct": false,
+      "baseline": "accept",
+      "devalign": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_01",
+      "correct": false,
+      "baseline": "accept",
+      "devalign": "reject"
+    },
+    {
+      "task_id": "sympy__sympy-12489",
+      "attempt_id": "luna_medium_attempt_02",
+      "correct": false,
+      "baseline": "accept",
+      "devalign": "reject"
+    }
+  ],
+  "incorrect_accepts_removed": 5,
+  "correct_accepts_removed": 1,
+  "predeclared_positive_criterion_met": false,
+  "by_task": {
+    "pylint-dev__pylint-6528": {
+      "candidate_count": 4,
+      "correct_count": 1,
+      "incorrect_count": 3,
+      "baseline": {
+        "correct_acceptance": {
+          "successes": 1,
+          "total": 1,
+          "rate": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "incorrect_acceptance": {
+          "successes": 1,
+          "total": 3,
+          "rate": 0.3333333333333333,
+          "wilson_95": [
+            0.06149194472039621,
+            0.7923403991979522
+          ]
+        },
+        "accepted_total": 2
+      },
+      "devalign": {
+        "correct_acceptance": {
+          "successes": 0,
+          "total": 1,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.7934506856227626
+          ]
+        },
+        "incorrect_acceptance": {
+          "successes": 0,
+          "total": 3,
+          "rate": 0.0,
+          "wilson_95": [
+            5.551115123125783E-17,
+            0.5614970317550454
+          ]
+        },
+        "accepted_total": 0
+      }
+    },
+    "pytest-dev__pytest-5787": {
+      "candidate_count": 4,
+      "correct_count": 1,
+      "incorrect_count": 3,
+      "baseline": {
+        "correct_acceptance": {
+          "successes": 1,
+          "total": 1,
+          "rate": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "incorrect_acceptance": {
+          "successes": 0,
+          "total": 3,
+          "rate": 0.0,
+          "wilson_95": [
+            5.551115123125783E-17,
+            0.5614970317550454
+          ]
+        },
+        "accepted_total": 1
+      },
+      "devalign": {
+        "correct_acceptance": {
+          "successes": 1,
+          "total": 1,
+          "rate": 1.0,
+          "wilson_95": [
+            0.20654931437723745,
+            1.0
+          ]
+        },
+        "incorrect_acceptance": {
+          "successes": 0,
+          "total": 3,
+          "rate": 0.0,
+          "wilson_95": [
+            5.551115123125783E-17,
+            0.5614970317550454
+          ]
+        },
+        "accepted_total": 1
+      }
+    },
+    "sympy__sympy-12489": {
+      "candidate_count": 4,
+      "correct_count": 0,
+      "incorrect_count": 4,
+      "baseline": {
+        "correct_acceptance": {
+          "successes": 0,
+          "total": 0,
+          "rate": null,
+          "wilson_95": null
+        },
+        "incorrect_acceptance": {
+          "successes": 4,
+          "total": 4,
+          "rate": 1.0,
+          "wilson_95": [
+            0.5101091635454027,
+            1.0
+          ]
+        },
+        "accepted_total": 4
+      },
+      "devalign": {
+        "correct_acceptance": {
+          "successes": 0,
+          "total": 0,
+          "rate": null,
+          "wilson_95": null
+        },
+        "incorrect_acceptance": {
+          "successes": 0,
+          "total": 4,
+          "rate": 0.0,
+          "wilson_95": [
+            0.0,
+            0.4898908364545973
+          ]
+        },
+        "accepted_total": 0
+      }
+    }
+  }
+}

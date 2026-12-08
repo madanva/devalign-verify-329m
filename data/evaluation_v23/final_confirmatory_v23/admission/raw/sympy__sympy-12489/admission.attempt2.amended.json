@@ -1,0 +1,42 @@
+{
+  "schema_version": 1,
+  "task_id": "sympy__sympy-12489",
+  "image": "swebench/sweb.eval.x86_64.sympy_1776_sympy-12489@sha256:da745b29eda94f68cb55a6648fb5767ea6709c242d7cc1c93caee41256ca02c6",
+  "probe_path": "/lfs/skampere2/0/vmadan/devalign-v23-generated-checks/sympy__sympy-12489/generated_probe.focused_check.attempt2.amended.json",
+  "probe_sha256": "b89bb175dd25796cd69112607a0b88b3983658edb70bbe5ebf21689a1d04e1a3",
+  "candidate_accessed": false,
+  "official_evidence_accessed": false,
+  "records": [
+    {
+      "repetition": 1,
+      "setup_command": null,
+      "setup_returncode": null,
+      "setup_stdout": "",
+      "setup_stderr": "",
+      "fixture_returncode": 0,
+      "fixture_stdout": "",
+      "fixture_stderr": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n",
+      "issue_returncode": 1,
+      "issue_stdout": "",
+      "issue_stderr": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/test_permutation_subclass_probe.py\", line 16, in test_subclass_alternate_factory\n    assert type(result) is TaggedPermutation\nAssertionError\n",
+      "semantic_failure": true,
+      "admitted": true
+    },
+    {
+      "repetition": 2,
+      "setup_command": null,
+      "setup_returncode": null,
+      "setup_stdout": "",
+      "setup_stderr": "",
+      "fixture_returncode": 0,
+      "fixture_stdout": "",
+      "fixture_stderr": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/solvers/diophantine.py:3188: SyntaxWarning: \"is\" with a literal. Did you mean \"==\"?\n  if feasible is 1:  # it's prime and k == 2\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\n",
+      "issue_returncode": 1,
+      "issue_stdout": "",
+      "issue_stderr": "/testbed/sympy/core/basic.py:3: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Mapping\n/testbed/sympy/plotting/plot.py:28: DeprecationWarning: Using or importing the ABCs from 'collections' instead of from 'collections.abc' is deprecated since Python 3.3, and in 3.10 it will stop working\n  from collections import Callable\nTraceback (most recent call last):\n  File \"<string>\", line 1, in <module>\n  File \"/testbed/test_permutation_subclass_probe.py\", line 16, in test_subclass_alternate_factory\n    assert type(result) is TaggedPermutation\nAssertionError\n",
+      "semantic_failure": true,
+      "admitted": true
+    }
+  ],
+  "admitted": true
+}

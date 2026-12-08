@@ -1,0 +1,59 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_grounding_v24",
+  "status": "frozen_before_public_environment_preflight_and_candidate_generation",
+  "protocol": "configs/experiments/prospective_contract_grounding_v24.json",
+  "policy_order": ["issue_level", "sensitivity_only", "contract_grounded"],
+  "decision_rule": {
+    "accept": "The issue check, every policy-specific added check, and the repository regression command pass twice with stable evidence.",
+    "reject": "At least one issue or policy-specific behavioral check fails twice for the same semantic reason while regression evidence is complete.",
+    "defer": "Any required execution is unstable, incomplete, or fails for infrastructure reasons."
+  },
+  "tasks": [
+    {
+      "task_id": "astropy__astropy-14365",
+      "image": "swebench/sweb.eval.x86_64.astropy_1776_astropy-14365@sha256:70da5c0d4fcbbc2cbc46bbccf8d9ac2dfd4453cf7a19f9fa150b30bb7346f2f4",
+      "issue_check": "data/evaluation_v24/prospective_contract_grounding_v24/astropy__astropy-14365/checks/baseline_issue.json",
+      "regression_command": "python -m pytest -q astropy/io/ascii/tests/test_qdp.py",
+      "sensitivity_only_checks": [
+        "data/evaluation_v24/prospective_contract_grounding_v24/astropy__astropy-14365/checks/raw/generated_probe.contract_check.attempt1.json",
+        "data/evaluation_v24/prospective_contract_grounding_v24/astropy__astropy-14365/checks/raw/generated_probe.contract_check.attempt2.json"
+      ],
+      "contract_grounded_checks": []
+    },
+    {
+      "task_id": "pytest-dev__pytest-7432",
+      "image": "swebench/sweb.eval.x86_64.pytest-dev_1776_pytest-7432@sha256:5ec7065f9477542610ea5137247539d8f1c9762112803b0690d5ccb2e64d2f07",
+      "issue_check": "data/evaluation_v24/prospective_contract_grounding_v24/pytest-dev__pytest-7432/checks/baseline_issue.json",
+      "regression_command": "python -m pytest -q testing/test_skipping.py",
+      "sensitivity_only_checks": [
+        "data/evaluation_v24/prospective_contract_grounding_v24/pytest-dev__pytest-7432/checks/raw/generated_probe.contract_check.attempt1.json"
+      ],
+      "contract_grounded_checks": [
+        "data/evaluation_v24/prospective_contract_grounding_v24/pytest-dev__pytest-7432/checks/raw/generated_probe.contract_check.attempt1.json"
+      ]
+    },
+    {
+      "task_id": "sphinx-doc__sphinx-8551",
+      "image": "swebench/sweb.eval.x86_64.sphinx-doc_1776_sphinx-8551@sha256:7ef3c26b1f402bcae518faddbdea62e12496a29b8d49b582a752874df1a5cd57",
+      "issue_check": "data/evaluation_v24/prospective_contract_grounding_v24/sphinx-doc__sphinx-8551/checks/baseline_issue.json",
+      "regression_command": "python -m pytest -q tests/test_domain_py.py",
+      "sensitivity_only_checks": [
+        "data/evaluation_v24/prospective_contract_grounding_v24/sphinx-doc__sphinx-8551/checks/raw/generated_probe.contract_check.attempt2.json"
+      ],
+      "contract_grounded_checks": [
+        "data/evaluation_v24/prospective_contract_grounding_v24/sphinx-doc__sphinx-8551/checks/raw/generated_probe.contract_check.attempt2.json"
+      ]
+    }
+  ],
+  "paired_metrics": [
+    "incorrect issue-level acceptances changed to rejection",
+    "correct issue-level acceptances changed to rejection",
+    "sensitivity-only decisions changed by contract grounding",
+    "correct repairs accepted",
+    "incorrect repairs accepted",
+    "execution time"
+  ],
+  "positive_criterion": "At least one incorrect issue-level acceptance changes to rejection under contract-grounded validation, and zero correct issue-level acceptances change to rejection.",
+  "no_retuning": true
+}

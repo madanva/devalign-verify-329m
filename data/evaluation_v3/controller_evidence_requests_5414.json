@@ -1,0 +1,67 @@
+{
+  "schema_version": "1.0",
+  "experiment_id": "repository_disjoint_v3_controller_evidence",
+  "scientific_role": "repository-disjoint v3 Requests case-study controller evidence",
+  "controller_eligible_tasks_only": true,
+  "tasks": [
+    {
+      "task_id": "psf__requests-5414",
+      "candidate_ids": [
+        "mutant_01_A3_7df9c217",
+        "mutant_02_B1_8dea8b1b",
+        "mutant_03_C1_c160b872",
+        "mutant_04_C1_a65543af",
+        "mutant_05_C1_38479e75"
+      ],
+      "public_probe_killed": [
+        "mutant_01_A3_7df9c217",
+        "mutant_03_C1_c160b872",
+        "mutant_05_C1_38479e75"
+      ],
+      "public_surviving_mutants": [
+        "mutant_02_B1_8dea8b1b",
+        "mutant_04_C1_a65543af"
+      ],
+      "evidence_modules": {
+        "symptom": {
+          "available": true,
+          "killed": [
+            "mutant_01_A3_7df9c217",
+            "mutant_02_B1_8dea8b1b",
+            "mutant_03_C1_c160b872",
+            "mutant_04_C1_a65543af",
+            "mutant_05_C1_38479e75"
+          ],
+          "median_runtime_ms": 1141.4715,
+          "generation_cost_usd": 0.00392236
+        },
+        "causal_state_invariant": {
+          "available": true,
+          "killed": [
+            "mutant_01_A3_7df9c217",
+            "mutant_02_B1_8dea8b1b",
+            "mutant_03_C1_c160b872",
+            "mutant_04_C1_a65543af",
+            "mutant_05_C1_38479e75"
+          ],
+          "median_runtime_ms": 1013.618,
+          "generation_cost_usd": 0.00711828
+        },
+        "bidirectional_metamorphic": {
+          "available": true,
+          "killed": [
+            "mutant_01_A3_7df9c217",
+            "mutant_02_B1_8dea8b1b",
+            "mutant_03_C1_c160b872",
+            "mutant_04_C1_a65543af",
+            "mutant_05_C1_38479e75"
+          ],
+          "median_runtime_ms": 829.828,
+          "generation_cost_usd": 0.00954292
+        }
+      },
+      "planner_cost_usd": 0.187168
+    }
+  ],
+  "interpretation_boundary": "Single-task repository-disjoint case study. Do not treat as population-level calibration."
+}

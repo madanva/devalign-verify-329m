@@ -1,0 +1,23 @@
+{
+  "strategy_id": "permutation-subclass-alternate-factory",
+  "trigger_contract": [
+    "Import the public combinatorics.Permutation class.",
+    "Define a direct subclass without overriding __new__ or _af_new.",
+    "Construct the subclass through the public from_sequence factory with valid input [1, 0].",
+    "Observe the returned object immediately after construction."
+  ],
+  "oracle_contract": [
+    "TaggedPermutation.from_sequence([1, 0]) must return exact type TaggedPermutation, not Permutation.",
+    "The returned object must preserve array_form [1, 0]."
+  ],
+  "fixture_contract": [
+    "The permutation input [1, 0] contains each valid index exactly once.",
+    "The fixture-preflight test validates ordinary Permutation construction and array_form without invoking subclass construction.",
+    "The subclass defines no custom construction hooks."
+  ],
+  "rationale": "This uses a distinct public factory path rather than the earlier direct constructor path. It detects an incomplete repair that fixes Permutation.__new__ for direct calls but leaves the internal factory hard-coded to create Permutation instances.",
+  "test_path": "repository/test_permutation_subclass_probe.py",
+  "test_source": "from sympy.combinatorics import Permutation\n\n\ndef test_fixture_contract():\n    perm = Permutation([1, 0])\n    assert type(perm) is Permutation\n    assert perm.array_form == [1, 0]\n    assert sorted(perm.array_form) == [0, 1]\n\n\ndef test_subclass_alternate_factory():\n    class TaggedPermutation(Permutation):\n        pass\n\n    result = TaggedPermutation.from_sequence([1, 0])\n    assert type(result) is TaggedPermutation\n    assert result.array_form == [1, 0]\n",
+  "fixture_command": "python -c 'import test_permutation_subclass_probe as probe; probe.test_fixture_contract()'",
+  "command": "python -c 'import test_permutation_subclass_probe as probe; probe.test_subclass_alternate_factory()'"
+}

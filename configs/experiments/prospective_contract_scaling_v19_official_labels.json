@@ -1,0 +1,40 @@
+{
+  "schema_version": "1.0",
+  "study_id": "prospective_contract_scaling_v19",
+  "phase": "official labels after sealed baseline and DevAlign decisions",
+  "source": {
+    "name": "SWE-bench Verified",
+    "url": "https://huggingface.co/datasets/princeton-nlp/SWE-bench_Verified",
+    "revision": "c104f840cc67f8b6eec6f759ebc8b2693d585d4a",
+    "dataset_sha256": "a45b1fe4e2f0c8390b2b2938ac83e92ed5979000856808f3679c07812e9e6dcd"
+  },
+  "tasks": [
+    {
+      "task_id": "scikit-learn__scikit-learn-12973",
+      "repository": "scikit-learn/scikit-learn",
+      "base_commit": "a7b8b9e9e16d4e15fabda5ae615086c2e1c47d8a",
+      "problem_statement_sha256": "9f4c3ac86062600df1bbf16897c088a862213cb9418d09da8d0d6e32163ba223",
+      "gold_patch_sha256": "316924267d8998c7514a391addbdf2bd3396d83a1fff5d9455a26948d6c41909",
+      "test_patch_sha256": "0fb974667bd2594e9c011e7905367f5b445481a626a3eb658e8d8e3f51279f1b",
+      "official_command": "python -m pytest -q sklearn/linear_model/tests/test_least_angle.py"
+    },
+    {
+      "task_id": "pydata__xarray-7229",
+      "repository": "pydata/xarray",
+      "base_commit": "3aa75c8d00a4a2d4acf10d80f76b937cadb666b7",
+      "problem_statement_sha256": "1755ba7fe03d6f5917886ea3d5f0e5116a78593b08596ad9d394c5ccbb7f26aa",
+      "gold_patch_sha256": "325a43d8995a3ee5fea4add7d01122f87b41ea33938ab458402e1e07e492197b",
+      "test_patch_sha256": "052d1964b51fbbf3aa4869b22bf97f6c2fc4afd6b7d14255fad74e4f46480977",
+      "official_command": "python -m pytest -q xarray/tests/test_computation.py"
+    },
+    {
+      "task_id": "django__django-13810",
+      "repository": "django/django",
+      "base_commit": "429d089d0a8fbd400e0c010708df4f0d16218970",
+      "problem_statement_sha256": "56e9927b1d405bb6be5bd7a327cea4ed7a83858f705590310391df2fd2066379",
+      "gold_patch_sha256": "429483cfe719ab7f57eb64984362f56dcce1ace95c6fa2c7beb280f918033199",
+      "test_patch_sha256": "f99f4237e1258793e1475ae3aba4e70a6ef31c820e1e8a303ba1f27725b1c649",
+      "official_command": "python tests/runtests.py middleware_exceptions.tests --verbosity 0"
+    }
+  ]
+}
